@@ -6,7 +6,7 @@ const FEEPAY_ENDPOINTS = {
   celtiis: 'https://api-v2.feexpay.me/api/transactions/public/requesttopay/celtiis_bj',
 };
 
-exports.handler = async function (event) {
+export const handler = async function (event) {
   try {
     // Only allow POST requests
     if (event.httpMethod !== 'POST') {

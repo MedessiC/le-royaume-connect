@@ -4,7 +4,7 @@ const fetch = globalThis.fetch;
  * FeePay Status Check Function
  * Queries the status of a FeePay transaction by reference
  */
-exports.handler = async function (event) {
+export const handler = async function (event) {
   try {
     // Only allow POST requests
     if (event.httpMethod !== 'POST') {

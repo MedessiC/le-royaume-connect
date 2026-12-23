@@ -1,6 +1,6 @@
 const fetch = globalThis.fetch;
 
-exports.handler = async function (event) {
+export const handler = async function (event) {
   try {
     const secret = process.env.FEDAPAY_SECRET;
     if (!secret) {
