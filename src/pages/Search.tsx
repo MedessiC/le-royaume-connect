@@ -6,10 +6,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, BookOpen, Users, Search } from "lucide-react";
+import { ArrowLeft, BookOpen, Users, Search, Music } from "lucide-react";
 import UserAvatar from "@/components/UserAvatar";
 import SEO from "@/components/SEO";
 import { getTeachingPath } from "@/lib/teachingUrl";
+import { type DiscographyTrack, formatTrackDuration, getReleaseTypeLabel, getTrackPath } from "@/lib/discography";
 
 type Teaching = {
   id: string;
@@ -69,12 +70,14 @@ const SearchResults = () => {
   const query = searchParams.get("q") || "";
   const [searchInput, setSearchInput] = useState(query);
   const [teachings, setTeachings] = useState<Teaching[]>([]);
+  const [tracks, setTracks] = useState<DiscographyTrack[]>([]);
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (query.trim().length < 2) {
       setTeachings([]);
+      setTracks([]);
       setProfiles([]);
       return;
     }
@@ -94,13 +97,20 @@ const SearchResults = () => {
       `full_name.ilike.%${term}%`,
       `bio.ilike.%${term}%`,
     ]);
+    const trackFilters = searchTerms.flatMap((term) => [
+      `title.ilike.%${term}%`,
+      `album_name.ilike.%${term}%`,
+      `theme.ilike.%${term}%`,
+      `description.ilike.%${term}%`,
+      `lyrics.ilike.%${term}%`,
+    ]);
 
     try {
-      // Search teachings
-      const { data: teachingsData } = await supabase
-        .from("teachings")
-        .select(
-          `
+      const [teachingsRes, profilesRes, tracksRes] = await Promise.all([
+        supabase
+          .from("teachings")
+          .select(
+            `
           id,
           slug,
           title,
@@ -108,20 +118,26 @@ const SearchResults = () => {
           cover_image_url,
           author:author_id(id, full_name)
         `
-        )
-        .eq("published", true)
-        .or(teachingFilters.join(","))
-        .limit(12);
+          )
+          .eq("published", true)
+          .or(teachingFilters.join(","))
+          .limit(12),
+        supabase
+          .from("profiles")
+          .select("id, full_name, avatar_url, bio")
+          .or(profileFilters.join(","))
+          .limit(12),
+        supabase
+          .from("discography_tracks")
+          .select("*")
+          .eq("is_published", true)
+          .or(trackFilters.join(","))
+          .limit(12),
+      ]);
 
-      // Search profiles
-      const { data: profilesData } = await supabase
-        .from("profiles")
-        .select("id, full_name, avatar_url, bio")
-        .or(profileFilters.join(","))
-        .limit(12);
-
-      setTeachings((teachingsData || []) as Teaching[]);
-      setProfiles((profilesData || []) as Profile[]);
+      setTeachings((teachingsRes.data || []) as Teaching[]);
+      setProfiles((profilesRes.data || []) as Profile[]);
+      setTracks((tracksRes.error ? [] : tracksRes.data || []) as DiscographyTrack[]);
     } catch (error) {
       console.error("Search error:", error);
     } finally {
@@ -135,7 +151,7 @@ const SearchResults = () => {
     setSearchParams({ q: searchInput.trim() });
   };
 
-  const totalResults = teachings.length + profiles.length;
+  const totalResults = teachings.length + tracks.length + profiles.length;
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -193,6 +209,53 @@ const SearchResults = () => {
         {/* Results */}
         {query && !loading && (
           <>
+            {/* Discography */}
+            {tracks.length > 0 && (
+              <section className="mb-12">
+                <div className="flex items-center gap-2 mb-6">
+                  <Music className="w-5 h-5 text-gold" />
+                  <h2 className="text-2xl font-bold text-foreground">
+                    Discographie ({tracks.length})
+                  </h2>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-4">
+                  {tracks.map((track) => (
+                    <Link key={track.id} to={getTrackPath(track)} className="group">
+                      <Card className="border-gold/20 p-4 hover:border-gold/40 transition-all">
+                        <div className="flex items-center gap-4">
+                          {track.cover_image_url ? (
+                            <img
+                              src={track.cover_image_url}
+                              alt={track.title}
+                              className="w-16 h-16 rounded-xl object-cover shrink-0 border border-border"
+                            />
+                          ) : (
+                            <div className="w-16 h-16 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                              <Music className="w-6 h-6" />
+                            </div>
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <p className="text-xs font-bold uppercase tracking-wider text-gold">
+                              {getReleaseTypeLabel(track.release_type)}
+                              {track.release_year ? ` · ${track.release_year}` : ""}
+                            </p>
+                            <h3 className="font-semibold text-foreground group-hover:text-gold line-clamp-1">
+                              {track.title}
+                            </h3>
+                            <p className="text-xs text-muted-foreground truncate mt-0.5">
+                              {track.artist_name}
+                              {track.duration_seconds ? ` · ${formatTrackDuration(track.duration_seconds)}` : ""}
+                            </p>
+                          </div>
+                        </div>
+                      </Card>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Teachings */}
             {teachings.length > 0 && (
               <section className="mb-12">

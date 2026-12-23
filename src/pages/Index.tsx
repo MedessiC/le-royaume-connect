@@ -17,6 +17,7 @@ import SupportSection from "@/components/SupportSection";
 import LiveSection from "@/components/LiveSection";
 import Footer from "@/components/Footer";
 import FeaturedVideo from "@/components/FeaturedVideo";
+import DiscographySection from "@/components/DiscographySection";
 import SocialFloating from "@/components/SocialFloating";
 import DonationPopup from "@/components/DonationPopup";
 import SEO from "@/components/SEO";
@@ -159,6 +160,7 @@ const Index = () => {
       <FeaturedVideo settings={homeSettings} />
       <MissionSection />
       <LatestTeachingsSection />
+      <DiscographySection />
       <PopularTeachingsSection />
       <TestimonialsSection />
       <StoriesSection />

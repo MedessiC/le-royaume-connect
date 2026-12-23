@@ -26,7 +26,7 @@ const Footer = () => {
           <div className="md:text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-foreground mb-4">Navigation</p>
             <ul className="space-y-2">
-              {[{to:'/', label:'Accueil'},{to:'/feed', label:'Enseignements'},{to:'/community', label:'Communauté'},{to:'/about', label:'À propos'},{to:'/donate', label:'Soutien'}].map(l => (
+              {[{to:'/', label:'Accueil'},{to:'/feed', label:'Enseignements'},{to:'/discographie', label:'Discographie'},{to:'/community', label:'Communauté'},{to:'/about', label:'À propos'},{to:'/donate', label:'Soutien'}].map(l => (
                 <li key={l.to}>
                   <Link to={l.to} className="text-xs text-muted-foreground hover:text-foreground transition-colors">{l.label}</Link>
                 </li>

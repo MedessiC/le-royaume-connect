@@ -17,6 +17,7 @@ const translations: Record<SupportedLocale, TranslationMap> = {
     nav: {
       home: "Accueil",
       feed: "Enseignements",
+      discography: "Discographie",
       community: "Communauté",
       about: "À propos",
       donate: "Soutenir",
@@ -260,6 +261,7 @@ const translations: Record<SupportedLocale, TranslationMap> = {
     nav: {
       home: "Home",
       feed: "Teachings",
+      discography: "Discography",
       community: "Community",
       about: "About",
       donate: "Support",
@@ -503,6 +505,7 @@ const translations: Record<SupportedLocale, TranslationMap> = {
     nav: {
       home: "Inicio",
       feed: "Enseñanzas",
+      discography: "Discografía",
       community: "Comunidad",
       about: "Acerca",
       donate: "Apoyar",
@@ -746,6 +749,7 @@ const translations: Record<SupportedLocale, TranslationMap> = {
     nav: {
       home: "首页",
       feed: "教导",
+      discography: "音乐作品",
       community: "社区",
       about: "关于",
       donate: "支持",

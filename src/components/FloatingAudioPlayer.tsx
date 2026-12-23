@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Play, Pause, X, ChevronDown, ChevronUp, Volume2, VolumeX, Music } from "lucide-react";
+import { Play, Pause, X, ChevronDown, Volume2, VolumeX, Music, SkipBack, SkipForward } from "lucide-react";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
 import { getTeachingPath } from "@/lib/teachingUrl";
 
@@ -13,12 +13,18 @@ const formatTime = (seconds: number) => {
 const FloatingAudioPlayer = () => {
   const {
     currentTrack,
+    queue,
+    currentIndex,
+    hasNext,
+    hasPrevious,
     isPlaying,
     currentTime,
     duration,
     isMuted,
     isMinimized,
     togglePlay,
+    nextTrack,
+    previousTrack,
     seek,
     toggleMute,
     toggleMinimize,
@@ -26,6 +32,10 @@ const FloatingAudioPlayer = () => {
   } = useAudioPlayer();
 
   if (!currentTrack) return null;
+
+  const trackHref = currentTrack.href || getTeachingPath(currentTrack);
+  const trackSubtitle = currentTrack.subtitle || currentTrack.authorName || "Enseignement Millenium";
+  const showPlaylistControls = queue.length > 1;
 
   return (
     <div
@@ -37,7 +47,7 @@ const FloatingAudioPlayer = () => {
     >
       {/* Minimized Floating Badge */}
       {isMinimized ? (
-        <div className="flex items-center gap-3 bg-popover/95 backdrop-blur-xl border border-gold/40 shadow-2xl rounded-full px-4 py-2 text-foreground">
+        <div className="flex items-center gap-2.5 bg-popover/95 backdrop-blur-xl border border-gold/40 shadow-2xl rounded-full px-3.5 py-2 text-foreground">
           <button
             onClick={toggleMinimize}
             className="flex items-center gap-2 text-xs font-semibold hover:text-gold transition-colors"
@@ -53,16 +63,27 @@ const FloatingAudioPlayer = () => {
                 <Music className="w-3.5 h-3.5" />
               )}
             </div>
-            <span className="truncate max-w-[120px] sm:max-w-[180px]">{currentTrack.title}</span>
+            <span className="truncate max-w-[115px] sm:max-w-[170px]">{currentTrack.title}</span>
           </button>
 
           <button
             onClick={togglePlay}
-            aria-label={isPlaying ? "Pause" : "Play"}
+            aria-label={isPlaying ? "Pause" : "Lecture"}
             className="w-7 h-7 rounded-full bg-gold text-slate-950 flex items-center justify-center font-bold hover:scale-105 transition-transform"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5" />}
           </button>
+
+          {showPlaylistControls && (
+            <button
+              onClick={nextTrack}
+              disabled={!hasNext}
+              aria-label="Titre suivant"
+              className="p-1 text-muted-foreground hover:text-gold disabled:opacity-35 transition-colors"
+            >
+              <SkipForward className="w-3.5 h-3.5" />
+            </button>
+          )}
 
           <button
             onClick={closePlayer}
@@ -80,9 +101,16 @@ const FloatingAudioPlayer = () => {
 
           {/* Header Controls */}
           <div className="flex items-center justify-between gap-2 mb-3">
-            <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-gold">
-              Écoute En Cours
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-gold">
+                Écoute En Cours
+              </span>
+              {showPlaylistControls && currentIndex >= 0 && (
+                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-gold/15 text-gold tabular-nums">
+                  {currentIndex + 1}/{queue.length}
+                </span>
+              )}
+            </div>
             <div className="flex items-center gap-1">
               <button
                 onClick={toggleMinimize}
@@ -116,13 +144,13 @@ const FloatingAudioPlayer = () => {
             )}
             <div className="flex-1 min-w-0">
               <Link
-                to={getTeachingPath(currentTrack)}
+                to={trackHref}
                 className="font-display font-bold text-sm text-foreground hover:text-gold transition-colors line-clamp-1 block"
               >
                 {currentTrack.title}
               </Link>
               <p className="text-xs text-muted-foreground truncate">
-                {currentTrack.authorName || "Enseignement Millenium"}
+                {trackSubtitle}
               </p>
             </div>
           </div>
@@ -135,9 +163,10 @@ const FloatingAudioPlayer = () => {
               max={duration || 100}
               value={currentTime}
               onChange={(e) => seek(Number(e.target.value))}
+              aria-label="Position de lecture"
               className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-gold"
             />
-            <div className="flex justify-between text-[10px] text-muted-foreground font-medium">
+            <div className="flex justify-between text-[10px] text-muted-foreground font-medium tabular-nums">
               <span>{formatTime(currentTime)}</span>
               <span>{formatTime(duration)}</span>
             </div>
@@ -153,16 +182,40 @@ const FloatingAudioPlayer = () => {
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
 
-            <button
-              onClick={togglePlay}
-              aria-label={isPlaying ? "Pause" : "Play"}
-              className="w-10 h-10 rounded-full bg-gold text-slate-950 flex items-center justify-center font-bold hover:scale-105 shadow-gold transition-transform"
-            >
-              {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
-            </button>
+            <div className="flex items-center gap-2">
+              {showPlaylistControls && (
+                <button
+                  onClick={previousTrack}
+                  aria-label="Titre précédent"
+                  className="p-2 rounded-full text-foreground/80 hover:text-gold hover:bg-muted transition-colors disabled:opacity-35"
+                  disabled={!hasPrevious && currentTime <= 3}
+                >
+                  <SkipBack className="w-4 h-4" />
+                </button>
+              )}
+
+              <button
+                onClick={togglePlay}
+                aria-label={isPlaying ? "Pause" : "Lecture"}
+                className="w-10 h-10 rounded-full bg-gold text-slate-950 flex items-center justify-center font-bold hover:scale-105 shadow-gold transition-transform"
+              >
+                {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
+              </button>
+
+              {showPlaylistControls && (
+                <button
+                  onClick={nextTrack}
+                  aria-label="Titre suivant"
+                  className="p-2 rounded-full text-foreground/80 hover:text-gold hover:bg-muted transition-colors disabled:opacity-35"
+                  disabled={!hasNext}
+                >
+                  <SkipForward className="w-4 h-4" />
+                </button>
+              )}
+            </div>
 
             <Link
-              to={getTeachingPath(currentTrack)}
+              to={trackHref}
               className="text-xs font-semibold text-gold hover:underline"
             >
               Voir

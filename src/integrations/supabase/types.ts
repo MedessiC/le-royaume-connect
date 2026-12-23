@@ -62,6 +62,93 @@ export type Database = {
         }
         Relationships: []
       }
+      discography_tracks: {
+        Row: {
+          album_name: string | null
+          apple_music_url: string | null
+          artist_name: string
+          audio_url: string | null
+          audiomack_url: string | null
+          cover_image_url: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          duration_seconds: number | null
+          id: string
+          is_featured: boolean
+          is_published: boolean
+          lyrics: string | null
+          order_index: number
+          plays_count: number
+          release_type: string
+          release_year: number | null
+          slug: string | null
+          spotify_url: string | null
+          theme: string | null
+          title: string
+          track_number: number
+          updated_at: string
+          video_url: string | null
+          youtube_url: string | null
+        }
+        Insert: {
+          album_name?: string | null
+          apple_music_url?: string | null
+          artist_name?: string
+          audio_url?: string | null
+          audiomack_url?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          duration_seconds?: number | null
+          id?: string
+          is_featured?: boolean
+          is_published?: boolean
+          lyrics?: string | null
+          order_index?: number
+          plays_count?: number
+          release_type?: string
+          release_year?: number | null
+          slug?: string | null
+          spotify_url?: string | null
+          theme?: string | null
+          title: string
+          track_number?: number
+          updated_at?: string
+          video_url?: string | null
+          youtube_url?: string | null
+        }
+        Update: {
+          album_name?: string | null
+          apple_music_url?: string | null
+          artist_name?: string
+          audio_url?: string | null
+          audiomack_url?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          duration_seconds?: number | null
+          id?: string
+          is_featured?: boolean
+          is_published?: boolean
+          lyrics?: string | null
+          order_index?: number
+          plays_count?: number
+          release_type?: string
+          release_year?: number | null
+          slug?: string | null
+          spotify_url?: string | null
+          theme?: string | null
+          title?: string
+          track_number?: number
+          updated_at?: string
+          video_url?: string | null
+          youtube_url?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -427,6 +514,12 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      increment_track_play_count: {
+        Args: {
+          track_id: string
+        }
+        Returns: undefined
       }
     }
     Enums: {

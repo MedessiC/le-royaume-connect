@@ -1,24 +1,34 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 export type AudioTrack = {
   id: string;
   slug?: string | null;
   title: string;
   authorName?: string;
+  subtitle?: string;
   audioUrl: string;
   coverUrl?: string | null;
   country?: string | null;
+  href?: string;
+  onStartPlay?: () => void;
 };
 
 type AudioPlayerContextType = {
   currentTrack: AudioTrack | null;
+  queue: AudioTrack[];
+  currentIndex: number;
+  hasNext: boolean;
+  hasPrevious: boolean;
   isPlaying: boolean;
   currentTime: number;
   duration: number;
   volume: number;
   isMuted: boolean;
   isMinimized: boolean;
-  playTrack: (track: AudioTrack) => void;
+  playTrack: (track: AudioTrack, nextQueue?: AudioTrack[]) => void;
+  playQueue: (tracks: AudioTrack[], startIndex?: number) => void;
+  nextTrack: () => void;
+  previousTrack: () => void;
   pause: () => void;
   resume: () => void;
   togglePlay: () => void;
@@ -33,6 +43,7 @@ const AudioPlayerContext = createContext<AudioPlayerContextType | undefined>(und
 
 export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentTrack, setCurrentTrack] = useState<AudioTrack | null>(null);
+  const [queue, setQueue] = useState<AudioTrack[]>([]);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -41,6 +52,34 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [isMinimized, setIsMinimized] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const queueRef = useRef<AudioTrack[]>([]);
+  const currentTrackRef = useRef<AudioTrack | null>(null);
+  const isPlayingRef = useRef(false);
+
+  useEffect(() => {
+    queueRef.current = queue;
+  }, [queue]);
+
+  useEffect(() => {
+    currentTrackRef.current = currentTrack;
+  }, [currentTrack]);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  const startAudioElement = useCallback((track: AudioTrack) => {
+    if (!audioRef.current) return;
+    setCurrentTrack(track);
+    currentTrackRef.current = track;
+    setIsMinimized(false);
+    setCurrentTime(0);
+    setDuration(0);
+    audioRef.current.src = track.audioUrl;
+    audioRef.current.currentTime = 0;
+    audioRef.current.play().catch(console.error);
+    track.onStartPlay?.();
+  }, []);
 
   useEffect(() => {
     const audio = new Audio();
@@ -48,9 +87,20 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
     const handleTimeUpdate = () => setCurrentTime(audio.currentTime);
     const handleLoadedMetadata = () => setDuration(audio.duration || 0);
-    const handleEnded = () => setIsPlaying(false);
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
+    const handleEnded = () => {
+      const q = queueRef.current;
+      const cur = currentTrackRef.current;
+      if (cur && q.length > 1) {
+        const idx = q.findIndex((item) => item.id === cur.id);
+        if (idx >= 0 && idx < q.length - 1) {
+          startAudioElement(q[idx + 1]);
+          return;
+        }
+      }
+      setIsPlaying(false);
+    };
 
     audio.addEventListener("timeupdate", handleTimeUpdate);
     audio.addEventListener("loadedmetadata", handleLoadedMetadata);
@@ -66,87 +116,150 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       audio.removeEventListener("pause", handlePause);
       audio.pause();
     };
-  }, []);
+  }, [startAudioElement]);
 
-  const playTrack = (track: AudioTrack) => {
-    if (!audioRef.current) return;
+  const playTrack = useCallback(
+    (track: AudioTrack, nextQueue?: AudioTrack[]) => {
+      if (!audioRef.current || !track.audioUrl) return;
 
-    if (currentTrack?.id === track.id) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play().catch(console.error);
+      if (nextQueue && nextQueue.length > 0) {
+        const playable = nextQueue.filter((item) => Boolean(item.audioUrl));
+        setQueue(playable);
+        queueRef.current = playable;
+      } else if (!queueRef.current.some((item) => item.id === track.id)) {
+        const single = [track];
+        setQueue(single);
+        queueRef.current = single;
       }
+
+      if (currentTrackRef.current?.id === track.id) {
+        if (isPlayingRef.current) {
+          audioRef.current.pause();
+        } else {
+          audioRef.current.play().catch(console.error);
+        }
+        return;
+      }
+
+      startAudioElement(track);
+    },
+    [startAudioElement],
+  );
+
+  const playQueue = useCallback(
+    (tracks: AudioTrack[], startIndex = 0) => {
+      const playable = tracks.filter((item) => Boolean(item.audioUrl));
+      if (!playable.length) return;
+      const safeIndex = Math.max(0, Math.min(startIndex, playable.length - 1));
+      setQueue(playable);
+      queueRef.current = playable;
+      startAudioElement(playable[safeIndex]);
+    },
+    [startAudioElement],
+  );
+
+  const currentIndex = useMemo(() => {
+    if (!currentTrack) return -1;
+    return queue.findIndex((item) => item.id === currentTrack.id);
+  }, [queue, currentTrack]);
+
+  const hasNext = currentIndex >= 0 && currentIndex < queue.length - 1;
+  const hasPrevious = currentIndex > 0;
+
+  const nextTrack = useCallback(() => {
+    const q = queueRef.current;
+    const cur = currentTrackRef.current;
+    if (!cur || !q.length) return;
+    const idx = q.findIndex((item) => item.id === cur.id);
+    if (idx >= 0 && idx < q.length - 1) {
+      startAudioElement(q[idx + 1]);
+    }
+  }, [startAudioElement]);
+
+  const previousTrack = useCallback(() => {
+    const audio = audioRef.current;
+    const q = queueRef.current;
+    const cur = currentTrackRef.current;
+    if (!audio || !cur) return;
+
+    if (audio.currentTime > 3) {
+      audio.currentTime = 0;
+      setCurrentTime(0);
       return;
     }
 
-    setCurrentTrack(track);
-    setIsMinimized(false);
-    audioRef.current.src = track.audioUrl;
-    audioRef.current.currentTime = 0;
-    audioRef.current.play().catch(console.error);
-  };
+    const idx = q.findIndex((item) => item.id === cur.id);
+    if (idx > 0) {
+      startAudioElement(q[idx - 1]);
+    } else {
+      audio.currentTime = 0;
+      setCurrentTime(0);
+    }
+  }, [startAudioElement]);
 
-  const pause = () => {
+  const pause = useCallback(() => {
     audioRef.current?.pause();
-  };
+  }, []);
 
-  const resume = () => {
+  const resume = useCallback(() => {
     audioRef.current?.play().catch(console.error);
-  };
+  }, []);
 
-  const togglePlay = () => {
-    if (!audioRef.current || !currentTrack) return;
-    if (isPlaying) {
+  const togglePlay = useCallback(() => {
+    if (!audioRef.current || !currentTrackRef.current) return;
+    if (isPlayingRef.current) {
       audioRef.current.pause();
     } else {
       audioRef.current.play().catch(console.error);
     }
-  };
+  }, []);
 
-  const seek = (time: number) => {
+  const seek = useCallback((time: number) => {
     if (!audioRef.current) return;
     audioRef.current.currentTime = time;
     setCurrentTime(time);
-  };
+  }, []);
 
-  const setVolume = (vol: number) => {
+  const setVolume = useCallback((vol: number) => {
     if (!audioRef.current) return;
     audioRef.current.volume = vol;
     setVolumeState(vol);
     setIsMuted(vol === 0);
-  };
+  }, []);
 
-  const toggleMute = () => {
+  const toggleMute = useCallback(() => {
     if (!audioRef.current) return;
-    if (isMuted) {
-      audioRef.current.muted = false;
-      setIsMuted(false);
-    } else {
-      audioRef.current.muted = true;
-      setIsMuted(true);
-    }
-  };
+    const nextMuted = !audioRef.current.muted;
+    audioRef.current.muted = nextMuted;
+    setIsMuted(nextMuted);
+  }, []);
 
-  const toggleMinimize = () => {
+  const toggleMinimize = useCallback(() => {
     setIsMinimized((prev) => !prev);
-  };
+  }, []);
 
-  const closePlayer = () => {
+  const closePlayer = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.src = "";
     }
     setCurrentTrack(null);
+    currentTrackRef.current = null;
+    setQueue([]);
+    queueRef.current = [];
     setIsPlaying(false);
     setCurrentTime(0);
     setDuration(0);
-  };
+  }, []);
 
   return (
     <AudioPlayerContext.Provider
       value={{
         currentTrack,
+        queue,
+        currentIndex,
+        hasNext,
+        hasPrevious,
         isPlaying,
         currentTime,
         duration,
@@ -154,6 +267,9 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         isMuted,
         isMinimized,
         playTrack,
+        playQueue,
+        nextTrack,
+        previousTrack,
         pause,
         resume,
         togglePlay,

@@ -28,6 +28,7 @@ import TeachingDetail from "./pages/TeachingDetail.tsx";
 import Collections from "./pages/Collections.tsx";
 import Notifications from "./pages/Notifications.tsx";
 import Search from "./pages/Search.tsx";
+import Discography from "./pages/Discography.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -58,6 +59,8 @@ const App = () => {
                     <Route path="/oauth/consent" element={<AuthCallback />} />
                     <Route path="/feed" element={<Feed />} />
                     <Route path="/feed/category/:slug" element={<Feed />} />
+                    <Route path="/discographie" element={<Discography />} />
+                    <Route path="/discography" element={<Discography />} />
                     <Route path="/teachings/:id" element={<TeachingDetail />} />
                     <Route path="/profile/:id" element={<Profile />} />
                     <Route path="/about" element={<About />} />

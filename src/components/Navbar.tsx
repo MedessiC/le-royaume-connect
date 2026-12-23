@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { LogOut, Shield, User as UserIcon, Heart, Bell, Sun, Moon, Search as SearchIcon } from "lucide-react";
+import { LogOut, Shield, User as UserIcon, Heart, Bell, Sun, Moon, Search as SearchIcon, Music } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from "@/i18n";
 import LanguageSelector from "@/components/LanguageSelector";
@@ -40,7 +40,13 @@ const Navbar = () => {
     { code: "zh", name: "中文", countryCode: "CN" },
   ];
 
-  const isActive = (path: string) => path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
+  const isActive = (path: string) => {
+    if (path === "/") return location.pathname === "/";
+    if (path === "/discographie") {
+      return location.pathname.startsWith("/discographie") || location.pathname.startsWith("/discography");
+    }
+    return location.pathname.startsWith(path);
+  };
 
   const navLinkClass = (path: string) =>
     `relative text-[0.825rem] font-semibold tracking-wide transition-colors duration-200 py-1 ${
@@ -55,6 +61,7 @@ const Navbar = () => {
         {t("nav.home")}
       </Link>
       <Link to="/feed" onClick={handleNavClick} className={navLinkClass("/feed")}>{t("nav.feed")}</Link>
+      <Link to="/discographie" onClick={handleNavClick} className={navLinkClass("/discographie")}>{t("nav.discography")}</Link>
       <Link to="/community" onClick={handleNavClick} className={navLinkClass("/community")}>{t("nav.community")}</Link>
       <Link to="/about" onClick={handleNavClick} className={navLinkClass("/about")}>{t("nav.about")}</Link>
       <Link to="/donate" onClick={handleNavClick} className={`${navLinkClass("/donate")} inline-flex items-center gap-1.5`}>
@@ -63,7 +70,7 @@ const Navbar = () => {
     </>
   );
 
-  const iconBtn = "inline-flex items-center justify-center h-9 w-9 rounded-xl border border-border/60 bg-card/60 text-foreground/75 transition-all duration-200 hover:border-gold/50 hover:text-gold hover:bg-gold/10";
+  const iconBtn = "inline-flex items-center justify-center h-8 w-8 sm:h-9 sm:w-9 rounded-xl border border-border/60 bg-card/60 text-foreground/75 transition-all duration-200 hover:border-gold/50 hover:text-gold hover:bg-gold/10";
 
   const langPicker = <LanguageSelector variant="navbar" />;
 
@@ -91,8 +98,21 @@ const Navbar = () => {
           </Link>
 
           {/* Mobile right actions */}
-          <div className="flex items-center gap-1.5 md:hidden ml-auto">
-            <Link to="/search" onClick={handleNavClick} className={iconBtn}>
+          <div className="flex items-center gap-1 sm:gap-1.5 md:hidden ml-auto">
+            <Link
+              to="/discographie"
+              onClick={handleNavClick}
+              aria-label={t("nav.discography")}
+              className={`${iconBtn} ${
+                isActive("/discographie") || isActive("/discography")
+                  ? "border-gold/60 bg-gold/15 text-gold"
+                  : ""
+              }`}
+            >
+              <Music className="w-4 h-4" />
+            </Link>
+
+            <Link to="/search" onClick={handleNavClick} className={iconBtn} aria-label="Recherche">
               <SearchIcon className="w-4 h-4" />
             </Link>
 

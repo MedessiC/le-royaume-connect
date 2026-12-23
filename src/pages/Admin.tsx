@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,7 @@ import TestimonialsAdmin from "@/components/admin/TestimonialsAdmin";
 import StoriesAdmin from "@/components/admin/StoriesAdmin";
 import PopupsAdmin from "@/components/admin/PopupsAdmin";
 import NewsletterCampaigns from "@/components/admin/NewsletterCampaigns";
+import DiscographyAdmin from "@/components/admin/DiscographyAdmin";
 
 type Category = { id: string; name: string; slug: string; description: string | null };
 type Teaching = {
@@ -78,12 +79,13 @@ const emptyForm = {
 /* Navigation sections                                                */
 /* ------------------------------------------------------------------ */
 type SectionKey =
-  | "overview" | "teachings" | "home"
+  | "overview" | "teachings" | "discography" | "home"
   | "categories" | "testimonials" | "stories" | "popups" | "users" | "newsletter";
 
 const NAV: { key: SectionKey; label: string; icon: typeof LayoutGrid }[] = [
   { key: "overview", label: "Aperçu & Stats", icon: LayoutGrid },
   { key: "teachings", label: "Enseignements", icon: BookOpen },
+  { key: "discography", label: "Discographie", icon: Music },
   { key: "home", label: "Page d'Accueil", icon: HomeIcon },
   { key: "categories", label: "Catégories", icon: Tags },
   { key: "testimonials", label: "Témoignages", icon: Quote },
@@ -128,6 +130,7 @@ function PublishBadge({ published }: { published: boolean }) {
 const Admin = () => {
   const { user, isAdmin, loading } = useAuth();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { toast } = useToast();
 
   const [categories, setCategories] = useState<Category[]>([]);
@@ -244,8 +247,21 @@ const Admin = () => {
   const [displayedUsersCount, setDisplayedUsersCount] = useState(10);
 
   // Shell state
-  const [activeSection, setActiveSection] = useState<SectionKey>("overview");
+  const initialSectionParam = searchParams.get("section") as SectionKey | null;
+  const isValidSection = (value: string | null): value is SectionKey =>
+    Boolean(value && NAV.some((item) => item.key === value));
+  const [activeSection, setActiveSection] = useState<SectionKey>(
+    isValidSection(initialSectionParam) ? initialSectionParam : "overview"
+  );
+  const [discographyCount, setDiscographyCount] = useState(0);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  useEffect(() => {
+    const param = searchParams.get("section");
+    if (isValidSection(param)) {
+      setActiveSection((prev) => (prev === param ? prev : param));
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     if (!loading && !user) navigate("/auth");
@@ -253,19 +269,23 @@ const Admin = () => {
   }, [user, isAdmin, loading, navigate]);
 
   const refresh = async () => {
-    const [cats, teach, profs, roles, settings, commentRows] = await Promise.all([
+    const [cats, teach, profs, roles, settings, commentRows, discoRows] = await Promise.all([
       supabase.from("categories").select("*").order("name"),
       supabase.from("teachings").select("*").order("created_at", { ascending: false }),
       supabase.from("profiles").select("id, full_name, country, has_gold_badge").order("created_at", { ascending: false }),
       supabase.from("user_roles").select("user_id").eq("role", "admin"),
       supabase.from<HomeSettings>("home_settings").select("*").maybeSingle(),
       supabase.from("teaching_comments").select("teaching_id"),
+      supabase.from("discography_tracks").select("id", { count: "exact", head: true }),
     ]);
     if (cats.data) setCategories(cats.data);
     if (teach.data) setTeachings(teach.data);
     if (profs.data) setUsers(profs.data);
     if (roles.data) setAdminIds(new Set(roles.data.map((r) => r.user_id)));
     if (profs.data) setBadgeIds(new Set(profs.data.filter((u) => u.has_gold_badge).map((u) => u.id)));
+    if (!discoRows.error && typeof discoRows.count === "number") {
+      setDiscographyCount(discoRows.count);
+    }
     if (settings.data) {
       setHomeSettings(settings.data);
       const parsedSlides = Array.isArray(settings.data.carousel_slides)
@@ -617,6 +637,7 @@ const Admin = () => {
                   key={n.key}
                   onClick={() => {
                     setActiveSection(n.key);
+                    setSearchParams(n.key === "overview" ? {} : { section: n.key }, { replace: true });
                     setMobileNavOpen(false);
                   }}
                   className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-xs font-bold text-left transition-all ${
@@ -692,9 +713,10 @@ const Admin = () => {
                   </Button>
                 </div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
                   <StatCard label="Publications publiées" value={publishedCount} icon={BookOpen} />
                   <StatCard label="Brouillons d'enseignement" value={draftCount} icon={Pencil} />
+                  <StatCard label="Titres Discographie" value={discographyCount} icon={Music} />
                   <StatCard label="Membres inscrits" value={users.length} icon={UsersIcon} />
                   <StatCard label="Commentaires reçus" value={totalComments} icon={MessageSquareText} />
                 </div>
@@ -1045,6 +1067,13 @@ const Admin = () => {
                     </div>
                   </div>
                 )}
+              </div>
+            )}
+
+            {/* -------------------- DISCOGRAPHY -------------------- */}
+            {activeSection === "discography" && (
+              <div className="animate-in fade-in duration-300">
+                <DiscographyAdmin />
               </div>
             )}
 

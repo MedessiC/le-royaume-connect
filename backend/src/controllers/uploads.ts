@@ -12,7 +12,7 @@ export async function uploadFile(req: Request, res: Response) {
     }
 
     if (!isOracleConfigured) {
-      return res.status(500).json({ error: 'Upload storage is not configured on the server.' });
+      return res.status(500).json({ error: 'Oracle Object Storage is not configured on the server.' });
     }
 
     const fileBuffer = Buffer.isBuffer(req.body) ? req.body : Buffer.from([]);

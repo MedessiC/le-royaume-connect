@@ -16,10 +16,7 @@ import SaveButton from "@/components/SaveButton";
 import TTSButton from "@/components/TTSButton";
 import SocialFollowCTA from "@/components/SocialFollowCTA";
 import { getTeachingPath } from "@/lib/teachingUrl";
-import TeachingContent from "@/components/TeachingContent";
-import VideoPlayer from "@/components/VideoPlayer";
 import UserAvatar from "@/components/UserAvatar";
-import TeachingCoverFallback from "@/components/TeachingCoverFallback";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
@@ -48,7 +45,6 @@ type Teaching = {
   content: string;
   cover_image_url: string | null;
   video_url: string | null;
-  video_thumbnail_url: string | null;
   audio_url: string | null;
   country: string | null;
   author_id: string | null;
@@ -58,12 +54,32 @@ type Teaching = {
   categories?: { name: string; slug: string } | null;
 };
 
-const renderTeachingContent = (content: string) => (
-  <TeachingContent
-    content={content}
-    className="break-words overflow-hidden [word-break:break-word] [overflow-wrap:anywhere]"
-  />
-);
+const sanitizeHtml = (html: string) =>
+  html
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+    .replace(/on\w+="[^"]*"/gi, "");
+
+const renderTeachingContent = (content: string) => {
+  if (/<[a-z][\s\S]*>/i.test(content)) {
+    return <div className="break-words overflow-hidden [word-break:break-word] [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }} />;
+  }
+  return <div className="whitespace-pre-wrap break-words overflow-hidden [word-break:break-word] [overflow-wrap:anywhere]">{content}</div>;
+};
+
+const getYoutubeEmbedUrl = (url: string) => {
+  const patterns = [
+    /(?:youtu\.be\/)([A-Za-z0-9_-]{11})/,
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/,
+    /([A-Za-z0-9_-]{11})$/,
+  ];
+
+  for (const pattern of patterns) {
+    const match = url.match(pattern);
+    if (match?.[1]) return `https://www.youtube.com/embed/${match[1]}?rel=0&modestbranding=1`;
+  }
+
+  return null;
+};
 
 const TeachingDetail = () => {
   const { id: slugOrId } = useParams<{ id: string }>();
@@ -104,7 +120,7 @@ const TeachingDetail = () => {
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slugOrId);
     let query = supabase
       .from("teachings")
-      .select("id, slug, title, excerpt, content, cover_image_url, video_url, video_thumbnail_url, audio_url, country, author_id, created_at, category_id");
+      .select("id, slug, title, excerpt, content, cover_image_url, video_url, audio_url, country, author_id, created_at, category_id");
 
     if (isUuid) {
       query = query.or(`id.eq.${slugOrId},slug.eq.${slugOrId}`);
@@ -619,7 +635,7 @@ const TeachingDetail = () => {
 
       <main className="flex-1 pt-16">
         {/* ── HERO cover image ── */}
-        {teaching.cover_image_url ? (
+        {teaching.cover_image_url && (
           <div className="relative w-full aspect-[21/9] max-h-[520px] overflow-hidden bg-muted">
             <img
               src={teaching.cover_image_url}
@@ -629,14 +645,9 @@ const TeachingDetail = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
           </div>
-        ) : (
-          <TeachingCoverFallback
-            title={teaching.title}
-            className="w-full aspect-[21/9] max-h-[520px] overflow-hidden"
-          />
         )}
 
-        <div className="container mx-auto px-4 max-w-3xl">
+        <div className={`container mx-auto px-4 max-w-3xl ${!teaching.cover_image_url ? "pt-24" : ""}`}>
           {/* ── Back link ── */}
           <div className="flex items-center pt-6">
             <button
@@ -865,18 +876,26 @@ const TeachingDetail = () => {
 
           {/* ── Video ── */}
           {teaching.video_url && (
-            <VideoPlayer
-              src={teaching.video_url}
-              title={teaching.title}
-              poster={teaching.video_thumbnail_url ?? undefined}
-              showLabel
-              className="mb-8"
-            />
+            <div className="mb-8 overflow-hidden rounded-2xl border border-border bg-secondary">
+              {getYoutubeEmbedUrl(teaching.video_url) ? (
+                <div className="aspect-video w-full">
+                  <iframe
+                    className="h-full w-full"
+                    src={getYoutubeEmbedUrl(teaching.video_url)}
+                    title={teaching.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              ) : (
+                <video controls src={teaching.video_url} className="w-full" />
+              )}
+            </div>
           )}
 
           {/* ── Article Content ── */}
           <div className={`prose prose-lg max-w-none mb-8
-            text-foreground font-body leading-[1.95] tracking-[0.01em]
+            text-foreground font-body leading-[1.9] tracking-[0.01em]
             prose-headings:font-display prose-headings:leading-tight prose-headings:font-bold prose-headings:relative
             prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-gold/25 prose-h2:text-foreground
             prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-foreground prose-h3:pl-3 prose-h3:border-l-2 prose-h3:border-gold

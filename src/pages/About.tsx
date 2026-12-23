@@ -274,9 +274,18 @@ const About = () => {
                         <div className="shrink-0 w-8 h-8 rounded-lg bg-gold/10 text-gold flex items-center justify-center mt-0.5">
                           <item.icon className="w-4 h-4" />
                         </div>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <h4 className="text-xs font-bold text-foreground mb-1">{item.title}</h4>
                           <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                          {item.icon === Music && (
+                            <Link
+                              to="/discographie"
+                              className="inline-flex items-center gap-1 text-xs font-bold text-gold hover:underline mt-2"
+                            >
+                              <span>Découvrir la discographie du Roi</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          )}
                         </div>
                       </div>
                     ))}

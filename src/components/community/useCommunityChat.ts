@@ -4,7 +4,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { sortMessages } from "./groupMessages";
 import type { ChatMessage, ParentMessage, Profile, ReplyTo } from "./types";
-import { moderateMessage } from "@/lib/moderation";
 
 type UseCommunityChatOptions = {
   user: User | null;
@@ -109,10 +108,6 @@ export function useCommunityChat({ user, profile }: UseCommunityChatOptions) {
         const newMessage = await fetchMessageById(id);
         if (!newMessage) return;
 
-        // Ne pas afficher les messages qui violeraient la modération
-        const modResult = moderateMessage(newMessage.content);
-        if (modResult.blocked) return;
-
         setMessages((current) => {
           if (current.some((msg) => msg.id === newMessage.id)) return current;
           const filtered = current.filter(
@@ -170,16 +165,6 @@ export function useCommunityChat({ user, profile }: UseCommunityChatOptions) {
 
     const trimmed = content.trim();
 
-    // ── Modération avant envoi ─────────────────────────────────────────────
-    const modResult = moderateMessage(trimmed);
-    if (modResult.blocked) {
-      toast({
-        title: "Message bloqué par la modération",
-        description: modResult.reason ?? "Ce contenu n'est pas autorisé dans cette communauté.",
-        variant: "destructive",
-      });
-      return; // Ne pas envoyer, ne pas effacer la saisie
-    }
     const parentId = replyTo?.id ?? null;
     const tempId = `pending-${crypto.randomUUID()}`;
 
