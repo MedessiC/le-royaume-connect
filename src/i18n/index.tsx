@@ -236,6 +236,7 @@ const translations: Record<SupportedLocale, TranslationMap> = {
     bottomNav: {
       home: "Accueil",
       teachings: "Enseign.",
+      music: "Musique",
       community: "Commun.",
       about: "À propos",
       donate: "Don",
@@ -480,6 +481,7 @@ const translations: Record<SupportedLocale, TranslationMap> = {
     bottomNav: {
       home: "Home",
       teachings: "Teachings",
+      music: "Music",
       community: "Community",
       about: "About",
       donate: "Donate",
@@ -724,6 +726,7 @@ const translations: Record<SupportedLocale, TranslationMap> = {
     bottomNav: {
       home: "Inicio",
       teachings: "Enseñanzas",
+      music: "Música",
       community: "Comunidad",
       about: "Acerca",
       donate: "Donar",
@@ -968,6 +971,7 @@ const translations: Record<SupportedLocale, TranslationMap> = {
     bottomNav: {
       home: "首页",
       teachings: "教导",
+      music: "音乐",
       community: "社区",
       about: "关于",
       donate: "捐献",
