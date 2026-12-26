@@ -90,14 +90,10 @@ const SocialFloating = ({
           href={live_url || "#"}
           target={live_url ? "_blank" : undefined}
           rel={live_url ? "noreferrer noopener" : undefined}
-          className={`inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-white shadow-xl shadow-red-600/40 transition-all ${
-            live_url ? "hover:scale-105 hover:bg-red-700 active:scale-95" : ""
+          className={`inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors ${
+            live_url ? "hover:bg-red-700" : ""
           }`}
         >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
-          </span>
           <Video className="h-4 w-4" />
           <span>Direct</span>
         </a>
@@ -175,19 +171,15 @@ const SocialFloating = ({
       <button
         type="button"
         onClick={() => setSocialOpen((prev) => !prev)}
-        className={`group relative flex h-14 w-14 items-center justify-center rounded-full bg-gold text-slate-950 shadow-2xl shadow-gold/40 transition-all duration-300 hover:scale-110 active:scale-95 border-2 border-slate-950 ${
-          socialOpen ? "rotate-90 bg-slate-900 text-gold border-gold" : ""
+        className={`group relative flex h-13 w-13 p-3 items-center justify-center rounded-full bg-gold text-slate-950 shadow-md transition-colors duration-200 border border-slate-950/20 hover:bg-gold-light ${
+          socialOpen ? "bg-slate-900 text-gold border-gold" : ""
         }`}
         aria-label={socialOpen ? "Fermer les réseaux sociaux" : "Ouvrir les réseaux sociaux"}
       >
-        {!socialOpen && (
-          <span className="absolute -inset-1 rounded-full bg-gold/30 animate-ping opacity-75 pointer-events-none" />
-        )}
-
         {socialOpen ? (
-          <X className="h-6 w-6 transition-transform" />
+          <X className="h-5 w-5" />
         ) : (
-          <div className="grid grid-cols-2 gap-1 p-1 transition-transform group-hover:scale-110">
+          <div className="grid grid-cols-2 gap-1 p-1">
             <FaYoutube className="h-3.5 w-3.5 text-red-600" />
             <FaWhatsapp className="h-3.5 w-3.5 text-emerald-600" />
             <FaFacebook className="h-3.5 w-3.5 text-blue-600" />

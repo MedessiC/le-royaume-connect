@@ -36,23 +36,23 @@ const GettingStartedSection = () => {
         </div>
 
         {/* 2x2 grid on mobile, 4 columns on desktop */}
-        <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto mb-8 md:mb-12">
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 max-w-5xl mx-auto mb-10 md:mb-12">
           {steps.map((step, i) => {
             const Icon = step.icon;
             return (
               <div
                 key={i}
-                className={`relative card-elevated rounded-xl sm:rounded-2xl p-4 sm:p-6 transition-all duration-500 ${
+                className={`border-t border-border pt-5 transition-all duration-500 ${
                   visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                 }`}
-                style={{ transitionDelay: `${i * 100}ms` }}
+                style={{ transitionDelay: `${i * 80}ms` }}
               >
-                <div className="absolute top-3 right-3 font-display text-[10px] font-bold text-muted-foreground/40">{step.number}</div>
-                <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br ${step.color} flex items-center justify-center mb-3 sm:mb-4 shadow-sm`}>
-                  <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={1.75} />
+                <div className="flex items-center justify-between mb-3">
+                  <Icon className="w-5 h-5 text-gold-dark dark:text-gold" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="font-display text-xs font-semibold text-muted-foreground">{step.number}</span>
                 </div>
-                <h3 className="font-display text-xs sm:text-sm font-bold text-foreground mb-1 leading-tight">{step.title}</h3>
-                <p className="text-[0.7rem] sm:text-xs text-muted-foreground leading-relaxed line-clamp-2">{step.description}</p>
+                <h3 className="font-display text-sm sm:text-base font-bold text-foreground mb-1.5 leading-tight">{step.title}</h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{step.description}</p>
               </div>
             );
           })}

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -176,7 +175,7 @@ const NotificationBell = () => {
         >
           <Bell className="w-5 h-5 text-foreground/80" />
           {unreadCount > 0 && (
-            <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[10px] font-extrabold text-slate-950 shadow-gold animate-pulse">
+            <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[10px] font-extrabold text-slate-950">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}
@@ -190,9 +189,9 @@ const NotificationBell = () => {
           <div className="flex items-center gap-2">
             <h3 className="font-display font-extrabold text-sm text-foreground">Notifications</h3>
             {unreadCount > 0 && (
-              <Badge className="bg-gold/20 text-gold border border-gold/30 text-[10px] font-extrabold px-2 py-0.5">
-                {unreadCount} nouvelle{unreadCount > 1 ? "s" : ""}
-              </Badge>
+              <span className="text-xs font-semibold text-gold-dark dark:text-gold">
+                ({unreadCount})
+              </span>
             )}
           </div>
           {unreadCount > 0 && (

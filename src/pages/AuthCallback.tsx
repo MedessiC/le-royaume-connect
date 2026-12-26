@@ -41,9 +41,7 @@ const AuthCallback = () => {
   return (
     <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
       <div className="text-center">
-        <div className="inline-flex items-center justify-center h-12 w-12 rounded-md bg-gold/20 mb-4">
-          <div className="h-6 w-6 bg-gold rounded-full animate-pulse"></div>
-        </div>
+        <div className="inline-flex items-center justify-center h-10 w-10 rounded-full border-2 border-gold/30 border-t-gold animate-spin mb-4" aria-hidden="true" />
         <p className="text-foreground font-body">Authentification en cours...</p>
       </div>
     </div>

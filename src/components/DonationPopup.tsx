@@ -86,7 +86,7 @@ const DonationPopup = () => {
             <Link
               to="/donate"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-gold/20 transition-all hover:bg-gold-light hover:shadow-gold/40"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-bold text-slate-950 transition-colors hover:bg-gold-light"
             >
               Faire un don
               <ArrowRight className="h-4 w-4" />

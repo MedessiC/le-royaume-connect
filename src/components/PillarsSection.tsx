@@ -50,58 +50,45 @@ const PillarsSection = () => {
   }, []);
 
   return (
-    <section id="pillars" className="relative overflow-hidden py-24 md:py-32 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="pillars" className="py-20 md:py-28 bg-background">
+      <div className="container mx-auto px-4 max-w-5xl">
         {/* Heading */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-12 md:mb-16">
           <div className="section-eyebrow mx-auto mb-3" style={{ width: "fit-content" }}>
             Nos Fondements
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-extrabold text-foreground tracking-tight">
             Trois Piliers, Une Vision
           </h2>
-          <div className="w-12 h-1 bg-gold mx-auto rounded-full mt-4" />
+          <div className="w-12 h-0.5 bg-gold mx-auto mt-4" />
         </div>
 
-        <div ref={ref} className="relative max-w-5xl mx-auto">
-          {/* Connector line (desktop) */}
-          <div
-            aria-hidden
-            className="hidden md:block absolute left-[16.5%] right-[16.5%] top-[52px] h-px bg-gradient-to-r from-gold-dark/30 via-gold/50 to-gold-light/30"
-          />
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {pillars.map((pillar, index) => (
-              <div
-                key={pillar.title}
-                className={`group relative card-elevated rounded-2xl p-8 pt-10 text-center transition-all duration-700 hover:-translate-y-2 hover:border-gold/40 hover:shadow-gold ${
-                  visible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-                }`}
-                style={{ transitionDelay: visible ? `${index * 150}ms` : "0ms" }}
-              >
-                {/* Number */}
-                <span className="absolute top-4 left-5 font-display text-xs font-bold tracking-wider text-muted-foreground/40">
+        <div ref={ref} className="grid md:grid-cols-3 gap-8 md:gap-10">
+          {pillars.map((pillar, index) => (
+            <div
+              key={pillar.title}
+              className={`border-t border-border pt-6 transition-all duration-500 ${
+                visible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-6"
+              }`}
+              style={{ transitionDelay: visible ? `${index * 100}ms` : "0ms" }}
+            >
+              <div className="flex items-center justify-between mb-4">
+                <pillar.icon className="w-5 h-5 text-gold-dark dark:text-gold" aria-hidden="true" />
+                <span className="font-display text-xs font-semibold text-muted-foreground">
                   {pillar.numeral}
                 </span>
-
-                {/* Icon medallion */}
-                <div className="relative inline-flex items-center justify-center w-16 h-16 mb-6">
-                  <div className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${pillar.gradient} shadow-md group-hover:scale-105 transition-transform duration-300`}>
-                    <pillar.icon className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-
-                <h3 className="font-display text-xl font-bold text-foreground mb-3">
-                  {pillar.title}
-                </h3>
-                <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                  {pillar.description}
-                </p>
               </div>
-            ))}
-          </div>
+
+              <h3 className="font-display text-xl font-bold text-foreground mb-2.5">
+                {pillar.title}
+              </h3>
+              <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                {pillar.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

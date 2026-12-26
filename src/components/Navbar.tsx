@@ -97,7 +97,7 @@ const Navbar = () => {
       >
         {/* Loading progress bar */}
         {pageLoading && (
-          <div className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-transparent via-gold to-transparent animate-pulse" />
+          <div className="absolute inset-x-0 top-0 h-[2px] bg-gold" />
         )}
 
         <div className="w-full flex items-center justify-between gap-3 h-14 sm:h-16 px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
@@ -188,11 +188,6 @@ const Navbar = () => {
                           <Icon className={`w-4 h-4 ${active || item.highlight ? "text-gold" : "text-muted-foreground"}`} />
                           <span>{item.label}</span>
                         </span>
-                        {item.highlight && (
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold/15 text-gold">
-                            Audio
-                          </span>
-                        )}
                       </Link>
                     );
                   })}

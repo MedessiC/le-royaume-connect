@@ -22,18 +22,14 @@ const SupportSection = () => {
   }, []);
 
   return (
-    <section className="py-24 md:py-32 bg-background relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60rem] h-[30rem] rounded-full bg-gradient-to-r from-royal/6 via-transparent to-gold/6 blur-3xl" />
-      </div>
-
-      <div ref={ref} className="relative container mx-auto px-4">
+    <section className="py-20 md:py-28 bg-background">
+      <div ref={ref} className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-14 items-center max-w-5xl mx-auto">
           {/* Left */}
           <div className={`transition-all duration-700 ${visible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
-            <div className="section-eyebrow mb-6">Soutien</div>
+            <div className="section-eyebrow mb-4">Soutien</div>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-5 leading-tight">
-              Aidez-nous à <span className="text-gradient-gold">grandir</span>
+              Aidez-nous à grandir
             </h2>
             <p className="text-muted-foreground mb-7 leading-relaxed text-sm">
               Le Règne Millénaire grandit grâce au soutien de nos fidèles membres. Chaque contribution nous aide à :
@@ -48,7 +44,7 @@ const SupportSection = () => {
             </ul>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link to="/donate">
-                <Button size="lg" className="bg-gold hover:bg-gold/90 text-foreground inline-flex items-center gap-2 rounded-full px-7">
+                <Button size="lg" className="bg-gold hover:bg-gold-light text-slate-950 font-semibold inline-flex items-center gap-2 rounded-full px-7 transition-colors">
                   <Heart className="w-4 h-4" /> Faire un don
                 </Button>
               </Link>

@@ -37,8 +37,8 @@ const LazyFacade = ({ poster, onActivate }: { poster: string | null; onActivate:
       ) : (
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-royal/60 to-slate-950" aria-hidden="true" />
       )}
-      <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-gold/20 backdrop-blur-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-slate-950 shadow-gold">
+      <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gold/20 transition-colors group-hover:bg-gold/30">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gold text-slate-950">
           <Play className="ml-0.5 h-5 w-5 fill-current" />
         </div>
       </div>

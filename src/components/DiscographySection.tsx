@@ -76,9 +76,11 @@ const DiscographySection = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 md:mb-12">
           <div>
-            <div className="section-eyebrow mb-2">Œuvre Musicale du Roi</div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark dark:text-gold mb-2">
+              Œuvre Musicale du Roi
+            </p>
             <h2 className="font-display text-2xl md:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
-              Discographie de <span className="text-gold notranslate" translate="no">ZOVIZO</span>
+              Discographie de <span className="notranslate" translate="no">ZOVIZO</span>
             </h2>
             <p className="text-muted-foreground text-xs sm:text-sm max-w-xl mt-2">
               Cantiques, hymnes et compositions spirituelles dédiés à l'extension du Règne Millénaire.
@@ -97,7 +99,7 @@ const DiscographySection = () => {
               </Button>
             )}
             <Link to="/discographie">
-              <Button className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm gap-1.5">
+              <Button className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm gap-1.5 transition-colors">
                 Catalogue complet <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
@@ -107,12 +109,12 @@ const DiscographySection = () => {
         {/* Responsive Streaming Spotlight + List */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-5 items-stretch">
           {/* Featured Royal Card */}
-          <div className="rounded-2xl border border-gold/30 bg-gradient-to-br from-slate-950 via-royal-deep/90 to-slate-950 text-white p-5 sm:p-7 flex flex-col justify-between shadow-royal">
+          <div className="rounded-2xl border border-gold/30 bg-slate-950 text-white p-5 sm:p-7 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold text-slate-950 text-xs font-extrabold uppercase tracking-wider">
-                <Crown className="w-3.5 h-3.5" /> À la Une
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold">
+                <Crown className="w-3.5 h-3.5" /> À la une
               </span>
-              <span className="text-xs font-mono text-amber-200">
+              <span className="text-xs text-slate-300">
                 {getReleaseTypeLabel(featured.release_type)}
                 {featured.release_year ? ` · ${featured.release_year}` : ""}
                 {featured.duration_seconds ? ` · ${formatTrackDuration(featured.duration_seconds)}` : ""}

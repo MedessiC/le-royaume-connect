@@ -210,7 +210,7 @@ const Donate = () => {
           onClick={() => setPhonePanelOpen((open) => !open)}
           aria-label="Nous appeler directement"
           title="Nous appeler directement"
-          className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-background bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 transition-transform hover:scale-110 hover:bg-emerald-700 active:scale-95"
+          className="flex h-13 w-13 p-3.5 items-center justify-center rounded-full border border-emerald-700/40 bg-emerald-600 text-white shadow-md transition-colors hover:bg-emerald-700"
         >
           {phonePanelOpen ? <X className="h-5 w-5" /> : <Phone className="h-5 w-5" />}
         </button>

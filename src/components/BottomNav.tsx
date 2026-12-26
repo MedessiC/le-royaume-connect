@@ -57,7 +57,7 @@ const BottomNav = () => {
     >
       {/* Loading bar */}
       {pageLoading && (
-        <div className="absolute inset-x-8 -top-1.5 h-[2px] rounded-full bg-gradient-to-r from-transparent via-gold to-transparent animate-pulse" />
+        <div className="absolute inset-x-8 -top-1.5 h-[2px] rounded-full bg-gold" />
       )}
 
       {/* Container */}
@@ -91,7 +91,7 @@ const BottomNav = () => {
                     return (
                       <>
                         {active && (
-                          <span className="absolute top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gold shadow-[0_0_6px_hsl(51_100%_50%/0.7)]" />
+                          <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-5 h-0.5 rounded-full bg-gold" />
                         )}
                         <span className={`w-5 h-5 flex items-center justify-center transition-transform duration-200 ${active ? "scale-110" : ""}`}>
                           {item.icon}

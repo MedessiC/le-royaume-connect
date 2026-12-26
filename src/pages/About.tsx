@@ -6,7 +6,6 @@ import SEO from "@/components/SEO";
 import MapComponent from "@/components/MapComponent";
 import GoldBadge from "@/components/GoldBadge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Cross,
@@ -131,17 +130,11 @@ const About = () => {
       <main className="flex-1 pt-16">
 
         {/* ── 1. HERO ── */}
-        <section className="relative overflow-hidden bg-slate-950 text-white py-16 sm:py-24 border-b border-border/40">
-          {/* ambient glows */}
-          <div className="absolute inset-0 pointer-events-none z-0">
-            <div className="absolute -top-20 left-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-gold/10 rounded-full blur-[120px]" />
-            <div className="absolute bottom-0 right-0 w-64 h-64 bg-royal/20 rounded-full blur-[100px]" />
-          </div>
-
-          <div className="relative z-10 container mx-auto px-4 max-w-4xl text-center">
-            <Badge variant="outline" className="border-gold/40 text-gold bg-gold/10 px-4 py-1 text-xs font-bold uppercase tracking-widest mb-5 inline-block">
+        <section className="bg-slate-950 text-white py-16 sm:py-24 border-b border-border/40">
+          <div className="container mx-auto px-4 max-w-4xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold mb-4">
               Mouvement Spirituel Mondial
-            </Badge>
+            </p>
 
             <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-5 text-white leading-tight">
               MILLENIUM{" "}
@@ -161,7 +154,7 @@ const About = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 to="/feed"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gold text-slate-950 px-6 py-3 text-sm font-bold shadow-gold hover:bg-gold-light transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gold text-slate-950 px-6 py-3 text-sm font-bold hover:bg-gold-light transition-colors"
               >
                 <span>Explorer les enseignements</span>
                 <ArrowRight className="w-4 h-4" />
@@ -308,14 +301,14 @@ const About = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {nomEtymologie.map((item) => (
-                      <div key={item.mot} className="p-4 rounded-xl bg-secondary border border-border space-y-2">
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div key={item.mot} className="pt-3 border-t border-border/60 first:border-t-0 first:pt-0 space-y-1">
+                        <div className="flex items-baseline justify-between gap-2 flex-wrap">
                           <span className="font-display text-base font-bold text-foreground notranslate" translate="no">
                             {item.mot}
                           </span>
-                          <Badge variant="outline" className="text-[10px] uppercase font-semibold shrink-0">
+                          <span className="text-[11px] uppercase font-semibold text-gold-dark dark:text-gold shrink-0">
                             {item.origine}
-                          </Badge>
+                          </span>
                         </div>
                         <p className="text-xs text-muted-foreground leading-relaxed">{item.sens}</p>
                       </div>
@@ -479,9 +472,9 @@ const About = () => {
           <div className="container mx-auto px-4 max-w-5xl">
 
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <Badge variant="outline" className="border-gold/40 text-gold bg-gold/10 px-3 py-1 text-xs font-bold uppercase tracking-widest mb-3 inline-block">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold mb-3">
                 Localisation Officielle
-              </Badge>
+              </p>
               <h2 className="font-display text-2xl sm:text-4xl font-bold text-white mb-2">
                 <span className="notranslate" translate="no">Sion</span>{" "}—{" "}
                 <span className="text-gold notranslate" translate="no">Banikoara, Bénin</span>

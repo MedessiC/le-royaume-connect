@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -511,24 +510,18 @@ const TeachingDetail = () => {
     return (
       <div className="min-h-screen flex flex-col bg-slate-950">
         <Navbar />
-        <main className="relative flex flex-1 items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(hsl(0_0%_100%_/_0.08)_1px,transparent_1px),linear-gradient(90deg,hsl(0_0%_100%_/_0.08)_1px,transparent_1px)] [background-size:48px_48px]" />
-          <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-3xl" />
-
+        <main className="relative flex flex-1 items-center justify-center">
           <div className="relative flex flex-col items-center">
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-gold/30 bg-white/5 shadow-[0_0_60px_hsl(43_92%_50%_/_0.18)]">
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-gold/30 bg-white/5">
               <span className="absolute inset-0 rounded-full border-2 border-transparent border-t-gold border-r-gold/30 animate-spin" />
               <img
                 src="/android-chrome-512x512.png"
                 alt="Logo du Règne Millénaire"
-                className="h-16 w-16 object-contain animate-pulse"
+                className="h-16 w-16 object-contain"
               />
             </div>
             <p className="mt-6 font-display text-xs font-bold uppercase tracking-[0.28em] text-white">MILLENIUM</p>
-            <p className="mt-2 text-xs text-white/55">Préparation de l'enseignement</p>
-            <div className="mt-5 h-1 w-40 overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-gold to-transparent animate-[loader-sweep_0.9s_ease-in-out_infinite]" />
-            </div>
+            <p className="mt-2 text-xs text-white/60">Préparation de l'enseignement</p>
           </div>
         </main>
         <Footer />
@@ -659,45 +652,30 @@ const TeachingDetail = () => {
             </button>
           </div>
 
-          {/* ── Meta chips ── */}
-          <div className="flex flex-wrap items-center gap-2 mt-6">
+          {/* ── Meta row ── */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-6 text-xs text-muted-foreground">
             {teaching.categories?.name && (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gold/10 border border-gold/25 text-gold text-[11px] font-bold tracking-[0.14em] uppercase">
+              <span className="font-bold tracking-wider uppercase text-gold-dark dark:text-gold">
                 {teaching.categories.name}
               </span>
             )}
             {teaching.country && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary border border-border text-[11px] font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-1">
                 <MapPin className="w-3 h-3" />
                 {teaching.country}
               </span>
             )}
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary border border-border text-[11px] font-medium text-muted-foreground">
+            <span className="inline-flex items-center gap-1">
               <BookOpen className="w-3 h-3" />
               {readingTime} min de lecture
             </span>
           </div>
 
-          {/* ── Title Block — redesigned ── */}
-          <div className="mt-6 mb-6">
-            {/* Decorative golden rule */}
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-[3px] w-10 rounded-full bg-gradient-to-r from-gold to-amber-400" />
-              <div className="h-[3px] w-4 rounded-full bg-gold/40" />
-              <div className="h-[3px] w-2 rounded-full bg-gold/20" />
-            </div>
-
-            <h1 className="font-display text-[1.85rem] sm:text-4xl md:text-5xl font-extrabold leading-[1.12] tracking-tight mb-0">
-              <span className="bg-gradient-to-br from-foreground via-foreground/90 to-foreground/70 bg-clip-text text-transparent">
-                {teaching.title}
-              </span>
+          {/* ── Title Block ── */}
+          <div className="mt-4 mb-6 pb-5 border-b border-border">
+            <h1 className="font-display text-[1.85rem] sm:text-4xl md:text-5xl font-extrabold leading-[1.12] tracking-tight text-foreground mb-0">
+              {teaching.title}
             </h1>
-
-            {/* Bottom decorative accent */}
-            <div className="mt-4 flex items-center gap-2">
-              <div className="h-px flex-1 bg-gradient-to-r from-gold/50 to-transparent" />
-              <div className="w-1.5 h-1.5 rounded-full bg-gold" />
-            </div>
           </div>
 
           {/* ── Excerpt / Lead ── */}
@@ -717,9 +695,6 @@ const TeachingDetail = () => {
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="font-bold text-sm text-foreground">@leregnemillenaire</span>
                   <GoldBadge hasGoldBadge={true} />
-                  <Badge variant="secondary" className="bg-gold/20 text-gold border-gold/30 text-[10px] font-bold tracking-wide ml-1">
-                    Officiel
-                  </Badge>
                 </div>
                 <span className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
                   <Calendar className="w-3 h-3" />
@@ -857,7 +832,7 @@ const TeachingDetail = () => {
                       country: teaching.country,
                     })
                   }
-                  className="flex-shrink-0 bg-gold hover:bg-gold/90 text-slate-950 font-bold rounded-full w-11 h-11 p-0 flex items-center justify-center shadow-gold"
+                  className="flex-shrink-0 bg-gold hover:bg-gold-light text-slate-950 font-bold rounded-full w-11 h-11 p-0 flex items-center justify-center transition-colors"
                 >
                   {currentTrack?.id === teaching.id && isPlaying ? (
                     <Pause className="w-5 h-5 fill-current" />
@@ -937,7 +912,7 @@ const TeachingDetail = () => {
                       <button
                         type="button"
                         onClick={() => setShowFullContent(true)}
-                        className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold text-slate-950 px-5 py-2.5 text-sm font-bold transition hover:bg-gold/90 shadow-gold"
+                        className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold text-slate-950 px-5 py-2.5 text-sm font-bold transition-colors hover:bg-gold-light"
                       >
                         <BookOpen className="w-4 h-4" />
                         Lire l'intégralité
@@ -1092,7 +1067,7 @@ const TeachingDetail = () => {
               <div className="text-center">
                 <Link
                   to="/feed"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-slate-950 font-bold text-sm hover:bg-gold/90 transition-all shadow-gold hover:shadow-xl hover:scale-105 active:scale-95"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-slate-950 font-bold text-sm hover:bg-gold-light transition-colors"
                 >
                   <BookOpen className="w-4 h-4" />
                   Voir tous les enseignements

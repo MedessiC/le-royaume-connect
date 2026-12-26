@@ -33,31 +33,29 @@ const EngagementSection = () => {
         </div>
 
         {/* 2x2 grid on mobile, 4 columns on desktop */}
-        <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto">
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 max-w-5xl mx-auto">
           {actions.map((action, i) => {
             const Icon = action.icon;
             return (
-              <Link key={i} to={action.link} className="group">
-                <div
-                  className={`h-full card-elevated rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-between transition-all duration-500 ${
-                    visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                  }`}
-                  style={{ transitionDelay: `${i * 100}ms` }}
-                >
-                  <div>
-                    <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br ${action.accent} flex items-center justify-center mb-3 sm:mb-4 shadow-sm group-hover:scale-105 transition-transform`}>
-                      <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={1.75} />
-                    </div>
-                    <h3 className="font-display text-xs sm:text-sm font-bold text-foreground mb-1 group-hover:text-primary transition-colors leading-tight">
-                      {action.title}
-                    </h3>
-                    <p className="text-[0.7rem] sm:text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-2">
-                      {action.desc}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1 text-[0.75rem] font-bold text-primary pt-2 border-t border-border/50">
-                    Accéder <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                  </div>
+              <Link
+                key={i}
+                to={action.link}
+                className={`group flex flex-col justify-between border-t border-border pt-5 pb-2 transition-all duration-500 hover:border-gold ${
+                  visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                }`}
+                style={{ transitionDelay: `${i * 80}ms` }}
+              >
+                <div>
+                  <Icon className="w-5 h-5 text-gold-dark dark:text-gold mb-3" strokeWidth={1.75} aria-hidden="true" />
+                  <h3 className="font-display text-sm sm:text-base font-bold text-foreground mb-1.5 group-hover:text-gold-dark dark:group-hover:text-gold transition-colors leading-tight">
+                    {action.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground mb-3 leading-relaxed">
+                    {action.desc}
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
+                  Accéder <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
             );

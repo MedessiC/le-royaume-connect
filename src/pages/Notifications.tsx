@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -149,12 +148,12 @@ const NotificationsPage = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl sm:text-4xl font-display font-extrabold tracking-tight">
-                  Vos <span className="text-gradient-gold">Notifications</span>
+                  Vos Notifications
                 </h1>
                 {unreadCount > 0 && (
-                  <Badge className="bg-gold text-slate-950 font-extrabold text-xs">
-                    {unreadCount} non lue{unreadCount > 1 ? "s" : ""}
-                  </Badge>
+                  <span className="text-xs font-semibold text-gold-dark dark:text-gold">
+                    ({unreadCount} non lue{unreadCount > 1 ? "s" : ""})
+                  </span>
                 )}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
@@ -202,9 +201,9 @@ const NotificationsPage = () => {
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id as FilterType)}
-              className={`px-3.5 py-1.5 rounded-2xl text-xs font-bold transition-all shrink-0 ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors shrink-0 ${
                 filter === f.id
-                  ? "bg-gold text-slate-950 shadow-gold"
+                  ? "bg-gold text-slate-950"
                   : "bg-card border border-border/60 text-muted-foreground hover:text-foreground hover:bg-secondary"
               }`}
             >
@@ -263,9 +262,9 @@ const NotificationsPage = () => {
                     {/* Content */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1 flex-wrap">
-                        <Badge className={`text-[10px] font-extrabold border ${badgeInfo.class}`}>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-gold-dark dark:text-gold">
                           {badgeInfo.label}
-                        </Badge>
+                        </span>
                         <span className="text-[11px] text-muted-foreground">
                           {new Date(notif.created_at).toLocaleDateString("fr-FR", {
                             day: "numeric",

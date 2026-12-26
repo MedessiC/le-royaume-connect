@@ -36,14 +36,14 @@ const GoldPlayButton = ({
   return (
     <div
       className={cn(
-        "rounded-full bg-gold/20 backdrop-blur-sm flex items-center justify-center",
+        "rounded-full bg-gold/20 flex items-center justify-center",
         sizes.outer,
         className,
       )}
     >
       <div
         className={cn(
-          "rounded-full bg-gold flex items-center justify-center shadow-gold text-slate-950",
+          "rounded-full bg-gold flex items-center justify-center text-slate-950",
           sizes.inner,
         )}
       >

@@ -127,12 +127,11 @@ const Profile = () => {
             <CardContent className="space-y-6 pt-6">
               {/* Avatar Section */}
               <div className="flex flex-col items-center text-center gap-4">
-                <div className="relative group">
-                  <div className="absolute inset-0 bg-gradient-to-br from-gold/20 to-royal/20 rounded-full blur-2xl -z-10" />
+                <div className="relative">
                   <UserAvatar
                     src={profile.avatar_url}
                     name={profile.full_name || "Membre"}
-                    className="h-32 w-32 border-4 border-gold/30 shadow-lg"
+                    className="h-32 w-32 border-2 border-gold/40"
                   />
                 </div>
 

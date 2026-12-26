@@ -73,7 +73,7 @@ const TestimonialsSection = () => {
           {testimonials.map((t, i) => (
             <div
               key={t.id}
-              className="group relative flex-shrink-0 w-[85%] sm:w-[70%] md:w-auto snap-center card-elevated rounded-2xl p-7 pt-10 transition-all duration-300 hover:border-gold/40 hover:shadow-gold"
+              className="group relative flex-shrink-0 w-[85%] sm:w-[70%] md:w-auto snap-center card-elevated rounded-2xl p-7 pt-10 transition-colors duration-200 hover:border-gold/40"
               style={{ animationDelay: `${i * 100}ms` }}
             >
               {/* Quote mark */}

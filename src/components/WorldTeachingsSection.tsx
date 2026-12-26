@@ -92,8 +92,8 @@ const WorldTeachingsSection = () => {
               to={`/feed?country=${encodeURIComponent(item.country || '')}`}
               className="group"
             >
-              <div className="card-elevated rounded-2xl h-28 flex flex-col items-center justify-center p-4 text-center hover:border-gold/40 hover:shadow-gold transition-all duration-300">
-                <div className="text-3xl mb-2 group-hover:scale-110 transition-transform duration-300">
+              <div className="card-elevated rounded-2xl h-28 flex flex-col items-center justify-center p-4 text-center hover:border-gold/50 transition-colors duration-200">
+                <div className="text-3xl mb-2">
                   {FLAG_MAP[item.country || ""] || "🌍"}
                 </div>
                 <h3 className="font-semibold text-xs text-foreground mb-0.5 group-hover:text-primary transition-colors truncate w-full text-center">

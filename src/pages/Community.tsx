@@ -426,20 +426,17 @@ const Community = () => {
       
       // If active, render a luminous slim row
       return (
-        <div className="flex flex-col sm:flex-row gap-2 border-b border-gold/20 bg-gradient-to-r from-slate-900/60 to-slate-950/60 backdrop-blur-md p-2.5 text-xs">
+        <div className="flex flex-col sm:flex-row gap-2 border-b border-border/70 bg-slate-950 p-2.5 text-xs">
           {callActive && (
-            <div className="flex-grow flex items-center justify-between bg-emerald-950/80 border border-emerald-500/30 rounded-2xl px-3.5 py-2.5 shadow-lg shadow-emerald-900/20">
-              <div className="flex items-center gap-2.5">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-                </span>
+            <div className="flex-grow flex items-center justify-between bg-emerald-950/70 border border-emerald-500/30 rounded-xl px-3.5 py-2">
+              <div className="flex items-center gap-2">
+                <PhoneCall className="h-3.5 w-3.5 text-emerald-400" />
                 <span className="font-semibold text-emerald-100">Appel général en cours</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Button
                   size="sm"
-                  className="h-8 px-3 text-[11px] rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold shadow-md shadow-emerald-700/40"
+                  className="h-8 px-3 text-[11px] rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold"
                   onClick={() => startLiveKitSession("call")}
                 >
                   Rejoindre
@@ -453,18 +450,15 @@ const Community = () => {
             </div>
           )}
           {liveActive && (
-            <div className="flex-grow flex items-center justify-between bg-red-950/80 border border-red-500/30 rounded-2xl px-3.5 py-2.5 shadow-lg shadow-red-900/20">
-              <div className="flex items-center gap-2.5">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
-                </span>
+            <div className="flex-grow flex items-center justify-between bg-red-950/70 border border-red-500/30 rounded-xl px-3.5 py-2">
+              <div className="flex items-center gap-2">
+                <Radio className="h-3.5 w-3.5 text-red-400" />
                 <span className="font-semibold text-red-100">Live communautaire actif</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Button
                   size="sm"
-                  className="h-8 px-3 text-[11px] rounded-full bg-red-500 hover:bg-red-400 text-white font-bold shadow-md shadow-red-700/40"
+                  className="h-8 px-3 text-[11px] rounded-full bg-red-600 hover:bg-red-500 text-white font-bold"
                   onClick={() => startLiveKitSession(isAdmin ? "live-host" : "viewer")}
                 >
                   {isAdmin ? "Entrer" : "Suivre"}
@@ -485,9 +479,9 @@ const Community = () => {
     return (
       <div className="space-y-3">
         {/* ── Group Call Card ── */}
-        <div className={`rounded-2xl border p-3 transition-all ${
+        <div className={`rounded-2xl border p-3 transition-colors ${
           callActive
-            ? "border-emerald-500/40 bg-gradient-to-br from-emerald-950/70 to-slate-900/80 shadow-lg shadow-emerald-900/20"
+            ? "border-emerald-500/40 bg-emerald-950/50"
             : "border-border bg-card/60"
         }`}>
           <div className="flex items-center justify-between mb-3">
@@ -504,14 +498,9 @@ const Community = () => {
                 </p>
               </div>
             </div>
-            {callActive ? (
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
-            ) : (
-              <span className="h-2.5 w-2.5 rounded-full bg-muted" />
-            )}
+            <span className={`text-[10px] font-bold uppercase tracking-wider ${callActive ? "text-emerald-400" : "text-muted-foreground"}`}>
+              {callActive ? "Actif" : "Off"}
+            </span>
           </div>
           <div className="flex gap-2">
             <Button
@@ -519,7 +508,7 @@ const Community = () => {
               size="sm"
               className={`flex-1 rounded-full font-semibold text-xs ${
                 callActive
-                  ? "bg-emerald-500 hover:bg-emerald-400 text-white shadow-md shadow-emerald-800/40"
+                  ? "bg-emerald-600 hover:bg-emerald-500 text-white"
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
               }`}
               disabled={startingSession === "call" || (!isAdmin && !callActive)}
@@ -537,9 +526,9 @@ const Community = () => {
         </div>
 
         {/* ── Live Stream Card ── */}
-        <div className={`rounded-2xl border p-3 transition-all ${
+        <div className={`rounded-2xl border p-3 transition-colors ${
           liveActive
-            ? "border-red-500/40 bg-gradient-to-br from-red-950/70 to-slate-900/80 shadow-lg shadow-red-900/20"
+            ? "border-red-500/40 bg-red-950/50"
             : "border-border bg-card/60"
         }`}>
           <div className="flex items-center justify-between mb-3">
@@ -556,12 +545,10 @@ const Community = () => {
                 </p>
               </div>
             </div>
-            <span className={`rounded-full px-2 py-0.5 text-[10px] font-black tracking-widest ${
-              liveActive
-                ? "bg-red-500 text-white shadow shadow-red-700/50"
-                : "bg-muted text-muted-foreground"
+            <span className={`text-[10px] font-bold uppercase tracking-widest ${
+              liveActive ? "text-red-400" : "text-muted-foreground"
             }`}>
-              {liveActive ? "LIVE" : "OFF"}
+              {liveActive ? "Direct" : "Off"}
             </span>
           </div>
           <div className="flex gap-2">
@@ -569,11 +556,11 @@ const Community = () => {
               <Button
                 type="button"
                 size="sm"
-                className="flex-1 rounded-full font-semibold text-xs bg-red-500 hover:bg-red-400 text-white shadow-md shadow-red-800/40"
+                className="flex-1 rounded-full font-semibold text-xs bg-red-600 hover:bg-red-500 text-white"
                 disabled={startingSession === "viewer"}
                 onClick={() => startLiveKitSession(isAdmin ? "live-host" : "viewer")}
               >
-                <Radio className="h-3.5 w-3.5 mr-1 animate-pulse" />
+                <Radio className="h-3.5 w-3.5 mr-1" />
                 {isAdmin ? "Entrer" : "Suivre"}
               </Button>
             ) : (

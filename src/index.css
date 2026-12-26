@@ -54,7 +54,7 @@
     --shadow-md: 0 6px 16px hsl(220 20% 10% / 0.08), 0 12px 32px hsl(220 20% 10% / 0.06);
     --shadow-lg: 0 12px 32px hsl(220 20% 10% / 0.12), 0 24px 64px hsl(220 20% 10% / 0.08);
     --shadow-royal: 0 16px 48px hsl(228 68% 30% / 0.16);
-    --shadow-gold: 0 10px 30px hsl(43 92% 50% / 0.2);
+    --shadow-gold: 0 2px 10px hsl(0 0% 0% / 0.14);
     --shadow-card: var(--shadow-sm);
     --shadow-card-hover: var(--shadow-md);
 
@@ -109,7 +109,7 @@
     --shadow-md: 0 6px 16px hsl(0 0% 0% / 0.3), 0 12px 32px hsl(0 0% 0% / 0.22);
     --shadow-lg: 0 12px 32px hsl(0 0% 0% / 0.35), 0 24px 64px hsl(0 0% 0% / 0.25);
     --shadow-royal: 0 16px 48px hsl(228 76% 62% / 0.14);
-    --shadow-gold: 0 10px 30px hsl(43 92% 56% / 0.16);
+    --shadow-gold: 0 2px 10px hsl(0 0% 0% / 0.28);
     --shadow-card: var(--shadow-sm);
     --shadow-card-hover: var(--shadow-md);
   }
@@ -245,13 +245,12 @@
     background: hsl(var(--gold)) !important;
     color: hsl(224 35% 8%) !important;
     border: none !important;
-    box-shadow: 0 4px 20px hsl(43 92% 50% / 0.35) !important;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease !important;
   }
   .hero-btn-primary:hover {
-    background: hsl(45 100% 58%) !important;
-    box-shadow: 0 8px 30px hsl(43 92% 50% / 0.5), 0 0 0 3px hsl(43 92% 50% / 0.2) !important;
-    transform: translateY(-2px);
+    background: hsl(45 100% 56%) !important;
+    box-shadow: none !important;
   }
 
   .bg-about-hero {
@@ -286,14 +285,12 @@
     border-radius: 9999px !important;
     background: hsl(0 0% 100% / 0.08) !important;
     color: #ffffff !important;
-    border: 1px solid hsl(0 0% 100% / 0.18) !important;
-    backdrop-filter: blur(12px) !important;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    border: 1px solid hsl(0 0% 100% / 0.22) !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease !important;
   }
   .hero-btn-secondary:hover {
-    background: hsl(0 0% 100% / 0.15) !important;
-    border-color: hsl(0 0% 100% / 0.35) !important;
-    transform: translateY(-2px);
+    background: hsl(0 0% 100% / 0.14) !important;
+    border-color: hsl(0 0% 100% / 0.38) !important;
   }
 }
 
@@ -319,13 +316,10 @@
     background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
     border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    transition: border-color 0.2s ease;
   }
   .card-elevated:hover {
-    box-shadow: var(--shadow-card-hover);
-    border-color: hsl(var(--royal) / 0.3);
-    transform: translateY(-2px);
+    border-color: hsl(var(--royal) / 0.35);
   }
   .dark .card-elevated:hover { border-color: hsl(var(--gold) / 0.25); }
 

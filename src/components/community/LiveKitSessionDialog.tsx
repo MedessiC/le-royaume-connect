@@ -2,7 +2,6 @@ import "@livekit/components-styles";
 
 import { LiveKitRoom, RoomAudioRenderer, VideoConference } from "@livekit/components-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/badge";
 import { PhoneCall, Video, Mic, Volume2, ShieldCheck, X, Radio } from "lucide-react";
 import UserAvatar from "@/components/UserAvatar";
 
@@ -30,26 +29,19 @@ const LiveKitSessionDialog = ({
       <DialogContent className="h-[100dvh] w-screen max-w-none border-0 p-0 sm:h-[90dvh] sm:w-[94vw] sm:max-w-6xl sm:rounded-3xl sm:border border-gold/30 shadow-2xl overflow-hidden bg-slate-950 text-white">
         
         {/* ── Luminous Header ── */}
-        <DialogHeader className="border-b border-white/10 px-4 py-3 sm:px-6 sm:py-4 bg-slate-900/90 backdrop-blur-xl flex flex-row items-center justify-between space-y-0">
+        <DialogHeader className="border-b border-white/10 px-4 py-3 sm:px-6 sm:py-4 bg-slate-900 flex flex-row items-center justify-between space-y-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-gold/20 text-gold flex items-center justify-center shrink-0 border border-gold/40 shadow-gold">
-              {mode === "viewer" ? <Radio className="w-5 h-5 animate-pulse" /> : <Video className="w-5 h-5" />}
+            <div className="w-10 h-10 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0 border border-gold/40">
+              {mode === "viewer" ? <Radio className="w-5 h-5" /> : <Video className="w-5 h-5" />}
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <DialogTitle className="truncate text-base sm:text-lg font-bold text-white">
                   {title}
                 </DialogTitle>
-                <Badge
-                  variant="outline"
-                  className="border-emerald-500/40 text-emerald-400 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0 flex items-center gap-1"
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                  </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 shrink-0">
                   {mode === "viewer" ? "En direct" : "Appel actif"}
-                </Badge>
+                </span>
               </div>
               <p className="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-gold" />
@@ -132,15 +124,15 @@ const LiveKitSessionDialog = ({
           ) : (
             <div className="flex flex-col h-full items-center justify-center p-6 text-center space-y-6">
               <div className="relative">
-                <div className="w-24 h-24 rounded-full p-1 bg-gradient-to-br from-gold via-amber-300 to-royal shadow-2xl animate-pulse">
+                <div className="w-24 h-24 rounded-full p-1 bg-gold/25 border border-gold/50">
                   <UserAvatar
                     name="Le Règne Millénaire"
                     src="/android-chrome-512x512.png"
                     className="w-full h-full rounded-full"
                   />
                 </div>
-                <div className="absolute -bottom-1 -right-1 bg-gold text-slate-950 p-2 rounded-full shadow-lg">
-                  <PhoneCall className="w-4 h-4 animate-bounce" />
+                <div className="absolute -bottom-1 -right-1 bg-gold text-slate-950 p-2 rounded-full">
+                  <PhoneCall className="w-4 h-4" />
                 </div>
               </div>
 
@@ -151,8 +143,8 @@ const LiveKitSessionDialog = ({
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gold">
-                <Volume2 className="w-4 h-4 animate-pulse" />
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gold">
+                <Volume2 className="w-4 h-4" />
                 <span>Prêt pour l'échange en direct</span>
               </div>
             </div>

@@ -69,7 +69,7 @@ const FloatingAudioPlayer = () => {
           <button
             onClick={togglePlay}
             aria-label={isPlaying ? "Pause" : "Lecture"}
-            className="w-7 h-7 rounded-full bg-gold text-slate-950 flex items-center justify-center font-bold hover:scale-105 transition-transform"
+            className="w-7 h-7 rounded-full bg-gold hover:bg-gold-light text-slate-950 flex items-center justify-center font-bold transition-colors"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5" />}
           </button>
@@ -197,7 +197,7 @@ const FloatingAudioPlayer = () => {
               <button
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause" : "Lecture"}
-                className="w-10 h-10 rounded-full bg-gold text-slate-950 flex items-center justify-center font-bold hover:scale-105 shadow-gold transition-transform"
+                className="w-10 h-10 rounded-full bg-gold hover:bg-gold-light text-slate-950 flex items-center justify-center font-bold transition-colors"
               >
                 {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
               </button>

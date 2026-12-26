@@ -20,37 +20,32 @@ const CommunitySection = () => {
   }, []);
 
   return (
-    <section id="community" className="relative overflow-hidden py-24 md:py-32 bg-slate-950 text-white">
-      {/* Background texture */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(0_0%_100%_/_0.03)_1px,transparent_1px),linear-gradient(to_bottom,hsl(0_0%_100%_/_0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-
-      <div className="relative container mx-auto px-4">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-gold text-xs font-semibold uppercase tracking-widest mb-4">
-            Pourquoi Nous Rejoindre
-          </div>
+    <section id="community" className="py-20 md:py-28 bg-slate-950 text-white">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <div className="max-w-2xl mb-12 md:mb-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold mb-3">
+            Pourquoi nous rejoindre
+          </p>
           <h2 className="font-display text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Un Espace Souverain pour <span className="text-gradient-gold">Chaque Membre</span>
+            Un Espace Souverain pour Chaque Membre
           </h2>
-          <p className="text-white/70 max-w-xl mx-auto text-sm leading-relaxed">
+          <p className="text-white/70 text-sm md:text-base leading-relaxed">
             Notre plateforme réunit foi, enseignement et fraternité dans un espace numérique unique.
           </p>
         </div>
 
-        <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+        <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((f, i) => (
             <div
               key={f.title}
-              className={`group rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8 text-center hover:border-gold/40 hover:bg-white/10 transition-all duration-500 ${
+              className={`border-t border-white/15 pt-6 transition-all duration-500 ${
                 visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
-              style={{ transitionDelay: `${i * 100}ms` }}
+              style={{ transitionDelay: `${i * 80}ms` }}
             >
-              <div className="w-12 h-12 rounded-xl border border-gold/30 bg-gold/15 flex items-center justify-center mx-auto mb-5 text-gold group-hover:scale-105 transition-transform">
-                <f.icon className="w-5 h-5" />
-              </div>
+              <f.icon className="w-5 h-5 text-gold mb-4" aria-hidden="true" />
               <h3 className="font-display text-base font-bold text-white mb-2">{f.title}</h3>
-              <p className="font-body text-xs text-white/60 leading-relaxed">{f.desc}</p>
+              <p className="font-body text-sm text-white/65 leading-relaxed">{f.desc}</p>
             </div>
           ))}
         </div>

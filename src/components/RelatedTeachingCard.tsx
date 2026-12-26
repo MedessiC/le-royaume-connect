@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
-import { MapPin, ArrowRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { MapPin } from "lucide-react";
 import UserAvatar from "@/components/UserAvatar";
-import GoldBadge from "@/components/GoldBadge";
 import TeachingCoverFallback from "@/components/TeachingCoverFallback";
 import { getTeachingPath } from "@/lib/teachingUrl";
 
@@ -45,39 +43,36 @@ export const RelatedTeachingCard = ({
   return (
     <Link
       to={getTeachingPath({ id, slug })}
-      className="group overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col h-full"
+      className="group overflow-hidden rounded-xl border border-border bg-card transition-colors duration-200 hover:border-gold/50 flex flex-col h-full"
     >
       {/* Image Container */}
       {cover_image_url ? (
-        <div className="relative overflow-hidden bg-muted aspect-video w-full group-hover:opacity-90 transition-opacity">
+        <div className="relative overflow-hidden bg-muted aspect-video w-full">
           <img
             src={cover_image_url}
             alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover"
             loading="lazy"
           />
-          {category_name && (
-            <div className="absolute top-3 left-3">
-              <Badge className="bg-gold/90 text-background text-[10px] rounded-full font-bold">
-                {category_name}
-              </Badge>
-            </div>
-          )}
-          {country && (
-            <div className="absolute top-3 right-3">
-              <Badge variant="secondary" className="text-[10px] rounded-full bg-background/80 text-foreground">
-                <MapPin className="w-3 h-3 mr-1" />
-                {country}
-              </Badge>
-            </div>
-          )}
         </div>
       ) : (
         <TeachingCoverFallback title={title} className="aspect-video w-full h-full" />
       )}
 
       {/* Content */}
-      <div className="flex-1 flex flex-col p-4 space-y-3">
+      <div className="flex-1 flex flex-col p-4 space-y-2.5">
+        {(category_name || country) && (
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            {category_name && <span className="font-semibold text-gold-dark dark:text-gold">{category_name}</span>}
+            {country && (
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="w-3 h-3" />
+                {country}
+              </span>
+            )}
+          </div>
+        )}
+
         {/* Title */}
         <h3 className="font-display font-bold text-sm sm:text-base text-foreground line-clamp-2 group-hover:text-gold transition-colors leading-tight">
           {title}
@@ -94,27 +89,12 @@ export const RelatedTeachingCard = ({
         <div className="flex-1" />
 
         {/* Footer */}
-        <div className="space-y-3 border-t border-border/50 pt-3">
-          {/* Author */}
-          <div className="flex items-center gap-2">
-            <UserAvatar src="/android-chrome-512x512.png" name="Le Règne Millénaire" className="h-7 w-7 border border-gold/30" />
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-foreground truncate flex items-center gap-1">
-                {officialName}
-                <GoldBadge hasGoldBadge={true} className="w-3 h-3" />
-              </p>
-              <p className="text-[10px] text-muted-foreground">{formatDate(created_at)}</p>
-            </div>
+        <div className="border-t border-border/50 pt-3 flex items-center gap-2">
+          <UserAvatar src="/android-chrome-512x512.png" name="Le Règne Millénaire" className="h-7 w-7 border border-gold/30" />
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-semibold text-foreground truncate">{officialName}</p>
+            <p className="text-[11px] text-muted-foreground">{formatDate(created_at)}</p>
           </div>
-
-          {/* Read More Button */}
-          <button
-            type="button"
-            className="w-full flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold text-gold bg-gold/10 group-hover:bg-gold/20 transition-colors"
-          >
-            Lire la suite
-            <ArrowRight className="w-3 h-3" />
-          </button>
         </div>
       </div>
     </Link>

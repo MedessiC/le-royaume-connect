@@ -340,10 +340,9 @@ const Auth = () => {
 
         {/* Center Editorial Pitch */}
         <div className="relative z-10 flex flex-col gap-7 my-auto max-w-lg">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/30 bg-gold/10 text-gold text-xs font-semibold uppercase tracking-wider self-start">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Espace Membre Officiel</span>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold self-start">
+            Espace Membre Officiel
+          </p>
 
           <div>
             <h1 className="font-serif text-4xl xl:text-5xl font-bold text-white leading-[1.18] mb-4">
@@ -669,9 +668,9 @@ const Auth = () => {
                 type="submit"
                 disabled={loading || (mode === "forgot" && resetCooldown > 0)}
                 className="w-full h-12 flex items-center justify-center gap-2 rounded-full
-                  bg-gold hover:bg-gold/90 active:scale-[0.99]
+                  bg-gold hover:bg-gold-light
                   text-slate-950 font-display font-bold text-sm tracking-wide
-                  transition-all duration-200 shadow-gold hover:shadow-lg
+                  transition-colors duration-200
                   disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? (

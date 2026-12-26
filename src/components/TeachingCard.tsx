@@ -1,7 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Heart, MessageSquare, MapPin, Music, ArrowRight, Play, Pause } from "lucide-react";
 import UserAvatar from "@/components/UserAvatar";
-import GoldBadge from "@/components/GoldBadge";
 import ShareButton from "@/components/ShareButton";
 import SaveButton from "@/components/SaveButton";
 import TTSButton from "@/components/TTSButton";
@@ -147,7 +146,7 @@ export const TeachingCard = ({
 
           <button
             onClick={handlePlayAudio}
-            className="flex items-center justify-center gap-1.5 bg-gold text-slate-950 w-full py-2 rounded-full text-xs font-bold shadow-gold hover:scale-102 transition-transform"
+            className="flex items-center justify-center gap-1.5 bg-gold hover:bg-gold-light text-slate-950 w-full py-2 rounded-full text-xs font-bold transition-colors"
           >
             {isCurrentAudioPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5" />}
             <span>{isCurrentAudioPlaying ? "Pause" : "Écouter"}</span>
@@ -171,13 +170,9 @@ export const TeachingCard = ({
           <div className="flex items-center gap-3 border-b border-border px-4 py-3">
             <UserAvatar src="/android-chrome-512x512.png" name="Le Règne Millénaire" className="h-10 w-10 border-2 border-gold/40 flex-shrink-0" />
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="font-semibold text-sm text-foreground flex items-center gap-1">
-                  {officialName}
-                  <GoldBadge hasGoldBadge={true} className="w-3.5 h-3.5 flex-shrink-0" />
-                </span>
-                <span className="text-[10px] font-bold tracking-[0.15em] uppercase text-gold">Officiel</span>
-              </div>
+              <p className="font-semibold text-sm text-foreground truncate">
+                {officialName}
+              </p>
               <p className="text-xs text-muted-foreground">{formatDate(created_at)}</p>
             </div>
           </div>
@@ -296,11 +291,9 @@ export const TeachingCard = ({
             <div className="flex flex-wrap items-center justify-between gap-3 mb-2 pb-2 border-b border-border/40">
               <div className="flex items-center gap-2">
                 <UserAvatar src="/android-chrome-512x512.png" name="Le Règne Millénaire" className="h-6 w-6 border border-gold/40 flex-shrink-0" />
-                <span className="font-semibold text-xs text-foreground flex items-center gap-1">
+                <span className="font-semibold text-xs text-foreground">
                   {officialName}
-                  <GoldBadge hasGoldBadge={true} className="w-3 h-3 flex-shrink-0" />
                 </span>
-                <span className="text-[9px] font-bold tracking-wider text-gold uppercase bg-gold/10 px-1.5 py-0.5 rounded">Officiel</span>
               </div>
               <span className="text-xs text-muted-foreground">{formatDate(created_at)}</span>
             </div>

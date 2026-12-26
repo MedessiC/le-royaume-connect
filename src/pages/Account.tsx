@@ -247,18 +247,14 @@ const Account = () => {
           {/* ── Page Header ── */}
           <div className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/50 mb-8">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="px-2.5 py-0.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-[11px] font-extrabold uppercase tracking-wider">
-                  Espace Personnel
-                </span>
+              <div className="flex items-center gap-2.5 mb-1 text-xs font-semibold uppercase tracking-wider">
+                <span className="text-gold-dark dark:text-gold">Espace Personnel</span>
                 {isAdmin && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-royal/10 border border-royal/30 text-royal text-[11px] font-extrabold uppercase tracking-wider">
-                    Administrateur
-                  </span>
+                  <span className="text-royal dark:text-blue-300">· Administrateur</span>
                 )}
               </div>
               <h1 className="text-2xl sm:text-4xl font-display font-extrabold tracking-tight">
-                Mon <span className="text-gradient-gold">Compte</span>
+                Mon Compte
               </h1>
             </div>
 
@@ -378,9 +374,9 @@ const Account = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as ActiveTab)}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all shrink-0 ${
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-colors shrink-0 ${
                     isActive
-                      ? "bg-gold text-slate-950 shadow-gold"
+                      ? "bg-gold text-slate-950"
                       : "bg-card border border-border/60 text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                   }`}
                 >
@@ -464,7 +460,7 @@ const Account = () => {
                     />
                   </div>
 
-                  <Button type="submit" variant="hero" disabled={savingProfile} className="w-full sm:w-auto rounded-full h-12 px-8 shadow-gold">
+                  <Button type="submit" variant="hero" disabled={savingProfile} className="w-full sm:w-auto rounded-full h-12 px-8">
                     {savingProfile ? <><Loader2 className="w-4 h-4 animate-spin" /> Enregistrement…</> : "Enregistrer les modifications"}
                   </Button>
                 </form>
@@ -549,7 +545,7 @@ const Account = () => {
                         </div>
                       </div>
                     </div>
-                    <Button type="submit" variant="hero" disabled={savingPassword} className="w-full sm:w-auto rounded-full h-12 px-8 shadow-gold">
+                    <Button type="submit" variant="hero" disabled={savingPassword} className="w-full sm:w-auto rounded-full h-12 px-8">
                       {savingPassword ? "Mise à jour…" : "Mettre à jour le mot de passe"}
                     </Button>
                   </form>
@@ -609,7 +605,7 @@ const Account = () => {
                     </label>
                   </div>
 
-                  <Button type="submit" variant="hero" disabled={savingNotif} className="w-full sm:w-auto rounded-full h-12 px-8 shadow-gold">
+                  <Button type="submit" variant="hero" disabled={savingNotif} className="w-full sm:w-auto rounded-full h-12 px-8">
                     {savingNotif ? "Enregistrement…" : "Enregistrer les préférences"}
                   </Button>
                 </form>
@@ -639,7 +635,7 @@ const Account = () => {
                   </p>
                   <a
                     href={`mailto:contact@leregnemillenaire.com?subject=Assistance%20Compte%20MILLENIUM%20(${user.email})`}
-                    className="inline-flex items-center gap-2 rounded-full bg-gold hover:bg-gold/90 text-slate-950 font-extrabold text-xs tracking-wider uppercase px-6 py-3.5 shadow-gold transition-all"
+                    className="inline-flex items-center gap-2 rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs tracking-wider uppercase px-6 py-3.5 transition-colors"
                   >
                     Envoyer un e-mail au support
                     <ArrowUpRight className="w-4 h-4" />

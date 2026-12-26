@@ -8,7 +8,6 @@ import ShareButton from "@/components/ShareButton";
 import VideoPlayer from "@/components/VideoPlayer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -39,7 +38,6 @@ import {
   Radio,
   Search,
   Settings2,
-  Sparkles,
   Video,
   Youtube,
 } from "lucide-react";
@@ -247,17 +245,12 @@ const Discography = () => {
 
       <main className="flex-1 pt-14 sm:pt-16 pb-24 md:pb-16">
         {/* ── COMPACT STREAMING HERO (Proposal 2) ── */}
-        <section className="relative overflow-hidden border-b border-border/60 bg-slate-950 text-white">
-          <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-            <div className="absolute -top-24 left-1/4 w-80 h-80 rounded-full bg-gold/15 blur-[120px]" />
-            <div className="absolute bottom-0 right-1/5 w-80 h-80 rounded-full bg-royal/25 blur-[120px]" />
-          </div>
-
-          <div className="relative z-10 container mx-auto px-4 sm:px-6 max-w-6xl py-8 sm:py-12">
+        <section className="border-b border-border/60 bg-slate-950 text-white">
+          <div className="container mx-auto px-4 sm:px-6 max-w-6xl py-8 sm:py-12">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-start sm:items-center gap-4 sm:gap-6">
                 {/* Cover Medallion */}
-                <div className="relative w-20 h-20 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-gold/40 bg-gradient-to-br from-royal-deep via-slate-900 to-amber-700/70 shadow-gold flex-shrink-0 flex items-center justify-center">
+                <div className="relative w-20 h-20 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-gold/40 bg-slate-900 flex-shrink-0 flex items-center justify-center">
                   {featuredTrack?.cover_image_url ? (
                     <img
                       src={featuredTrack.cover_image_url}
@@ -284,22 +277,10 @@ const Discography = () => {
                   <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
                     Écoutez les compositions spirituelles, cantiques et clips dédiés à l'extension du Règne Millénaire. Lecture continue active sur tout le site.
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-300">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15">
-                      <Disc3 className="w-3.5 h-3.5 text-gold" />
-                      {tracks.length} {tracks.length > 1 ? "œuvres" : "œuvre"}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15">
-                      <Headphones className="w-3.5 h-3.5 text-gold" />
-                      {audioCount} audio{audioCount > 1 ? "s" : ""}
-                    </span>
-                    {videoCount > 0 && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15">
-                        <Video className="w-3.5 h-3.5 text-gold" />
-                        {videoCount} clip{videoCount > 1 ? "s" : ""}
-                      </span>
-                    )}
-                  </div>
+                  <p className="text-xs font-medium text-slate-300 pt-1">
+                    {tracks.length} {tracks.length > 1 ? "œuvres" : "œuvre"} · {audioCount} audio{audioCount > 1 ? "s" : ""}
+                    {videoCount > 0 ? ` · ${videoCount} clip${videoCount > 1 ? "s" : ""}` : ""}
+                  </p>
                 </div>
               </div>
 
@@ -308,7 +289,7 @@ const Discography = () => {
                 {audioCount > 0 && (
                   <Button
                     onClick={handlePlayAll}
-                    className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm px-5 py-2.5 h-auto shadow-gold gap-2"
+                    className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm px-5 py-2.5 h-auto gap-2 transition-colors"
                   >
                     {isQueuePlayingNow ? (
                       <>
@@ -373,9 +354,9 @@ const Discography = () => {
                 </button>
 
                 <div className="min-w-0 space-y-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gold/15 text-gold text-xs font-bold uppercase tracking-wider">
-                      <Sparkles className="w-3 h-3" /> À la Une
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="text-xs font-bold uppercase tracking-wider text-gold-dark dark:text-gold">
+                      À la une
                     </span>
                     <span className="text-xs text-muted-foreground font-medium">
                       {getReleaseTypeLabel(featuredTrack.release_type)}
@@ -722,9 +703,9 @@ const Discography = () => {
                                 : `Écouter ${track.title}`
                               : `Ouvrir ${track.title}`
                           }
-                          className={`w-9 h-9 rounded-full border flex items-center justify-center text-xs font-bold transition-all ${
+                          className={`w-9 h-9 rounded-full border flex items-center justify-center text-xs font-bold transition-colors ${
                             isTrackPlaying
-                              ? "bg-gold text-slate-950 border-gold shadow-gold"
+                              ? "bg-gold text-slate-950 border-gold"
                               : isSelected
                               ? "bg-gold/20 text-gold border-gold/40"
                               : "bg-background text-muted-foreground border-border hover:border-gold hover:text-gold"
@@ -777,9 +758,9 @@ const Discography = () => {
                               {track.title}
                             </button>
                             {track.is_featured && (
-                              <Badge variant="outline" className="border-gold/40 text-gold bg-gold/10 text-[10px] shrink-0">
-                                Phare
-                              </Badge>
+                              <span className="text-[11px] font-semibold text-gold-dark dark:text-gold shrink-0">
+                                Sélection
+                              </span>
                             )}
                           </div>
                           <p className="text-xs text-muted-foreground truncate mt-0.5">
@@ -791,15 +772,9 @@ const Discography = () => {
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <Badge variant="secondary" className="text-xs font-semibold">
-                          {getReleaseTypeLabel(track.release_type)}
-                        </Badge>
-                        {track.video_url && (
-                          <Badge variant="outline" className="border-red-500/30 text-red-500 bg-red-500/10 text-xs">
-                            Clip
-                          </Badge>
-                        )}
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground font-medium">
+                        <span>{getReleaseTypeLabel(track.release_type)}</span>
+                        {track.video_url && <span className="text-red-500">· Clip</span>}
                       </div>
 
                       <div className="flex items-center gap-1.5">

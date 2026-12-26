@@ -80,9 +80,9 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                 key={lang.code}
                 type="button"
                 onClick={() => handleSelectLanguage(lang.code)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${
                   isSelected
-                    ? "bg-gold text-slate-950 shadow-gold"
+                    ? "bg-gold text-slate-950"
                     : "bg-secondary text-foreground/80 hover:bg-gold/15 hover:text-gold"
                 }`}
               >
