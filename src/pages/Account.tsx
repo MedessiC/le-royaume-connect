@@ -339,7 +339,7 @@ const Account = () => {
                 <button
                   type="button"
                   onClick={copyUserId}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border/80 bg-background/80 hover:bg-secondary text-xs font-semibold text-muted-foreground hover:text-foreground transition-all"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border/80 bg-background/80 hover:bg-secondary text-xs font-semibold text-muted-foreground hover:text-foreground transition-all"
                   title="Copier l'identifiant membre"
                 >
                   {copiedId ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -348,7 +348,7 @@ const Account = () => {
 
                 <Link
                   to="/collections"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-gold/30 bg-gold/10 hover:bg-gold/20 text-xs font-bold text-gold transition-all"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-gold/30 bg-gold/10 hover:bg-gold/20 text-xs font-bold text-gold transition-all"
                 >
                   <Bookmark className="w-3.5 h-3.5" />
                   <span>Mes Collections</span>
@@ -358,7 +358,7 @@ const Account = () => {
                   variant="outline"
                   size="sm"
                   onClick={handleSignOut}
-                  className="border-destructive/30 text-destructive hover:bg-destructive/10 rounded-xl gap-1.5 text-xs px-3 h-9"
+                  className="border-destructive/30 text-destructive hover:bg-destructive/10 rounded-full gap-1.5 text-xs px-3.5 h-9"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Déconnexion</span>
@@ -378,7 +378,7 @@ const Account = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as ActiveTab)}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all shrink-0 ${
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all shrink-0 ${
                     isActive
                       ? "bg-gold text-slate-950 shadow-gold"
                       : "bg-card border border-border/60 text-muted-foreground hover:text-foreground hover:bg-secondary/60"
@@ -464,7 +464,7 @@ const Account = () => {
                     />
                   </div>
 
-                  <Button type="submit" variant="hero" disabled={savingProfile} className="w-full sm:w-auto rounded-2xl h-12 px-8 shadow-gold">
+                  <Button type="submit" variant="hero" disabled={savingProfile} className="w-full sm:w-auto rounded-full h-12 px-8 shadow-gold">
                     {savingProfile ? <><Loader2 className="w-4 h-4 animate-spin" /> Enregistrement…</> : "Enregistrer les modifications"}
                   </Button>
                 </form>
@@ -499,7 +499,7 @@ const Account = () => {
 
                     <form onSubmit={handleEmailChange} className="flex flex-col sm:flex-row gap-2">
                       <Input type="email" value={emailEdit} onChange={(e) => setEmailEdit(e.target.value)} className="h-11 rounded-2xl flex-1 text-sm" placeholder="Nouvelle adresse e-mail" required />
-                      <Button type="submit" variant="outline" disabled={savingEmail || emailEdit === user.email} className="rounded-2xl shrink-0 h-11">
+                      <Button type="submit" variant="outline" disabled={savingEmail || emailEdit === user.email} className="rounded-full shrink-0 h-11">
                         {savingEmail ? "Modification…" : "Changer d'e-mail"}
                       </Button>
                     </form>
@@ -517,7 +517,7 @@ const Account = () => {
                         disabled={resendLoading}
                         variant="secondary"
                         size="sm"
-                        className="rounded-xl text-xs"
+                        className="rounded-full text-xs"
                       >
                         {resendLoading ? "Envoi…" : "Renvoyer l'e-mail de confirmation"}
                       </Button>
@@ -549,7 +549,7 @@ const Account = () => {
                         </div>
                       </div>
                     </div>
-                    <Button type="submit" variant="hero" disabled={savingPassword} className="w-full sm:w-auto rounded-2xl h-12 px-8 shadow-gold">
+                    <Button type="submit" variant="hero" disabled={savingPassword} className="w-full sm:w-auto rounded-full h-12 px-8 shadow-gold">
                       {savingPassword ? "Mise à jour…" : "Mettre à jour le mot de passe"}
                     </Button>
                   </form>
@@ -571,7 +571,7 @@ const Account = () => {
                       type="button"
                       variant="destructive"
                       onClick={() => setDeleteModalOpen(true)}
-                      className="rounded-2xl h-10 px-5 text-xs font-bold gap-1.5"
+                      className="rounded-full h-10 px-5 text-xs font-bold gap-1.5"
                     >
                       <Trash2 className="w-4 h-4" />
                       Supprimer mon compte
@@ -609,7 +609,7 @@ const Account = () => {
                     </label>
                   </div>
 
-                  <Button type="submit" variant="hero" disabled={savingNotif} className="w-full sm:w-auto rounded-2xl h-12 px-8 shadow-gold">
+                  <Button type="submit" variant="hero" disabled={savingNotif} className="w-full sm:w-auto rounded-full h-12 px-8 shadow-gold">
                     {savingNotif ? "Enregistrement…" : "Enregistrer les préférences"}
                   </Button>
                 </form>
@@ -639,7 +639,7 @@ const Account = () => {
                   </p>
                   <a
                     href={`mailto:contact@leregnemillenaire.com?subject=Assistance%20Compte%20MILLENIUM%20(${user.email})`}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-gold hover:bg-gold/90 text-slate-950 font-extrabold text-xs tracking-wider uppercase px-6 py-3.5 shadow-gold transition-all"
+                    className="inline-flex items-center gap-2 rounded-full bg-gold hover:bg-gold/90 text-slate-950 font-extrabold text-xs tracking-wider uppercase px-6 py-3.5 shadow-gold transition-all"
                   >
                     Envoyer un e-mail au support
                     <ArrowUpRight className="w-4 h-4" />
@@ -678,14 +678,14 @@ const Account = () => {
           </div>
 
           <DialogFooter className="gap-2 sm:gap-0">
-            <Button variant="ghost" onClick={() => setDeleteModalOpen(false)} className="rounded-2xl">
+            <Button variant="ghost" onClick={() => setDeleteModalOpen(false)} className="rounded-full">
               Annuler
             </Button>
             <Button
               variant="destructive"
               disabled={deleteConfirmText.trim().toLowerCase() !== "supprimer" || deletingAccount}
               onClick={handleDeleteAccount}
-              className="rounded-2xl font-bold"
+              className="rounded-full font-bold"
             >
               {deletingAccount ? "Suppression…" : "Confirmer la suppression"}
             </Button>

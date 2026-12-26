@@ -937,7 +937,7 @@ const TeachingDetail = () => {
                       <button
                         type="button"
                         onClick={() => setShowFullContent(true)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-gold bg-gold text-slate-950 px-5 py-2.5 text-sm font-bold transition hover:bg-gold/90 shadow-gold"
+                        className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold text-slate-950 px-5 py-2.5 text-sm font-bold transition hover:bg-gold/90 shadow-gold"
                       >
                         <BookOpen className="w-4 h-4" />
                         Lire l'intégralité
@@ -945,7 +945,7 @@ const TeachingDetail = () => {
                       <button
                         type="button"
                         onClick={handleExportPdf}
-                        className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary text-muted-foreground px-4 py-2.5 text-sm font-semibold transition hover:border-gold/40 hover:text-gold"
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary text-muted-foreground px-4 py-2.5 text-sm font-semibold transition hover:border-gold/40 hover:text-gold"
                       >
                         <FileDown className="w-4 h-4" />
                         PDF
@@ -968,7 +968,7 @@ const TeachingDetail = () => {
                       <button
                         type="button"
                         onClick={handleExportPdf}
-                        className="inline-flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 text-gold px-5 py-2 text-sm font-bold transition hover:bg-gold/20"
+                        className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 text-gold px-5 py-2 text-sm font-bold transition hover:bg-gold/20"
                       >
                         <FileDown className="w-4 h-4" />
                         Exporter en PDF

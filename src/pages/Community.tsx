@@ -439,13 +439,13 @@ const Community = () => {
               <div className="flex items-center gap-1.5">
                 <Button
                   size="sm"
-                  className="h-8 px-3 text-[11px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold shadow-md shadow-emerald-700/40"
+                  className="h-8 px-3 text-[11px] rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold shadow-md shadow-emerald-700/40"
                   onClick={() => startLiveKitSession("call")}
                 >
                   Rejoindre
                 </Button>
                 {isAdmin && (
-                  <Button size="icon" variant="outline" className="h-8 w-8 rounded-xl border-emerald-500/30 hover:bg-emerald-900 text-emerald-400" onClick={markCallEnded} aria-label="Terminer l'appel">
+                  <Button size="icon" variant="outline" className="h-8 w-8 rounded-full border-emerald-500/30 hover:bg-emerald-900 text-emerald-400" onClick={markCallEnded} aria-label="Terminer l'appel">
                     <Square className="h-3.5 w-3.5" />
                   </Button>
                 )}
@@ -464,13 +464,13 @@ const Community = () => {
               <div className="flex items-center gap-1.5">
                 <Button
                   size="sm"
-                  className="h-8 px-3 text-[11px] rounded-xl bg-red-500 hover:bg-red-400 text-white font-bold shadow-md shadow-red-700/40"
+                  className="h-8 px-3 text-[11px] rounded-full bg-red-500 hover:bg-red-400 text-white font-bold shadow-md shadow-red-700/40"
                   onClick={() => startLiveKitSession(isAdmin ? "live-host" : "viewer")}
                 >
                   {isAdmin ? "Entrer" : "Suivre"}
                 </Button>
                 {isAdmin && (
-                  <Button size="icon" variant="outline" className="h-8 w-8 rounded-xl border-red-500/30 hover:bg-red-900 text-red-400" onClick={endLive} aria-label="Terminer le live">
+                  <Button size="icon" variant="outline" className="h-8 w-8 rounded-full border-red-500/30 hover:bg-red-900 text-red-400" onClick={endLive} aria-label="Terminer le live">
                     <Square className="h-3.5 w-3.5" />
                   </Button>
                 )}
@@ -517,7 +517,7 @@ const Community = () => {
             <Button
               type="button"
               size="sm"
-              className={`flex-1 rounded-xl font-semibold text-xs ${
+              className={`flex-1 rounded-full font-semibold text-xs ${
                 callActive
                   ? "bg-emerald-500 hover:bg-emerald-400 text-white shadow-md shadow-emerald-800/40"
                   : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -529,7 +529,7 @@ const Community = () => {
               {callActive ? "Rejoindre" : isAdmin ? "Démarrer" : "En attente"}
             </Button>
             {isAdmin && callActive && (
-              <Button type="button" size="icon" variant="outline" className="rounded-xl border-emerald-500/30 hover:bg-emerald-900 h-8 w-8" onClick={markCallEnded} aria-label="Terminer l'appel">
+              <Button type="button" size="icon" variant="outline" className="rounded-full border-emerald-500/30 hover:bg-emerald-900 h-8 w-8" onClick={markCallEnded} aria-label="Terminer l'appel">
                 <Square className="h-3.5 w-3.5" />
               </Button>
             )}
@@ -569,7 +569,7 @@ const Community = () => {
               <Button
                 type="button"
                 size="sm"
-                className="flex-1 rounded-xl font-semibold text-xs bg-red-500 hover:bg-red-400 text-white shadow-md shadow-red-800/40"
+                className="flex-1 rounded-full font-semibold text-xs bg-red-500 hover:bg-red-400 text-white shadow-md shadow-red-800/40"
                 disabled={startingSession === "viewer"}
                 onClick={() => startLiveKitSession(isAdmin ? "live-host" : "viewer")}
               >
@@ -580,7 +580,7 @@ const Community = () => {
               <Button
                 type="button"
                 size="sm"
-                className="flex-1 rounded-xl font-semibold text-xs"
+                className="flex-1 rounded-full font-semibold text-xs"
                 disabled={!isAdmin || startingSession === "live-host"}
                 onClick={() => startLiveKitSession("live-host")}
               >
@@ -589,7 +589,7 @@ const Community = () => {
               </Button>
             )}
             {isAdmin && liveActive && (
-              <Button type="button" size="icon" variant="outline" className="rounded-xl border-red-500/30 hover:bg-red-900 h-8 w-8" onClick={endLive} aria-label="Terminer le live">
+              <Button type="button" size="icon" variant="outline" className="rounded-full border-red-500/30 hover:bg-red-900 h-8 w-8" onClick={endLive} aria-label="Terminer le live">
                 <Square className="h-3.5 w-3.5" />
               </Button>
             )}

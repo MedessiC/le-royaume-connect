@@ -55,7 +55,7 @@ const LiveSection = ({ liveEnabled, liveUrl }: Props) => {
               <Link to={liveUrl} target="_blank" rel="noopener noreferrer">
                 <Button
                   size="lg"
-                  className="bg-gold text-slate-950 hover:bg-gold-light font-bold px-8 py-6 rounded-2xl shadow-gold hover:scale-105 transition-transform flex items-center gap-3 text-base"
+                  className="bg-gold text-slate-950 hover:bg-gold-light font-bold px-8 py-6 rounded-full shadow-gold hover:scale-105 transition-transform flex items-center gap-3 text-base"
                 >
                   <Radio className="w-5 h-5 animate-pulse" aria-hidden="true" />
                   <span>Rejoindre le direct</span>

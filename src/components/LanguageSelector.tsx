@@ -105,7 +105,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
       <PopoverTrigger asChild>
         <button
           type="button"
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border/60 bg-card/60 text-foreground/85 text-xs font-semibold tracking-wide transition-all hover:border-gold/40 hover:bg-gold/10 hover:text-gold ${className}`}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/60 bg-card/60 text-foreground/85 text-xs font-semibold tracking-wide transition-all hover:border-gold/40 hover:bg-gold/10 hover:text-gold ${className}`}
           aria-label={t("common.changeLanguage") || "Changer la langue"}
         >
           <ReactCountryFlag

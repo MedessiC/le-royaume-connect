@@ -83,7 +83,7 @@ export const SaveButton = ({
     return (
       <Button
         variant="ghost"
-        className="p-2 text-muted-foreground hover:text-gold hover:bg-muted transition-colors rounded-lg flex items-center justify-center gap-2"
+        className="p-2 text-muted-foreground hover:text-gold hover:bg-muted transition-colors rounded-full flex items-center justify-center gap-2"
         title="Connectez-vous pour sauvegarder"
         disabled
       >
@@ -110,7 +110,7 @@ export const SaveButton = ({
         <DialogTrigger asChild>
           <Button
             variant="ghost"
-            className={`${buttonSize} text-muted-foreground hover:text-gold hover:bg-muted transition-colors rounded-lg flex items-center justify-center gap-2`}
+            className={`${buttonSize} text-muted-foreground hover:text-gold hover:bg-muted transition-colors rounded-full flex items-center justify-center gap-2`}
             title="Sauvegarder"
           >
             <Bookmark className={buttonClass} />
@@ -152,7 +152,7 @@ export const SaveButton = ({
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
-          className={`${buttonSize} transition-colors rounded-lg flex items-center justify-center gap-2 ${
+          className={`${buttonSize} transition-colors rounded-full flex items-center justify-center gap-2 ${
             isSaved
               ? "text-gold bg-gold/10 hover:bg-gold/20"
               : "text-muted-foreground hover:text-gold hover:bg-muted"

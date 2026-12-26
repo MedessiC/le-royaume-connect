@@ -60,12 +60,12 @@ const GettingStartedSection = () => {
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link to="/auth?mode=signup">
-            <Button size="sm" className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center justify-center gap-2 rounded-xl px-6 font-bold">
+            <Button size="sm" className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center justify-center gap-2 rounded-full px-6 font-bold">
               Créer un compte <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>
           <Link to="/feed">
-            <Button size="sm" variant="outline" className="w-full sm:w-auto rounded-xl px-6 font-semibold">
+            <Button size="sm" variant="outline" className="w-full sm:w-auto rounded-full px-6 font-semibold">
               Explorer sans compte
             </Button>
           </Link>

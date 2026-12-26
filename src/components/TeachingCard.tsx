@@ -147,7 +147,7 @@ export const TeachingCard = ({
 
           <button
             onClick={handlePlayAudio}
-            className="flex items-center justify-center gap-1.5 bg-gold text-slate-950 w-full py-2 rounded-xl text-xs font-bold shadow-gold hover:scale-102 transition-transform"
+            className="flex items-center justify-center gap-1.5 bg-gold text-slate-950 w-full py-2 rounded-full text-xs font-bold shadow-gold hover:scale-102 transition-transform"
           >
             {isCurrentAudioPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5" />}
             <span>{isCurrentAudioPlaying ? "Pause" : "Écouter"}</span>
@@ -236,7 +236,7 @@ export const TeachingCard = ({
                   e.stopPropagation();
                   onToggleLike?.();
                 }}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-full text-sm font-medium transition-colors ${
                   is_liked ? "bg-destructive/10 text-destructive hover:bg-destructive/15" : "text-muted-foreground hover:bg-muted"
                 }`}
               >
@@ -250,7 +250,7 @@ export const TeachingCard = ({
                   e.stopPropagation();
                   navigate(`${getTeachingPath({ id, slug })}#comments`);
                 }}
-                className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:bg-muted transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 py-2 rounded-full text-sm font-medium text-muted-foreground hover:bg-muted transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Commenter</span>

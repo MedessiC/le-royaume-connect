@@ -148,12 +148,12 @@ const HeroSection = ({ slides }: HeroSectionProps) => {
           {/* Primary & Secondary Action Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <Link to={currentSlide.ctaLink || "/community"}>
-              <Button size="lg" className="w-full sm:w-auto bg-gold hover:bg-gold-light text-slate-950 font-bold px-8 py-3.5 rounded-lg text-sm transition-all duration-200 shadow-lg shadow-gold/20 hover:shadow-gold/40">
+              <Button size="lg" className="w-full sm:w-auto bg-gold hover:bg-gold-light text-slate-950 font-bold px-8 py-3.5 rounded-full text-sm transition-all duration-200 shadow-lg shadow-gold/20 hover:shadow-gold/40">
                 {currentSlide.ctaText || "Rejoindre la communauté"}
               </Button>
             </Link>
 
-            <a href="#mission" className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-white/90 hover:text-gold transition-colors py-3 px-4">
+            <a href="#mission" className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-white/90 hover:text-gold transition-colors py-3 px-5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10">
               <span>Découvrir notre mission</span>
               <ArrowRight className="w-4 h-4" />
             </a>
@@ -202,7 +202,7 @@ const HeroSection = ({ slides }: HeroSectionProps) => {
             <button
               onClick={() => setIsPlaying(!isPlaying)}
               aria-label={isPlaying ? "Mettre en pause le carrousel" : "Démarrer le carrousel"}
-              className="p-2.5 rounded-md bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border border-white/15 backdrop-blur-sm transition-all"
+              className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border border-white/15 backdrop-blur-sm transition-all"
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
             </button>
@@ -211,7 +211,7 @@ const HeroSection = ({ slides }: HeroSectionProps) => {
             <button
               onClick={handlePrev}
               aria-label="Diapositive précédente"
-              className="p-2.5 rounded-md bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border border-white/15 backdrop-blur-sm transition-all"
+              className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border border-white/15 backdrop-blur-sm transition-all"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -220,7 +220,7 @@ const HeroSection = ({ slides }: HeroSectionProps) => {
             <button
               onClick={handleNext}
               aria-label="Diapositive suivante"
-              className="p-2.5 rounded-md bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border border-white/15 backdrop-blur-sm transition-all"
+              className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border border-white/15 backdrop-blur-sm transition-all"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

@@ -171,7 +171,7 @@ const NotificationBell = () => {
         <Button
           variant="ghost"
           size="icon"
-          className="relative h-10 w-10 rounded-2xl hover:bg-gold/10 transition-all"
+          className="relative h-9 w-9 rounded-full hover:bg-gold/10 transition-all"
           aria-label="Notifications"
         >
           <Bell className="w-5 h-5 text-foreground/80" />

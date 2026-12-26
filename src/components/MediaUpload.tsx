@@ -294,7 +294,7 @@ const MediaUpload = ({ value, onChange, onUpload, currentUrl, accept = "image", 
             size="sm"
             onClick={triggerFileSelect}
             disabled={uploading || recording}
-            className="h-8 text-xs font-bold gap-1.5 flex-1 border-gold/30 hover:bg-gold/15 hover:border-gold/50"
+            className="h-8 text-xs font-bold gap-1.5 flex-1 rounded-full border-gold/30 hover:bg-gold/15 hover:border-gold/50"
           >
             {uploading ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin text-gold" />
@@ -311,7 +311,7 @@ const MediaUpload = ({ value, onChange, onUpload, currentUrl, accept = "image", 
               size="sm"
               onClick={recording ? stopRecording : startRecording}
               disabled={uploading}
-              className="h-8 text-xs font-bold gap-1.5 shrink-0"
+              className="h-8 text-xs font-bold gap-1.5 shrink-0 rounded-full"
             >
               {recording ? <CircleStop className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5 text-gold" />}
               <span>{recording ? "Arrêter" : "Enregistrer"}</span>

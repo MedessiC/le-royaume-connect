@@ -308,7 +308,7 @@ const Discography = () => {
                 {audioCount > 0 && (
                   <Button
                     onClick={handlePlayAll}
-                    className="rounded-xl bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm px-5 py-2.5 h-auto shadow-gold gap-2"
+                    className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm px-5 py-2.5 h-auto shadow-gold gap-2"
                   >
                     {isQueuePlayingNow ? (
                       <>
@@ -328,7 +328,7 @@ const Discography = () => {
                   <Link to="/admin?section=discography">
                     <Button
                       variant="outline"
-                      className="rounded-xl border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white text-xs sm:text-sm gap-2"
+                      className="rounded-full border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white text-xs sm:text-sm gap-2"
                     >
                       <Settings2 className="w-4 h-4 text-gold" />
                       <span>Gérer (Admin)</span>
@@ -399,7 +399,7 @@ const Discography = () => {
                   <Button
                     size="sm"
                     onClick={() => handlePlayTrack(featuredTrack)}
-                    className="rounded-xl bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs gap-1.5"
+                    className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs gap-1.5"
                   >
                     {currentTrack?.id === featuredTrack.id && isPlaying ? (
                       <>
@@ -417,7 +417,7 @@ const Discography = () => {
                     size="sm"
                     variant="outline"
                     onClick={() => setVideoTrack(featuredTrack)}
-                    className="rounded-xl text-xs gap-1.5 border-border hover:border-gold/50"
+                    className="rounded-full text-xs gap-1.5 border-border hover:border-gold/50"
                   >
                     <Video className="w-3.5 h-3.5 text-red-500" /> Clip
                   </Button>
@@ -426,7 +426,7 @@ const Discography = () => {
                   size="sm"
                   variant="outline"
                   onClick={() => setDetailsTrack(featuredTrack)}
-                  className="rounded-xl text-xs gap-1.5 border-border hover:border-gold/50"
+                  className="rounded-full text-xs gap-1.5 border-border hover:border-gold/50"
                 >
                   <FileText className="w-3.5 h-3.5 text-gold" /> Paroles & Détails
                 </Button>
@@ -455,7 +455,7 @@ const Discography = () => {
                     key={item.id}
                     type="button"
                     onClick={() => setFilter(item.id)}
-                    className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                    className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition-all ${
                       active
                         ? "bg-gold text-slate-950 border-gold shadow-sm"
                         : "bg-card text-foreground/80 border-border hover:border-gold/50"
@@ -530,7 +530,7 @@ const Discography = () => {
               </div>
               {isAdmin && (
                 <Link to="/admin?section=discography" className="inline-block">
-                  <Button className="rounded-xl bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm gap-2">
+                  <Button className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm gap-2">
                     <Settings2 className="w-4 h-4" />
                     Ajouter le premier titre dans l'Admin
                   </Button>
@@ -550,7 +550,7 @@ const Discography = () => {
                   setFilter("all");
                   setSelectedAlbum("all");
                 }}
-                className="rounded-xl text-xs"
+                className="rounded-full text-xs"
               >
                 Réinitialiser les filtres
               </Button>
@@ -659,7 +659,7 @@ const Discography = () => {
                               size="sm"
                               variant={isTrackPlaying ? "default" : "outline"}
                               onClick={() => handlePlayTrack(track)}
-                              className={`h-8 rounded-lg text-xs font-bold gap-1.5 ${
+                              className={`h-8 rounded-full text-xs font-bold gap-1.5 ${
                                 isTrackPlaying
                                   ? "bg-gold text-slate-950 hover:bg-gold-light"
                                   : "border-gold/35 text-foreground hover:border-gold"
@@ -682,7 +682,7 @@ const Discography = () => {
                               size="sm"
                               variant="outline"
                               onClick={() => setVideoTrack(track)}
-                              className="h-8 rounded-lg text-xs gap-1.5"
+                              className="h-8 rounded-full text-xs gap-1.5"
                             >
                               <Video className="w-3.5 h-3.5 text-red-500" /> Clip
                             </Button>
@@ -693,7 +693,7 @@ const Discography = () => {
                               size="sm"
                               variant="outline"
                               onClick={() => setDetailsTrack(track)}
-                              className="h-8 rounded-lg text-xs gap-1.5"
+                              className="h-8 rounded-full text-xs gap-1.5"
                             >
                               <FileText className="w-3.5 h-3.5 text-gold" /> Paroles
                             </Button>
@@ -722,7 +722,7 @@ const Discography = () => {
                                 : `Écouter ${track.title}`
                               : `Ouvrir ${track.title}`
                           }
-                          className={`w-9 h-9 rounded-xl border flex items-center justify-center text-xs font-bold transition-all ${
+                          className={`w-9 h-9 rounded-full border flex items-center justify-center text-xs font-bold transition-all ${
                             isTrackPlaying
                               ? "bg-gold text-slate-950 border-gold shadow-gold"
                               : isSelected
@@ -808,7 +808,7 @@ const Discography = () => {
                             size="sm"
                             variant={isTrackPlaying ? "default" : "outline"}
                             onClick={() => handlePlayTrack(track)}
-                            className={`h-8 rounded-lg text-xs font-bold px-2.5 gap-1 ${
+                            className={`h-8 rounded-full text-xs font-bold px-3 gap-1 ${
                               isTrackPlaying ? "bg-gold text-slate-950 hover:bg-gold-light" : ""
                             }`}
                           >
@@ -822,7 +822,7 @@ const Discography = () => {
                             size="sm"
                             variant="outline"
                             onClick={() => setVideoTrack(track)}
-                            className="h-8 rounded-lg text-xs px-2.5 gap-1"
+                            className="h-8 rounded-full text-xs px-3 gap-1"
                             title="Regarder le clip"
                           >
                             <Video className="w-3.5 h-3.5 text-red-500" />
@@ -835,7 +835,7 @@ const Discography = () => {
                             size="sm"
                             variant="outline"
                             onClick={() => setDetailsTrack(track)}
-                            className="h-8 rounded-lg text-xs px-2.5"
+                            className="h-8 rounded-full text-xs px-3"
                             title="Paroles et message"
                           >
                             Paroles
@@ -880,7 +880,7 @@ const Discography = () => {
                 rel="noopener noreferrer"
                 className="shrink-0"
               >
-                <Button variant="outline" className="rounded-xl text-xs font-bold gap-2 border-red-500/30 hover:bg-red-500/10">
+                <Button variant="outline" className="rounded-full text-xs font-bold gap-2 border-red-500/30 hover:bg-red-500/10">
                   <Youtube className="w-4 h-4 text-red-500" />
                   Ouvrir YouTube
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -979,7 +979,7 @@ const Discography = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Button size="sm" variant="outline" className="rounded-xl text-xs gap-1.5 border-red-500/30 text-red-500">
+                          <Button size="sm" variant="outline" className="rounded-full text-xs gap-1.5 border-red-500/30 text-red-500">
                             <Youtube className="w-3.5 h-3.5" /> YouTube <ExternalLink className="w-3 h-3" />
                           </Button>
                         </a>
@@ -990,7 +990,7 @@ const Discography = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Button size="sm" variant="outline" className="rounded-xl text-xs gap-1.5 border-emerald-500/30 text-emerald-500">
+                          <Button size="sm" variant="outline" className="rounded-full text-xs gap-1.5 border-emerald-500/30 text-emerald-500">
                             Spotify <ExternalLink className="w-3 h-3" />
                           </Button>
                         </a>
@@ -1001,7 +1001,7 @@ const Discography = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Button size="sm" variant="outline" className="rounded-xl text-xs gap-1.5">
+                          <Button size="sm" variant="outline" className="rounded-full text-xs gap-1.5">
                             Apple Music <ExternalLink className="w-3 h-3" />
                           </Button>
                         </a>
@@ -1012,7 +1012,7 @@ const Discography = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Button size="sm" variant="outline" className="rounded-xl text-xs gap-1.5 border-amber-500/30 text-amber-500">
+                          <Button size="sm" variant="outline" className="rounded-full text-xs gap-1.5 border-amber-500/30 text-amber-500">
                             Audiomack <ExternalLink className="w-3 h-3" />
                           </Button>
                         </a>
@@ -1028,7 +1028,7 @@ const Discography = () => {
                     <Button
                       size="sm"
                       onClick={() => handlePlayTrack(detailsTrack)}
-                      className="rounded-xl bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs gap-1.5"
+                      className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs gap-1.5"
                     >
                       {currentTrack?.id === detailsTrack.id && isPlaying ? (
                         <>
@@ -1050,7 +1050,7 @@ const Discography = () => {
                         closeDetailsModal();
                         setVideoTrack(target);
                       }}
-                      className="rounded-xl text-xs gap-1.5"
+                      className="rounded-full text-xs gap-1.5"
                     >
                       <Video className="w-3.5 h-3.5 text-red-500" /> Voir le clip
                     </Button>

@@ -154,7 +154,7 @@ const FeaturedVideo = ({ settings }: Props) => {
                     rel="noopener noreferrer"
                     className="block"
                   >
-                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-red-600/20 py-5">
+                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold rounded-full flex items-center justify-center gap-2 shadow-lg shadow-red-600/20 py-5">
                       <Youtube className="w-4 h-4 fill-current" />
                       S'abonner à la chaîne
                       <ArrowUpRight className="w-4 h-4" />

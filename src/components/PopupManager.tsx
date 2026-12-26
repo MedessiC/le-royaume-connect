@@ -181,7 +181,7 @@ const PopupManager = ({ currentPage = 'home' }: PopupManagerProps) => {
                 {popup.cta_text && (
                   <Button
                     onClick={() => handleCTA(popup.cta_url)}
-                    className="w-full py-3 sm:py-4 text-base sm:text-lg font-semibold rounded-xl transition-all hover:scale-105"
+                    className="w-full py-3 sm:py-4 text-base sm:text-lg font-semibold rounded-full transition-all hover:scale-105"
                     style={{
                       backgroundColor: popup.accent_color,
                       color: popup.text_color,
@@ -195,7 +195,7 @@ const PopupManager = ({ currentPage = 'home' }: PopupManagerProps) => {
                 {!popup.cta_text && (
                   <button
                     onClick={() => closePopup(popup.id)}
-                    className="w-full py-3 sm:py-4 text-base sm:text-lg font-semibold rounded-xl transition-all border-2 border-current hover:opacity-70"
+                    className="w-full py-3 sm:py-4 text-base sm:text-lg font-semibold rounded-full transition-all border-2 border-current hover:opacity-70"
                   >
                     Fermer
                   </button>

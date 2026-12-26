@@ -86,7 +86,7 @@ const DonationPopup = () => {
             <Link
               to="/donate"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-gold/20 transition-all hover:bg-gold-light hover:shadow-gold/40"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-gold/20 transition-all hover:bg-gold-light hover:shadow-gold/40"
             >
               Faire un don
               <ArrowRight className="h-4 w-4" />
@@ -94,7 +94,7 @@ const DonationPopup = () => {
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="px-4 py-3 text-sm font-semibold text-white/60 transition-colors hover:text-white"
+              className="px-5 py-3 rounded-full text-sm font-semibold text-white/60 transition-colors hover:bg-white/10 hover:text-white"
             >
               Peut-être plus tard
             </button>

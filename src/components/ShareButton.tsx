@@ -94,7 +94,7 @@ export const ShareButton = ({
       <PopoverTrigger asChild>
         <Button
           variant={variant}
-          className={`${buttonSize} text-muted-foreground hover:text-gold hover:bg-muted transition-colors rounded-lg flex items-center justify-center gap-2`}
+          className={`${buttonSize} text-muted-foreground hover:text-gold hover:bg-muted transition-colors rounded-full flex items-center justify-center gap-2`}
           title="Partager"
         >
           <Share2 className={buttonClass} />

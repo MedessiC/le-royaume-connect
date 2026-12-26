@@ -48,12 +48,12 @@ const SupportSection = () => {
             </ul>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link to="/donate">
-                <Button size="lg" className="bg-gold hover:bg-gold/90 text-foreground inline-flex items-center gap-2 rounded-lg px-7">
+                <Button size="lg" className="bg-gold hover:bg-gold/90 text-foreground inline-flex items-center gap-2 rounded-full px-7">
                   <Heart className="w-4 h-4" /> Faire un don
                 </Button>
               </Link>
               <Link to="/community">
-                <Button size="lg" variant="outline" className="rounded-lg px-7">Autres façons d'aider</Button>
+                <Button size="lg" variant="outline" className="rounded-full px-7">Autres façons d'aider</Button>
               </Link>
             </div>
           </div>

@@ -40,12 +40,12 @@ const MissionSection = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link to="/community">
-                <Button className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-lg px-6">
+                <Button className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-full px-6">
                   Rejoindre la communauté <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Link to="/about">
-                <Button variant="outline" className="inline-flex items-center gap-2 rounded-lg px-6">
+                <Button variant="outline" className="inline-flex items-center gap-2 rounded-full px-6">
                   En savoir plus
                 </Button>
               </Link>

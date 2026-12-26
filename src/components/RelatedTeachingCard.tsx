@@ -110,7 +110,7 @@ export const RelatedTeachingCard = ({
           {/* Read More Button */}
           <button
             type="button"
-            className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold text-gold bg-gold/10 group-hover:bg-gold/20 transition-colors"
+            className="w-full flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold text-gold bg-gold/10 group-hover:bg-gold/20 transition-colors"
           >
             Lire la suite
             <ArrowRight className="w-3 h-3" />

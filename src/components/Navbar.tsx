@@ -84,7 +84,7 @@ const Navbar = () => {
   ];
 
   const iconBtn =
-    "inline-flex items-center justify-center h-9 w-9 rounded-xl border border-border/60 bg-card/60 text-foreground/75 transition-all duration-200 hover:border-gold/50 hover:text-gold hover:bg-gold/10 shrink-0";
+    "inline-flex items-center justify-center h-9 w-9 rounded-full border border-border/60 bg-card/60 text-foreground/75 transition-all duration-200 hover:border-gold/50 hover:text-gold hover:bg-gold/10 shrink-0";
 
   return (
     <>
@@ -142,7 +142,7 @@ const Navbar = () => {
               <Link
                 to="/auth"
                 onClick={handleNavClick}
-                className="rounded-xl border border-gold/40 bg-gold/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-gold transition-all hover:bg-gold/20 whitespace-nowrap"
+                className="rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-gold transition-all hover:bg-gold/20 whitespace-nowrap"
               >
                 {t("nav.login")}
               </Link>
@@ -249,7 +249,7 @@ const Navbar = () => {
                     <button
                       type="button"
                       onClick={toggle}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border bg-card text-xs font-semibold hover:border-gold/50 transition-colors"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card text-xs font-semibold hover:border-gold/50 transition-colors"
                     >
                       {resolvedTheme === "dark" ? (
                         <>
@@ -274,7 +274,7 @@ const Navbar = () => {
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-destructive/30 text-destructive text-xs font-bold hover:bg-destructive/10 transition-colors"
+                      className="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-full border border-destructive/30 text-destructive text-xs font-bold hover:bg-destructive/10 transition-colors"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       <span>{t("nav.logout")}</span>
@@ -333,7 +333,7 @@ const Navbar = () => {
               <Link
                 to="/auth"
                 onClick={handleNavClick}
-                className="rounded-xl border border-gold/40 bg-gold/10 px-4 py-2 text-[0.775rem] font-bold uppercase tracking-wider text-gold transition-all hover:bg-gold/20 hover:border-gold/60"
+                className="rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-[0.775rem] font-bold uppercase tracking-wider text-gold transition-all hover:bg-gold/20 hover:border-gold/60"
               >
                 {t("nav.login")}
               </Link>

@@ -178,7 +178,7 @@ const TTSButton = ({ text, lang = "fr-FR", size = "sm", rate = 1 }: TTSButtonPro
     <div className="inline-flex items-center">
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold hover:bg-muted rounded-lg`} title="Paramètres TTS">
+          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold hover:bg-muted rounded-full`} title="Paramètres TTS">
             <Settings className={iconSize} />
           </Button>
         </PopoverTrigger>
@@ -220,23 +220,23 @@ const TTSButton = ({ text, lang = "fr-FR", size = "sm", rate = 1 }: TTSButtonPro
       </Popover>
 
       {status === "idle" && (
-        <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold hover:bg-muted rounded-lg`} onClick={speak} title="Écouter">
+        <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold hover:bg-muted rounded-full`} onClick={speak} title="Écouter">
           <Music className={iconSize} />
         </Button>
       )}
 
       {status === "loading" && (
-        <Button variant="ghost" className={`${buttonSize} text-muted-foreground rounded-lg`} disabled>
+        <Button variant="ghost" className={`${buttonSize} text-muted-foreground rounded-full`} disabled>
           <Music className={iconSize} />
         </Button>
       )}
 
       {status === "playing" && (
         <div className="inline-flex items-center gap-1">
-          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold rounded-lg`} onClick={pause} title="Pause">
+          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold rounded-full`} onClick={pause} title="Pause">
             <Pause className={iconSize} />
           </Button>
-          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold rounded-lg`} onClick={stop} title="Stop">
+          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold rounded-full`} onClick={stop} title="Stop">
             <CircleStop className={iconSize} />
           </Button>
         </div>
@@ -244,10 +244,10 @@ const TTSButton = ({ text, lang = "fr-FR", size = "sm", rate = 1 }: TTSButtonPro
 
       {status === "paused" && (
         <div className="inline-flex items-center gap-1">
-          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold rounded-lg`} onClick={resume} title="Reprendre">
+          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold rounded-full`} onClick={resume} title="Reprendre">
             <Play className={iconSize} />
           </Button>
-          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold rounded-lg`} onClick={stop} title="Stop">
+          <Button variant="ghost" className={`${buttonSize} text-muted-foreground hover:text-gold rounded-full`} onClick={stop} title="Stop">
             <CircleStop className={iconSize} />
           </Button>
         </div>

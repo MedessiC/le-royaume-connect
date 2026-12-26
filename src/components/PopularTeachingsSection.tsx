@@ -146,7 +146,7 @@ const PopularTeachingsSection = () => {
 
         <div className="text-center mt-8 md:mt-12">
           <Link to="/feed">
-            <Button variant="outline" size="sm" className="rounded-xl font-semibold gap-2">
+            <Button variant="outline" size="sm" className="rounded-full font-semibold gap-2">
               <TrendingUp className="w-4 h-4" /> Découvrir plus
             </Button>
           </Link>

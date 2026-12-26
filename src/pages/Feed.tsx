@@ -413,11 +413,11 @@ const Feed = () => {
             <div className="flex flex-wrap items-center gap-3 self-end md:self-auto">
               
               {/* Organized vs List/Timeline Toggle */}
-              <div className="flex bg-secondary/80 rounded-xl p-0.5 border border-border/40 text-xs">
+              <div className="flex bg-secondary/80 rounded-full p-0.5 border border-border/40 text-xs">
                 <button
                   type="button"
                   onClick={() => setLayoutMode("categories")}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-semibold transition-all ${
+                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full font-semibold transition-all ${
                     layoutMode === "categories" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -427,7 +427,7 @@ const Feed = () => {
                 <button
                   type="button"
                   onClick={() => setLayoutMode("timeline")}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-semibold transition-all ${
+                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full font-semibold transition-all ${
                     layoutMode === "timeline" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -438,12 +438,12 @@ const Feed = () => {
 
               {/* Grid/List toggler (only for chronological feed) */}
               {layoutMode === "timeline" && (
-                <div className="flex bg-secondary/80 rounded-xl p-0.5 border border-border/40">
+                <div className="flex bg-secondary/80 rounded-full p-0.5 border border-border/40">
                   <button
                     type="button"
                     onClick={() => setViewMode("grid")}
                     aria-label="Mode Grille"
-                    className={`p-2 rounded-lg transition-all ${viewMode === "grid" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                    className={`p-2 rounded-full transition-all ${viewMode === "grid" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
                   >
                     <Grid className="w-4 h-4" />
                   </button>
@@ -451,7 +451,7 @@ const Feed = () => {
                     type="button"
                     onClick={() => setViewMode("list")}
                     aria-label="Mode Liste"
-                    className={`p-2 rounded-lg transition-all ${viewMode === "list" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                    className={`p-2 rounded-full transition-all ${viewMode === "list" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
                   >
                     <List className="w-4 h-4" />
                   </button>
@@ -516,7 +516,7 @@ const Feed = () => {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-5 py-2 rounded-xl bg-gold text-slate-950 text-xs font-bold hover:bg-gold/90 transition-all shadow-gold"
+                  className="px-5 py-2.5 rounded-full bg-gold text-slate-950 text-xs font-bold hover:bg-gold/90 transition-all shadow-gold"
                 >
                   Réinitialiser les filtres
                 </button>

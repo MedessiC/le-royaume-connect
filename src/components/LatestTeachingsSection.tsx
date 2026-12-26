@@ -131,7 +131,7 @@ const LatestTeachingsSection = () => {
 
         <div className="text-center">
           <Link to="/feed">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-xs sm:text-sm font-bold">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-bold">
               <BookOpen className="w-4 h-4" /> Voir tous les enseignements <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>

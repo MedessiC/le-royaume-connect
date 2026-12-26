@@ -135,8 +135,8 @@ const Donate = () => {
                     <span><strong className="block text-sm text-foreground"><FlagIcon country={contact.country} className="inline-block h-4 w-6 mr-2 flex-shrink-0" /></strong><span className="text-sm text-muted-foreground">{contact.number}</span></span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <a href={phoneHref(contact.number)} aria-label={`Appeler le ${contact.number}`} className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground"><Phone className="h-4 w-4" /></a>
-                    <a href={whatsappHref(contact.number)} target="_blank" rel="noreferrer noopener" aria-label={`Contacter le ${contact.number} par WhatsApp`} className="rounded-lg p-2 text-emerald-600 hover:bg-emerald-500/10"><MessageCircle className="h-4 w-4" /></a>
+                    <a href={phoneHref(contact.number)} aria-label={`Appeler le ${contact.number}`} className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground"><Phone className="h-4 w-4" /></a>
+                    <a href={whatsappHref(contact.number)} target="_blank" rel="noreferrer noopener" aria-label={`Contacter le ${contact.number} par WhatsApp`} className="rounded-full p-2 text-emerald-600 hover:bg-emerald-500/10"><MessageCircle className="h-4 w-4" /></a>
                   </div>
                 </div>
               ))}
@@ -162,7 +162,7 @@ const Donate = () => {
               <input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Votre numéro de téléphone" className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-gold" />
               <input required value={subject} onChange={(event) => setSubject(event.target.value)} placeholder="Objet" className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-gold" />
               <textarea required value={message} onChange={(event) => setMessage(event.target.value)} rows={6} placeholder="Votre message" className="w-full resize-y rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-gold" />
-              <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3.5 text-sm font-bold text-slate-950 transition-colors hover:bg-gold-light">
+              <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-bold text-slate-950 transition-colors hover:bg-gold-light">
                 <Send className="h-4 w-4" /> Préparer mon email
               </button>
             </div>

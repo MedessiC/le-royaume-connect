@@ -91,13 +91,13 @@ const DiscographySection = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => playQueue(playableQueue, 0)}
-                className="rounded-xl border-gold/40 text-foreground hover:bg-gold/10 hover:text-gold font-bold text-xs gap-1.5"
+                className="rounded-full border-gold/40 text-foreground hover:bg-gold/10 hover:text-gold font-bold text-xs gap-1.5"
               >
                 <Play className="w-3.5 h-3.5 fill-current text-gold" /> Tout écouter
               </Button>
             )}
             <Link to="/discographie">
-              <Button className="rounded-xl bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm gap-1.5">
+              <Button className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm gap-1.5">
                 Catalogue complet <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
@@ -148,7 +148,7 @@ const DiscographySection = () => {
               {featured.audio_url ? (
                 <Button
                   onClick={() => handlePlay(featured)}
-                  className="rounded-xl bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm gap-2"
+                  className="rounded-full bg-gold hover:bg-gold-light text-slate-950 font-bold text-xs sm:text-sm gap-2"
                 >
                   {isFeaturedPlaying ? (
                     <>
@@ -165,7 +165,7 @@ const DiscographySection = () => {
               <Link to={getTrackPath(featured)}>
                 <Button
                   variant="outline"
-                  className="rounded-xl border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white text-xs sm:text-sm gap-1.5"
+                  className="rounded-full border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white text-xs sm:text-sm gap-1.5"
                 >
                   <FileText className="w-4 h-4 text-gold" /> Paroles & Détails
                 </Button>
@@ -182,7 +182,7 @@ const DiscographySection = () => {
                   Découvrez tous les détails dans le catalogue
                 </p>
                 <Link to="/discographie">
-                  <Button variant="outline" size="sm" className="rounded-xl text-xs">
+                  <Button variant="outline" size="sm" className="rounded-full text-xs">
                     Ouvrir la discographie
                   </Button>
                 </Link>
@@ -203,7 +203,7 @@ const DiscographySection = () => {
                         onClick={() => handlePlay(track)}
                         disabled={!track.audio_url}
                         aria-label={`Lire ${track.title}`}
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${
+                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
                           active
                             ? "bg-gold text-slate-950 border-gold"
                             : "bg-muted/60 text-foreground border-border hover:border-gold hover:text-gold disabled:opacity-50"
@@ -239,7 +239,7 @@ const DiscographySection = () => {
 
                     <Link
                       to={getTrackPath(track)}
-                      className="shrink-0 px-3 py-1.5 rounded-lg border border-border text-xs font-semibold text-foreground hover:border-gold hover:text-gold transition-colors"
+                      className="shrink-0 px-3.5 py-1.5 rounded-full border border-border text-xs font-semibold text-foreground hover:border-gold hover:text-gold transition-colors"
                     >
                       Ouvrir
                     </Link>
