@@ -68,31 +68,44 @@ const Navbar = () => {
   };
 
   const navLinkClass = (path: string) =>
-    `relative whitespace-nowrap text-[0.825rem] font-semibold tracking-wide transition-colors duration-200 py-1 ${
+    `whitespace-nowrap text-[13px] xl:text-sm font-semibold py-1.5 border-b-2 transition-colors ${
       isActive(path)
-        ? "text-gold nav-link-active"
-        : "text-foreground/75 hover:text-foreground nav-link-hover"
+        ? "border-gold text-gold-dark dark:text-gold"
+        : "border-transparent text-foreground/75 hover:text-foreground"
     }`;
+
+  const primaryNavLinks = [
+    { to: "/", label: t("nav.home") },
+    { to: "/feed", label: t("nav.feed") },
+    { to: "/discographie", label: t("nav.discography") },
+    { to: "/community", label: t("nav.community") },
+  ];
+
+  const desktopNavLinks = [
+    ...primaryNavLinks,
+    { to: "/about", label: t("nav.about") },
+    { to: "/donate", label: t("nav.donate") },
+  ];
 
   const mobileDrawerLinks = [
     { to: "/", label: t("nav.home"), icon: Home },
     { to: "/feed", label: t("nav.feed"), icon: BookOpen },
-    { to: "/discographie", label: t("nav.discography"), icon: Music, highlight: true },
+    { to: "/discographie", label: t("nav.discography"), icon: Music },
     { to: "/community", label: t("nav.community"), icon: Users },
     { to: "/about", label: t("nav.about"), icon: Info },
     { to: "/donate", label: t("nav.donate"), icon: Heart },
   ];
 
   const iconBtn =
-    "inline-flex items-center justify-center h-9 w-9 rounded-full border border-border/60 bg-card/60 text-foreground/75 transition-all duration-200 hover:border-gold/50 hover:text-gold hover:bg-gold/10 shrink-0";
+    "inline-flex items-center justify-center h-9 w-9 rounded-full border border-border bg-background/80 text-foreground/80 transition-colors hover:border-gold/60 hover:text-gold shrink-0";
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
           scrolled
-            ? "bg-background/95 backdrop-blur-xl border-b border-border/80 shadow-sm"
-            : "bg-background/70 backdrop-blur-md border-b border-transparent"
+            ? "bg-background/95 backdrop-blur-md border-b border-border"
+            : "bg-background/90 border-b border-border/50"
         }`}
       >
         {/* Loading progress bar */}
@@ -102,36 +115,35 @@ const Navbar = () => {
 
         <div className="w-full flex items-center justify-between gap-3 h-14 sm:h-16 px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
           {/* Logo */}
-          <Link to="/" onClick={handleNavClick} className="flex items-center gap-2.5 flex-shrink-0 group">
-            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-foreground group-hover:text-gold transition-colors duration-200">
+          <Link to="/" onClick={handleNavClick} className="flex items-center gap-2 shrink-0 group">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gold text-slate-950 font-display text-xs font-extrabold">
+              M
+            </span>
+            <span className="font-display text-base sm:text-lg font-extrabold tracking-tight text-foreground group-hover:text-gold transition-colors">
               MILLENIUM
             </span>
           </Link>
 
-          {/* Desktop nav links (1024px+ to prevent tablet crowding) */}
-          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
-            <Link to="/" onClick={handleNavClick} className={navLinkClass("/")}>
-              {t("nav.home")}
-            </Link>
-            <Link to="/feed" onClick={handleNavClick} className={navLinkClass("/feed")}>
-              {t("nav.feed")}
-            </Link>
-            <Link to="/discographie" onClick={handleNavClick} className={navLinkClass("/discographie")}>
-              {t("nav.discography")}
-            </Link>
-            <Link to="/community" onClick={handleNavClick} className={navLinkClass("/community")}>
-              {t("nav.community")}
-            </Link>
-            <Link to="/about" onClick={handleNavClick} className={navLinkClass("/about")}>
-              {t("nav.about")}
-            </Link>
-            <Link to="/donate" onClick={handleNavClick} className={`${navLinkClass("/donate")} inline-flex items-center gap-1.5`}>
-              <Heart className="w-3.5 h-3.5" /> {t("nav.donate")}
-            </Link>
+          {/* Tablet center links (768px - 1023px) */}
+          <div className="hidden md:flex lg:hidden items-center gap-5 min-w-0">
+            {primaryNavLinks.map((item) => (
+              <Link key={item.to} to={item.to} onClick={handleNavClick} className={navLinkClass(item.to)}>
+                {item.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Mobile & Tablet right actions (clean, spacious: Search + Bell/Login + Menu Drawer) */}
-          <div className="flex items-center gap-2 lg:hidden ml-auto">
+          {/* Desktop center links (1024px+) */}
+          <div className="hidden lg:flex items-center gap-4 xl:gap-7">
+            {desktopNavLinks.map((item) => (
+              <Link key={item.to} to={item.to} onClick={handleNavClick} className={navLinkClass(item.to)}>
+                {item.label}
+              </Link>
+            ))}
+          </div>
+
+          {/* Mobile & Tablet right actions (max 3 clean controls + drawer) */}
+          <div className="flex items-center gap-2 lg:hidden shrink-0">
             <Link to="/search" onClick={handleNavClick} className={iconBtn} aria-label="Recherche">
               <SearchIcon className="w-4 h-4" />
             </Link>
@@ -142,7 +154,7 @@ const Navbar = () => {
               <Link
                 to="/auth"
                 onClick={handleNavClick}
-                className="rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-gold transition-all hover:bg-gold/20 whitespace-nowrap"
+                className="rounded-full bg-gold hover:bg-gold-light px-3.5 h-8 inline-flex items-center justify-center text-xs font-bold text-slate-950 transition-colors whitespace-nowrap"
               >
                 {t("nav.login")}
               </Link>
@@ -159,53 +171,65 @@ const Navbar = () => {
                 </button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[85vw] max-w-xs flex flex-col p-0">
-                <SheetHeader className="p-5 pb-4 border-b border-border text-left">
-                  <SheetTitle className="font-display text-lg font-extrabold tracking-tight flex items-center gap-2">
-                    <span className="text-gold">MILLENIUM</span>
-                    <span className="text-xs font-medium text-muted-foreground">Menu</span>
+                <SheetHeader className="px-5 py-4 border-b border-border text-left">
+                  <SheetTitle className="font-display text-base font-extrabold tracking-tight flex items-center gap-2">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gold text-slate-950 text-[11px] font-extrabold">
+                      M
+                    </span>
+                    <span>MILLENIUM</span>
                   </SheetTitle>
                 </SheetHeader>
 
-                <div className="flex-1 overflow-y-auto p-4 space-y-1.5">
-                  {mobileDrawerLinks.map((item) => {
-                    const Icon = item.icon;
-                    const active = isActive(item.to);
-                    return (
-                      <Link
-                        key={item.to}
-                        to={item.to}
-                        onClick={() => {
-                          handleNavClick();
-                          setMobileMenuOpen(false);
-                        }}
-                        className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                          active
-                            ? "bg-gold/15 text-gold border border-gold/30"
-                            : "text-foreground/85 hover:bg-muted border border-transparent"
-                        }`}
-                      >
-                        <span className="flex items-center gap-3">
-                          <Icon className={`w-4 h-4 ${active || item.highlight ? "text-gold" : "text-muted-foreground"}`} />
+                <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+                  <Link
+                    to="/search"
+                    onClick={() => {
+                      handleNavClick();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="flex items-center gap-2.5 rounded-full border border-border px-3.5 py-2 text-xs text-muted-foreground hover:border-gold/60 hover:text-foreground transition-colors"
+                  >
+                    <SearchIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>Rechercher sur MILLENIUM...</span>
+                  </Link>
+
+                  <nav className="divide-y divide-border/60">
+                    {mobileDrawerLinks.map((item) => {
+                      const Icon = item.icon;
+                      const active = isActive(item.to);
+                      return (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          onClick={() => {
+                            handleNavClick();
+                            setMobileMenuOpen(false);
+                          }}
+                          className={`flex items-center gap-3 py-3 text-sm font-semibold transition-colors ${
+                            active
+                              ? "text-gold-dark dark:text-gold"
+                              : "text-foreground/85 hover:text-foreground"
+                          }`}
+                        >
+                          <Icon className={`w-4 h-4 shrink-0 ${active ? "text-gold-dark dark:text-gold" : "text-muted-foreground"}`} />
                           <span>{item.label}</span>
-                        </span>
-                      </Link>
-                    );
-                  })}
+                        </Link>
+                      );
+                    })}
+                  </nav>
 
-                  <div className="my-3 border-t border-border" />
-
-                  {user ? (
-                    <>
+                  {user && (
+                    <div className="pt-2 border-t border-border divide-y divide-border/60">
                       <Link
                         to="/account"
                         onClick={() => {
                           handleNavClick();
                           setMobileMenuOpen(false);
                         }}
-                        className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                        className={`flex items-center gap-3 py-3 text-sm font-semibold transition-colors ${
                           isActive("/account")
-                            ? "bg-gold/15 text-gold border border-gold/30"
-                            : "text-foreground/85 hover:bg-muted"
+                            ? "text-gold-dark dark:text-gold"
+                            : "text-foreground/85 hover:text-foreground"
                         }`}
                       >
                         {profile?.avatar_url ? (
@@ -227,24 +251,23 @@ const Navbar = () => {
                             handleNavClick();
                             setMobileMenuOpen(false);
                           }}
-                          className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gold hover:bg-gold/10 transition-colors"
+                          className="flex items-center gap-3 py-3 text-sm font-semibold text-gold-dark dark:text-gold hover:opacity-85 transition-opacity"
                         >
                           <Shield className="w-4 h-4" />
                           <span>{t("nav.admin")}</span>
                         </Link>
                       )}
-                    </>
-                  ) : null}
+                    </div>
+                  )}
                 </div>
 
-                {/* Preferences inside drawer (Theme + Language + Logout) */}
+                {/* Preferences inside drawer (Theme + Language + Account/Logout) */}
                 <div className="p-4 border-t border-border space-y-3 bg-muted/20">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-muted-foreground">Apparence</span>
                     <button
                       type="button"
                       onClick={toggle}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card text-xs font-semibold hover:border-gold/50 transition-colors"
+                      className="flex-1 inline-flex items-center justify-center gap-2 h-9 px-3 rounded-full border border-border bg-card text-xs font-semibold hover:border-gold/50 transition-colors"
                     >
                       {resolvedTheme === "dark" ? (
                         <>
@@ -258,22 +281,30 @@ const Navbar = () => {
                         </>
                       )}
                     </button>
-                  </div>
 
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-muted-foreground">Langue</span>
                     <LanguageSelector variant="navbar" />
                   </div>
 
-                  {user && (
+                  {user ? (
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-full border border-destructive/30 text-destructive text-xs font-bold hover:bg-destructive/10 transition-colors"
+                      className="w-full h-9 flex items-center justify-center gap-2 px-4 rounded-full border border-destructive/30 text-destructive text-xs font-bold hover:bg-destructive/10 transition-colors"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       <span>{t("nav.logout")}</span>
                     </button>
+                  ) : (
+                    <Link
+                      to="/auth"
+                      onClick={() => {
+                        handleNavClick();
+                        setMobileMenuOpen(false);
+                      }}
+                      className="w-full h-9 flex items-center justify-center rounded-full bg-gold hover:bg-gold-light text-slate-950 text-xs font-bold transition-colors"
+                    >
+                      {t("nav.login")}
+                    </Link>
                   )}
                 </div>
               </SheetContent>
@@ -281,7 +312,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop right actions */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             <Link to="/search" onClick={handleNavClick} className={iconBtn} aria-label="Recherche">
               <SearchIcon className="w-4 h-4" />
             </Link>
@@ -301,18 +332,20 @@ const Navbar = () => {
               <>
                 <NotificationBell />
                 {isAdmin && (
-                  <Link to="/admin" className={`${iconBtn} text-gold border-gold/30 hover:bg-gold/15`} aria-label={t("nav.admin")}>
+                  <Link to="/admin" className={`${iconBtn} text-gold border-gold/40 hover:bg-gold/10`} aria-label={t("nav.admin")}>
                     <Shield className="w-4 h-4" />
                   </Link>
                 )}
-                <Link to="/account" onClick={handleNavClick}>
-                  <button type="button" className={`${iconBtn} gap-2 w-auto px-3 text-[0.78rem] font-semibold`}>
+                <Link to="/account" onClick={handleNavClick} aria-label={t("nav.account")}>
+                  <button type="button" className={`${iconBtn} gap-2 w-9 xl:w-auto xl:px-3.5 text-xs font-semibold`}>
                     {profile?.avatar_url ? (
                       <UserAvatar src={profile.avatar_url} name={profile.full_name || user?.email || "Utilisateur"} className="w-5 h-5 rounded-full" />
                     ) : (
                       <UserIcon className="w-4 h-4" />
                     )}
-                    {profile?.full_name?.split(" ")[0] || t("nav.account")}
+                    <span className="hidden xl:inline max-w-[100px] truncate">
+                      {profile?.full_name?.split(" ")[0] || t("nav.account")}
+                    </span>
                   </button>
                 </Link>
                 <button
@@ -328,7 +361,7 @@ const Navbar = () => {
               <Link
                 to="/auth"
                 onClick={handleNavClick}
-                className="rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-[0.775rem] font-bold uppercase tracking-wider text-gold transition-all hover:bg-gold/20 hover:border-gold/60"
+                className="rounded-full bg-gold hover:bg-gold-light px-4 h-9 inline-flex items-center justify-center text-xs font-bold text-slate-950 transition-colors whitespace-nowrap"
               >
                 {t("nav.login")}
               </Link>
@@ -338,37 +371,6 @@ const Navbar = () => {
       </nav>
 
       <BottomNav />
-
-      <style>{`
-        .nav-link-active::after {
-          content: '';
-          position: absolute;
-          bottom: -4px;
-          left: 0;
-          right: 0;
-          height: 2px;
-          background: hsl(var(--gold));
-          border-radius: 999px;
-        }
-        .nav-link-hover {
-          position: relative;
-        }
-        .nav-link-hover::after {
-          content: '';
-          position: absolute;
-          bottom: -4px;
-          left: 50%;
-          right: 50%;
-          height: 2px;
-          background: hsl(var(--gold));
-          border-radius: 999px;
-          transition: left 0.2s ease, right 0.2s ease;
-        }
-        .nav-link-hover:hover::after {
-          left: 0;
-          right: 0;
-        }
-      `}</style>
     </>
   );
 };

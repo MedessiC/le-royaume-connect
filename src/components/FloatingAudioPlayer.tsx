@@ -39,7 +39,7 @@ const FloatingAudioPlayer = () => {
 
   return (
     <div
-      className={`fixed z-50 transition-all duration-300 ${
+      className={`fixed z-40 transition-all duration-300 ${
         isMinimized
           ? "bottom-20 right-4 md:bottom-6 md:right-6 w-auto"
           : "bottom-20 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:w-96"

@@ -81,7 +81,7 @@ const SocialFloating = ({
 
   return (
     <aside
-      className="fixed bottom-20 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6"
+      className="fixed bottom-20 right-4 z-40 flex flex-col items-end gap-3 md:bottom-6 md:right-6"
       aria-label="Liens réseaux sociaux et contacts"
     >
       {/* Badge Live si actif */}

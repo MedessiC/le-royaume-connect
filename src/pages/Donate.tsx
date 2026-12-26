@@ -180,7 +180,7 @@ const Donate = () => {
           </div>
         </section>
       </main>
-      <div className="fixed bottom-24 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+      <div className="fixed bottom-20 right-5 z-40 flex flex-col items-end gap-3 md:bottom-6 md:right-6">
         {phonePanelOpen && (
           <div className="w-72 rounded-2xl border border-emerald-500/20 bg-card/95 p-4 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-300">
             <div className="mb-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-600">
