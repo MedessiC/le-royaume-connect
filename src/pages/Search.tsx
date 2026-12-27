@@ -19,7 +19,6 @@ type Teaching = {
   cover_image_url: string | null;
   video_url: string | null;
   video_thumbnail_url: string | null;
-  author?: { full_name?: string } | null;
 };
 
 type Profile = {
@@ -109,19 +108,7 @@ const SearchResults = () => {
       const [teachingsRes, profilesRes, tracksRes] = await Promise.all([
         supabase
           .from("teachings")
-          .select(
-            `
-          id,
-          slug,
-          title,
-          excerpt,
-          created_at,
-          cover_image_url,
-          video_url,
-          video_thumbnail_url,
-          author:author_id(id, full_name)
-        `
-          )
+          .select("id, slug, title, excerpt, created_at, cover_image_url, video_url, video_thumbnail_url")
           .eq("published", true)
           .or(teachingFilters.join(","))
           .limit(12),
@@ -138,6 +125,7 @@ const SearchResults = () => {
           .limit(12),
       ]);
 
+      if (teachingsRes.error) console.warn("teachings:", teachingsRes.error.message);
       setTeachings((teachingsRes.data || []) as Teaching[]);
       setProfiles((profilesRes.data || []) as Profile[]);
       setTracks((tracksRes.error ? [] : tracksRes.data || []) as DiscographyTrack[]);
