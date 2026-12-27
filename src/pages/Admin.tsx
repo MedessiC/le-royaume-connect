@@ -361,7 +361,7 @@ const Membres = ({ membres, admins, moi, agir }: { membres: Membre[]; admins: Se
                 <DropdownMenuTrigger className="adm-points" aria-label={`Actions pour ${nom}`}><Ellipsis aria-hidden="true" /></DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="adm-menu">
                   <DropdownMenuItem asChild><Link to={`/profile/${m.id}`}>Voir le profil</Link></DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => agir(supabase.from("profiles").update({ has_gold_badge: !m.has_gold_badge } as never).eq("id", m.id), m.has_gold_badge ? "Badge retiré" : "Badge donné")}>
+                  <DropdownMenuItem onSelect={() => agir(supabase.rpc("update_user_gold_badge" as never, { target_user_id: m.id, should_have_badge: !m.has_gold_badge } as never), m.has_gold_badge ? "Badge retiré" : "Badge donné")}>
                     {m.has_gold_badge ? "Retirer le badge doré" : "Donner le badge doré"}
                   </DropdownMenuItem>
                   {m.id !== moi && (

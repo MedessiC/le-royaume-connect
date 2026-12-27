@@ -1,13 +1,9 @@
+import { nettoyerHtml } from "@/lib/html";
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { createRoot, type Root } from "react-dom/client";
 import { getVideoPosterUrl } from "@/lib/video";
 import { cn } from "@/lib/utils";
-
-const sanitizeHtml = (html: string) =>
-  html
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
-    .replace(/on\w+="[^"]*"/gi, "");
 
 const LazyFacade = ({ poster, onActivate }: { poster: string | null; onActivate: () => void }) => {
   const [resolvedPoster, setResolvedPoster] = useState<string | null>(poster);
@@ -135,7 +131,7 @@ const TeachingContent = ({ content, className }: TeachingContentProps) => {
     <div
       ref={ref}
       className={cn(className, "break-words overflow-hidden [word-break:break-word] [overflow-wrap:anywhere]")}
-      dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
+      dangerouslySetInnerHTML={{ __html: nettoyerHtml(content) }}
     />
   );
 };

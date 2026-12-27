@@ -89,10 +89,15 @@ serve(async (req) => {
     }
   }
 
+  // Un membre ne prend la parole que dans une salle d'appel. Dans un direct, il regarde.
+  if (mode === "call") {
+    const { data: salle } = await supabase.from("community_rooms").select("id").eq("name", roomName).eq("type", "group_call").maybeSingle();
+    if (!salle) return json({ error: "Cette salle d'appel n'existe pas." }, 403);
+  }
+
   const displayName =
     user.user_metadata?.full_name ||
     user.user_metadata?.name ||
-    user.email ||
     "Membre";
 
   const token = new AccessToken(livekitApiKey, livekitApiSecret, {
@@ -106,7 +111,7 @@ serve(async (req) => {
     roomJoin: true,
     canSubscribe: true,
     canPublish: mode !== "viewer",
-    canPublishData: true,
+    canPublishData: mode !== "viewer",
   });
 
   const jwt = await token.toJwt();

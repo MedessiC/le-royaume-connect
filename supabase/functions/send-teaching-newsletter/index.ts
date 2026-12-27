@@ -17,6 +17,32 @@ const json = (body: unknown, status = 200) =>
     },
   });
 
+/** Seul un administrateur connecté peut appeler cette fonction. Renvoie une réponse de refus, ou null si tout va bien. */
+const refuserSiPasAdmin = async (req: Request): Promise<Response | null> => {
+  const jeton = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+  if (!jeton) return json({ error: "Connectez-vous d'abord." }, 401);
+  const service = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const { data: { user }, error } = await service.auth.getUser(jeton);
+  if (error || !user) return json({ error: "Session expirée. Reconnectez-vous." }, 401);
+  const { data: role } = await service.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").maybeSingle();
+  return role ? null : json({ error: "Réservé aux administrateurs." }, 403);
+};
+
+const echapper = (t: unknown) =>
+  String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Toutes les adresses des membres confirmés : l'API les donne page par page. */
+const adressesDesMembres = async (supabase: ReturnType<typeof createClient>): Promise<string[]> => {
+  const adresses: string[] = [];
+  for (let page = 1; page <= 100; page++) {
+    const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) throw error;
+    data.users.forEach((u) => { if (u.email && u.email_confirmed_at) adresses.push(u.email); });
+    if (data.users.length < 1000) break;
+  }
+  return adresses;
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -25,6 +51,9 @@ serve(async (req) => {
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405);
   }
+
+  const refus = await refuserSiPasAdmin(req);
+  if (refus) return refus;
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -60,9 +89,8 @@ serve(async (req) => {
       .from("teachings")
       .select("id, title, excerpt, content, cover_image_url, slug")
       .eq("id", teachingId)
+      .eq("published", true)
       .maybeSingle();
-
-    console.log("Newsletter Function teaching query result:", { teaching, teachingError });
 
     if (teachingError) {
       console.error("Newsletter Function teaching fetch error:", teachingError);
@@ -82,10 +110,7 @@ serve(async (req) => {
     const subscriberEmails = (subscribers || []).map((s) => s.email).filter((e): e is string => Boolean(e));
 
     // Fetch registered auth users via Supabase Admin API
-    const { data: authUsers } = await supabase.auth.admin.listUsers();
-    const userEmails = (authUsers?.users || [])
-      .map((u) => u.email)
-      .filter((e): e is string => Boolean(e));
+    const userEmails = await adressesDesMembres(supabase);
 
     // Combine & deduplicate emails
     const allEmails = Array.from(new Set([...subscriberEmails, ...userEmails]));
@@ -138,9 +163,9 @@ serve(async (req) => {
               <p>Nouveau message & enseignement disponible</p>
             </div>
             <div class="content">
-              ${teaching.cover_image_url ? `<img src="${teaching.cover_image_url}" class="cover" alt="${teaching.title}">` : ""}
-              <div class="title">${teaching.title}</div>
-              <div class="excerpt">${excerptText}</div>
+              ${teaching.cover_image_url ? `<img src="${echapper(teaching.cover_image_url)}" class="cover" alt="${echapper(teaching.title)}">` : ""}
+              <div class="title">${echapper(teaching.title)}</div>
+              <div class="excerpt">${echapper(excerptText)}</div>
               <div style="text-align: center; margin-top: 25px;">
                 <a href="${teachingUrl}" class="btn">Lire l'enseignement complet</a>
               </div>

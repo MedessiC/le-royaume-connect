@@ -1,3 +1,4 @@
+import { nettoyerHtml, echapperHtml } from "@/lib/html";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import Chargement from "@/components/millenium/Chargement";
@@ -52,17 +53,12 @@ type Teaching = {
   categories?: { name: string; slug: string } | null;
 };
 
-const sanitizeHtml = (html: string) =>
-  html
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
-    .replace(/on\w+="[^"]*"/gi, "");
-
 /** Découpe le texte en blocs, pour que l'heure du ciel suive la lecture. */
 const enBlocs = (contenu: string): string[] => {
   if (!/<[a-z][\s\S]*>/i.test(contenu)) {
     return contenu.split(/\n+/).filter((l) => l.trim()).map((l) => `<p>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`);
   }
-  const corps = new DOMParser().parseFromString(sanitizeHtml(contenu), "text/html").body;
+  const corps = new DOMParser().parseFromString(nettoyerHtml(contenu), "text/html").body;
   return Array.from(corps.childNodes)
     .map((n) => (n instanceof Element ? n.outerHTML : n.textContent?.trim() ? `<p>${n.textContent}</p>` : ""))
     .filter((html) => html && !/^<p[^>]*>\s*(<br[^>]*>)?\s*<\/p>$/i.test(html));
@@ -554,12 +550,12 @@ const TeachingDetail = () => {
     }
     const date = new Date(teaching.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
     printDiv.innerHTML = `
-      <h1>${teaching.title}</h1>
+      <h1>${echapperHtml(teaching.title)}</h1>
       <div class="pdf-meta">
-        <strong>@leregnemillenaire</strong> &nbsp;·&nbsp; ${teaching.categories?.name ?? "Enseignement"} &nbsp;·&nbsp; ${date} &nbsp;·&nbsp; ${readingTime} min de lecture
+        <strong>@leregnemillenaire</strong> &nbsp;·&nbsp; ${echapperHtml(teaching.categories?.name ?? "Enseignement")} &nbsp;·&nbsp; ${date} &nbsp;·&nbsp; ${readingTime} min de lecture
       </div>
-      ${teaching.excerpt ? `<div class="pdf-excerpt">${teaching.excerpt}</div>` : ""}
-      <div class="pdf-body">${teaching.content}</div>
+      ${teaching.excerpt ? `<div class="pdf-excerpt">${echapperHtml(teaching.excerpt)}</div>` : ""}
+      <div class="pdf-body">${nettoyerHtml(teaching.content)}</div>
       <div class="pdf-footer">Fiche d'Enseignement — Le Règne Millénaire · leregnemillenaire.com</div>
     `;
 

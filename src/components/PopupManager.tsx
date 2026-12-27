@@ -1,3 +1,4 @@
+import { normalizeExternalUrl } from "@/lib/url";
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { X } from 'lucide-react';
@@ -85,9 +86,8 @@ const PopupManager = ({ currentPage = 'home' }: PopupManagerProps) => {
   };
 
   const handleCTA = (url: string | null) => {
-    if (url) {
-      window.open(url, '_blank');
-    }
+    const adresse = url?.startsWith('/') && !url.startsWith('//') ? url : normalizeExternalUrl(url);
+    if (adresse) window.open(adresse, '_blank', 'noopener,noreferrer');
   };
 
   const getPositionClasses = (position: string) => {

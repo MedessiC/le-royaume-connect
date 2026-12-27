@@ -33,6 +33,17 @@ type ExistingVideo = {
   mime_type?: string | null;
 };
 
+/** Seul un administrateur connecté peut appeler cette fonction. Renvoie une réponse de refus, ou null si tout va bien. */
+const refuserSiPasAdmin = async (req: Request): Promise<Response | null> => {
+  const jeton = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+  if (!jeton) return json({ error: "Connectez-vous d'abord." }, 401);
+  const service = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const { data: { user }, error } = await service.auth.getUser(jeton);
+  if (error || !user) return json({ error: "Session expirée. Reconnectez-vous." }, 401);
+  const { data: role } = await service.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").maybeSingle();
+  return role ? null : json({ error: "Réservé aux administrateurs." }, 403);
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -41,6 +52,9 @@ serve(async (req) => {
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405);
   }
+
+  const refus = await refuserSiPasAdmin(req);
+  if (refus) return refus;
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");

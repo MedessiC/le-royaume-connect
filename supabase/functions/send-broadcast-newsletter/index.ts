@@ -17,6 +17,32 @@ const json = (body: unknown, status = 200) =>
     },
   });
 
+/** Seul un administrateur connecté peut appeler cette fonction. Renvoie une réponse de refus, ou null si tout va bien. */
+const refuserSiPasAdmin = async (req: Request): Promise<Response | null> => {
+  const jeton = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+  if (!jeton) return json({ error: "Connectez-vous d'abord." }, 401);
+  const service = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const { data: { user }, error } = await service.auth.getUser(jeton);
+  if (error || !user) return json({ error: "Session expirée. Reconnectez-vous." }, 401);
+  const { data: role } = await service.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").maybeSingle();
+  return role ? null : json({ error: "Réservé aux administrateurs." }, 403);
+};
+
+const echapper = (t: unknown) =>
+  String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Toutes les adresses des membres confirmés : l'API les donne page par page. */
+const adressesDesMembres = async (supabase: ReturnType<typeof createClient>): Promise<string[]> => {
+  const adresses: string[] = [];
+  for (let page = 1; page <= 100; page++) {
+    const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) throw error;
+    data.users.forEach((u) => { if (u.email && u.email_confirmed_at) adresses.push(u.email); });
+    if (data.users.length < 1000) break;
+  }
+  return adresses;
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -25,6 +51,9 @@ serve(async (req) => {
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405);
   }
+
+  const refus = await refuserSiPasAdmin(req);
+  if (refus) return refus;
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -65,10 +94,7 @@ serve(async (req) => {
       .map((s: { email?: string | null }) => s.email)
       .filter((e): e is string => Boolean(e));
 
-    const { data: authUsers } = await supabase.auth.admin.listUsers();
-    const userEmails = (authUsers?.users || [])
-      .map((u) => u.email)
-      .filter((e): e is string => Boolean(e));
+    const userEmails = await adressesDesMembres(supabase);
 
     const emails = Array.from(new Set([...subscriberEmails, ...userEmails]));
 
@@ -105,10 +131,10 @@ serve(async (req) => {
     <div class="wrapper">
       <div class="header">
         <div class="eyebrow">Le Règne Millénaire</div>
-        <h1 class="title">${subject}</h1>
-        ${preheader ? `<div class="preheader">${preheader}</div>` : ""}
+        <h1 class="title">${echapper(subject)}</h1>
+        ${preheader ? `<div class="preheader">${echapper(preheader)}</div>` : ""}
       </div>
-      <div class="body">${format === "html" ? content : `<div style="white-space:pre-wrap;">${content}</div>`}</div>
+      <div class="body">${format === "html" ? content : `<div style="white-space:pre-wrap;">${echapper(content)}</div>`}</div>
       <div class="footer">Vous recevez cet email parce que vous êtes abonné à la communauté Le Règne Millénaire.</div>
     </div>
   </body>

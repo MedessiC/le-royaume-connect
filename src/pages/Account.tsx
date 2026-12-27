@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 
+const CHAMPS = "id, full_name, avatar_url, country, bio, created_at, has_gold_badge";
 const CONTACT = "contact@leregnemillenaire.com";
 const VIDE = { full_name: "", phone: "", country: "", bio: "" };
 type Fiche = typeof VIDE;
@@ -57,22 +58,27 @@ const Account = () => {
     setMail(user.email ?? "");
     setConfirme(!!user.email_confirmed_at);
     (async () => {
-      const lu = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
-      let data = lu.data;
+      const lu = await supabase.from("profiles").select(CHAMPS).eq("id", user.id).maybeSingle();
+      let data = lu.data as unknown as (Fiche & { avatar_url: string | null; created_at: string; has_gold_badge?: boolean }) | null;
       if (!data && !lu.error) {
         data = (await supabase
           .from("profiles")
           .insert({ id: user.id, full_name: user.user_metadata?.full_name ?? user.user_metadata?.name ?? null, avatar_url: user.user_metadata?.avatar_url ?? null })
-          .select("*")
-          .maybeSingle()).data;
+          .select(CHAMPS)
+          .maybeSingle()).data as unknown as typeof data;
       }
+      // Le téléphone est privé : la base ne le donne qu'à son propriétaire, par cette fonction.
+      let telephone = "";
+      const prive = await supabase.rpc("mon_telephone" as never);
+      if (!prive.error) telephone = typeof prive.data === "string" ? prive.data : "";
+      else telephone = (await supabase.from("profiles").select("phone").eq("id", user.id).maybeSingle()).data?.phone ?? "";
       if (!vivant) return;
       if (!data) { setEtat("panne"); return; }
-      const f = { full_name: data.full_name ?? "", phone: data.phone ?? "", country: data.country ?? "", bio: data.bio ?? "" };
+      const f = { full_name: data.full_name ?? "", phone: telephone, country: data.country ?? "", bio: data.bio ?? "" };
       setFiche(f);
       setEnregistree(f);
       setPhoto(data.avatar_url);
-      setBadge(!!(data as { has_gold_badge?: boolean }).has_gold_badge);
+      setBadge(!!data.has_gold_badge);
       setDepuis(data.created_at);
       setEtat("pret");
     })();
