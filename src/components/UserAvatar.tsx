@@ -20,7 +20,7 @@ const UserAvatar = ({ src, name, className = "" }: UserAvatarProps) => {
   return (
     <Avatar className={`${className} notranslate`} translate="no">
       {avatarSrc ? <AvatarImage src={avatarSrc} alt={name} className="object-cover" /> : null}
-      <AvatarFallback className="bg-gradient-to-br from-gold via-gold-dark to-midnight-deep text-slate-900 dark:text-white font-bold border border-gold/30 notranslate">
+      <AvatarFallback className="bg-[#0b1036] text-white dark:bg-[#2a2f58] font-bold notranslate">
         {initials}
       </AvatarFallback>
     </Avatar>

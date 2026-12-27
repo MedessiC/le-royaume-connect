@@ -1,219 +1,126 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { X } from "lucide-react";
 import Chargement from "@/components/millenium/Chargement";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import Miniature from "@/components/millenium/Miniature";
+import PageCiel from "@/components/millenium/PageCiel";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Bookmark, BookOpen, Trash2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { lieuEtDate, titreLisible } from "@/lib/couverture";
 import { getTeachingPath } from "@/lib/teachingUrl";
 
-type Collection = {
-  id: string;
-  name: string;
-  description: string | null;
-  created_at: string;
+type Collection = { id: string; name: string; description: string | null; created_at: string };
+type Teaching = {
+  id: string; slug: string | null; title: string; excerpt: string | null; created_at: string;
+  cover_image_url: string | null; video_url: string | null; video_thumbnail_url: string | null;
 };
-
-type TeachingSummary = {
-  id: string;
-  slug: string | null;
-  title: string;
-  excerpt: string | null;
-  cover_image_url: string | null;
-  country: string | null;
-  author_id: string | null;
-  category_id: string | null;
-  created_at: string;
-};
-
-type CollectionItemsMap = Record<string, TeachingSummary[]>;
+type Contenu = Record<string, Teaching[]>;
 
 const Collections = () => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const [collections, setCollections] = useState<Collection[]>([]);
-  const [collectionItems, setCollectionItems] = useState<CollectionItemsMap>({});
-  const [loadingCollections, setLoadingCollections] = useState(true);
+  const [contenu, setContenu] = useState<Contenu>({});
+  const [etat, setEtat] = useState<"attente" | "pret" | "panne">("attente");
+  const [aSupprimer, setASupprimer] = useState<string | null>(null);
+  const [essai, setEssai] = useState(0);
+  const id = user?.id;
 
   useEffect(() => {
-    if (!loading && !user) {
-      navigate("/auth");
-      return;
-    }
-
-    if (!user) return;
-
-    const loadCollections = async () => {
-      setLoadingCollections(true);
-      const { data: collectionsData, error: collectionsError } = await supabase
-        .from("teaching_collections")
-        .select("id, name, description, created_at")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
-
-      if (collectionsError) {
-        console.error("Failed to load collections", collectionsError);
-        toast({ title: "Erreur", description: collectionsError.message, variant: "destructive" });
-        setLoadingCollections(false);
-        return;
+    document.title = "Enseignements enregistrés | Le Règne Millénaire";
+    if (!loading && !id) navigate("/auth");
+    if (!id) return;
+    let vivant = true;
+    setEtat("attente");
+    (async () => {
+      const cs = await supabase.from("teaching_collections").select("id, name, description, created_at").eq("user_id", id).order("created_at", { ascending: false });
+      if (cs.error) throw cs.error;
+      const liste = (cs.data ?? []) as Collection[];
+      const rangees: Contenu = {};
+      if (liste.length) {
+        const its = await supabase.from("teaching_collection_items").select("collection_id, teaching_id").in("collection_id", liste.map((c) => c.id));
+        if (its.error) throw its.error;
+        const ids = [...new Set((its.data ?? []).map((i) => i.teaching_id))];
+        if (ids.length) {
+          const ts = await supabase.from("teachings").select("id, slug, title, excerpt, cover_image_url, video_url, video_thumbnail_url, created_at").in("id", ids);
+          if (ts.error) throw ts.error;
+          const parId = new Map((ts.data ?? []).map((t) => [t.id, t as Teaching]));
+          (its.data ?? []).forEach((i) => { const t = parId.get(i.teaching_id); if (t) (rangees[i.collection_id] ??= []).push(t); });
+        }
       }
+      if (!vivant) return;
+      setCollections(liste);
+      setContenu(rangees);
+      setEtat("pret");
+    })().catch((e) => { console.warn("collections:", e?.message); if (vivant) setEtat("panne"); });
+    return () => { vivant = false; };
+  }, [id, loading, navigate, essai]);
 
-      const collectionsList = collectionsData ?? [];
-      setCollections(collectionsList);
+  const erreur = (m: string) => toast({ title: "Cela n’a pas marché", description: m, variant: "destructive" });
 
-      if (!collectionsList.length) {
-        setCollectionItems({});
-        setLoadingCollections(false);
-        return;
-      }
+  const retirer = async (c: string, t: string) => {
+    const { error } = await supabase.from("teaching_collection_items").delete().eq("collection_id", c).eq("teaching_id", t);
+    if (error) return void erreur(error.message);
+    setContenu((x) => ({ ...x, [c]: (x[c] ?? []).filter((y) => y.id !== t) }));
+  };
 
-      const { data: itemsData, error: itemsError } = await supabase
-        .from("teaching_collection_items")
-        .select("collection_id, teaching_id")
-        .in("collection_id", collectionsList.map((collection) => collection.id));
-
-      if (itemsError) {
-        console.error("Failed to load collection items", itemsError);
-        toast({ title: "Erreur", description: itemsError.message, variant: "destructive" });
-        setCollectionItems({});
-        setLoadingCollections(false);
-        return;
-      }
-
-      const teachingIds = Array.from(new Set((itemsData ?? []).map((item) => item.teaching_id)));
-      if (!teachingIds.length) {
-        setCollectionItems({});
-        setLoadingCollections(false);
-        return;
-      }
-
-      const { data: teachingsData, error: teachingsError } = await supabase
-        .from("teachings")
-        .select("id, slug, title, excerpt, cover_image_url, country, author_id, category_id, created_at")
-        .in("id", teachingIds);
-
-      if (teachingsError) {
-        console.error("Failed to load teachings for collections", teachingsError);
-        toast({ title: "Erreur", description: teachingsError.message, variant: "destructive" });
-        setCollectionItems({});
-        setLoadingCollections(false);
-        return;
-      }
-
-      const teachingsById = Object.fromEntries((teachingsData ?? []).map((teaching) => [teaching.id, teaching]));
-      const itemsMap: CollectionItemsMap = {};
-      (itemsData ?? []).forEach((item) => {
-        const teaching = teachingsById[item.teaching_id];
-        if (!teaching) return;
-        itemsMap[item.collection_id] = itemsMap[item.collection_id] ?? [];
-        itemsMap[item.collection_id].push(teaching);
-      });
-
-      setCollectionItems(itemsMap);
-      setLoadingCollections(false);
-    };
-
-    loadCollections();
-  }, [user, loading, navigate, toast]);
-
-  const handleRemoveTeaching = async (collectionId: string, teachingId: string) => {
-    if (!user) return;
-    const { error } = await supabase
-      .from("teaching_collection_items")
-      .delete()
-      .eq("collection_id", collectionId)
-      .eq("teaching_id", teachingId);
-
-    if (error) {
-      console.error("Failed to remove teaching from collection", error);
-      toast({ title: "Erreur", description: error.message, variant: "destructive" });
-      return;
-    }
-
-    setCollectionItems((current) => {
-      const next = { ...current };
-      next[collectionId] = (next[collectionId] ?? []).filter((item) => item.id !== teachingId);
-      return next;
-    });
+  const supprimer = async (c: string) => {
+    const { error } = await supabase.from("teaching_collections").delete().eq("id", c);
+    if (error) return void erreur(error.message);
+    setCollections((l) => l.filter((x) => x.id !== c));
+    setASupprimer(null);
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Navbar />
-      <main className="flex-1 max-w-5xl mx-auto w-full px-4 py-10">
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h1 className="font-display text-4xl font-bold text-foreground mb-2">Mes collections</h1>
-            <p className="text-muted-foreground max-w-2xl">Retrouvez ici vos enseignements enregistrés et organisez vos favoris.</p>
-          </div>
-          <Button asChild variant="hero" size="sm">
-            <Link to="/account">
-              <ArrowLeft className="w-4 h-4" /> Retour au compte
-            </Link>
-          </Button>
-        </div>
-
-        {loadingCollections ? (
-          <Chargement />
-        ) : collections.length === 0 ? (
-          <div className="rounded-[2rem] border border-border bg-card p-10 text-center">
-            <Bookmark className="mx-auto mb-4 h-12 w-12 text-gold" />
-            <h2 className="text-2xl font-semibold text-foreground mb-2">Vous n'avez encore aucune collection</h2>
-            <p className="text-sm text-muted-foreground mb-6">Créez une collection depuis une page d'enseignement et enregistrez vos favoris.</p>
-            <Button asChild>
-              <Link to="/feed">Voir les enseignements</Link>
-            </Button>
-          </div>
-        ) : (
-          <div className="space-y-6">
-            {collections.map((collection) => {
-              const items = collectionItems[collection.id] ?? [];
-              return (
-                <section key={collection.id} className="rounded-[2rem] border border-border bg-card p-6 shadow-royal">
-                  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between mb-4">
-                    <div>
-                      <h2 className="text-2xl font-semibold text-foreground">{collection.name}</h2>
-                      {collection.description ? <p className="text-sm text-muted-foreground mt-1">{collection.description}</p> : null}
-                    </div>
-                    <Badge variant="secondary" className="text-sm py-2 px-3">
-                      {items.length} enseignement{items.length > 1 ? "s" : ""}
-                    </Badge>
-                  </div>
-
-                  {items.length === 0 ? (
-                    <div className="rounded-3xl border border-border bg-background p-5 text-sm text-muted-foreground">
-                      Cette collection est vide. Enregistrez des enseignements depuis leur page de détail.
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      {items.map((teaching) => (
-                        <div key={teaching.id} className="flex flex-col gap-4 rounded-3xl border border-border bg-background p-4 md:flex-row md:items-center md:justify-between">
-                          <div className="space-y-2">
-                            <Link to={getTeachingPath(teaching)} className="text-lg font-semibold text-foreground hover:text-gold transition-colors">
-                              {teaching.title}
-                            </Link>
-                            {teaching.excerpt ? <p className="text-sm text-muted-foreground line-clamp-2">{teaching.excerpt}</p> : null}
-                          </div>
-                          <Button variant="outline" size="sm" onClick={() => handleRemoveTeaching(collection.id, teaching.id)}>
-                            <Trash2 className="w-4 h-4" /> Retirer
-                          </Button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </section>
-              );
-            })}
-          </div>
+    <PageCiel cle={`${etat}-${collections.length}`}>
+      <div className="mil-large mil-avis-page">
+        <h1>Enregistrés</h1>
+        {etat === "attente" && <Chargement />}
+        {etat === "panne" && (
+          <div className="mil-rien"><h2>Vos collections n’ont pas pu s’ouvrir.</h2><p>Vérifiez votre connexion internet.</p><button type="button" className="mil-bouton mil-plein" onClick={() => setEssai((n) => n + 1)}>Réessayer</button></div>
         )}
-      </main>
-      <Footer />
-    </div>
+        {etat === "pret" && !collections.length && (
+          <div className="mil-rien"><h2>Gardez ce qui vous parle.</h2><p>Sur un enseignement, touchez le marque-page. Vous le retrouverez ici.</p><Link to="/feed" className="mil-bouton mil-plein">Voir les enseignements</Link></div>
+        )}
+      </div>
+      {etat === "pret" && collections.length > 0 && (
+        <div className="mil-large mil-mois-liste mil-gardes">
+          {collections.map((c) => {
+            const items = contenu[c.id] ?? [];
+            return (
+              <section key={c.id}>
+                <div>
+                  <h2>{c.name}</h2>
+                  {c.description && <p>{c.description}</p>}
+                  {aSupprimer === c.id
+                    ? <div className="mil-boutons"><button type="button" className="mil-bouton mil-plein" onClick={() => supprimer(c.id)}>Oui, supprimer</button><button type="button" className="mil-bouton" onClick={() => setASupprimer(null)}>Garder</button></div>
+                    : <button type="button" className="mil-lien" onClick={() => setASupprimer(c.id)}>Supprimer la collection</button>}
+                </div>
+                {items.length ? (
+                  <ul>
+                    {items.map((t) => {
+                      const l = lieuEtDate(t.excerpt);
+                      return (
+                        <li key={t.id}>
+                          <Miniature fiche={t} largeur={480} />
+                          <div>
+                            <h3><Link to={getTeachingPath(t)}>{titreLisible(t.title)}</Link></h3>
+                            <p>{(l?.date ?? new Date(t.created_at)).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}{l ? `, à ${l.lieu}` : ""}</p>
+                          </div>
+                          <button type="button" className="mil-avis-x" onClick={() => retirer(c.id, t.id)} aria-label={`Retirer ${titreLisible(t.title)}`}><X aria-hidden="true" /></button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : <p>Cette collection est vide pour l’instant.</p>}
+              </section>
+            );
+          })}
+        </div>
+      )}
+    </PageCiel>
   );
 };
 

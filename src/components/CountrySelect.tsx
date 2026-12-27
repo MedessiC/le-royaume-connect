@@ -260,6 +260,9 @@ const COUNTRIES = [
   return a.localeCompare(b, "fr");
 });
 
+/** La liste sans doublon, pour un menu simple. */
+export const PAYS = [...new Set(COUNTRIES)];
+
 type Props = {
   value: string;
   onChange: (value: string) => void;
