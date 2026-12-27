@@ -1,26 +1,22 @@
-import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import PageCiel from "@/components/millenium/PageCiel";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
+  const { pathname } = useLocation();
+  useEffect(() => { console.error("404:", pathname); }, [pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a
-          href="/"
-          className="inline-flex items-center justify-center rounded-full bg-gold px-6 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-gold/90"
-        >
-          Retour à l'accueil
-        </a>
+    <PageCiel>
+      <div className="mil-large mil-tete-page mil-vide" data-heure="nuit">
+        <h1>Cette page n’existe pas.</h1>
+        <p>Le lien est peut-être ancien. Les enseignements, eux, sont toujours là.</p>
+        <div className="mil-boutons">
+          <Link to="/feed" className="mil-bouton mil-plein">Voir les enseignements</Link>
+          <Link to="/" className="mil-bouton">Aller à l’accueil</Link>
+        </div>
       </div>
-    </div>
+    </PageCiel>
   );
 };
 

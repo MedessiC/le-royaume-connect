@@ -58,8 +58,8 @@ const ChatBubble = ({
           className={cn(
             "relative rounded-lg px-2.5 py-1.5 shadow-sm",
             isMine
-              ? "rounded-tr-none bg-[#d9fdd3] dark:bg-[#005c4b]"
-              : "rounded-tl-none bg-white dark:bg-[#202c33]",
+              ? "rounded-tr-none bg-[#ffe6c2] dark:bg-[#3a2a4d]"
+              : "rounded-tl-none bg-white dark:bg-[#14183a]",
             isPending && "opacity-70",
             isFailed && "ring-1 ring-destructive/50",
           )}
@@ -76,28 +76,28 @@ const ChatBubble = ({
                 "mb-1 rounded border-l-4 border-gold px-2 py-1 text-xs",
                 isMine
                   ? "bg-black/5 dark:bg-black/20"
-                  : "bg-[#f0f2f5] dark:bg-[#2a3942]",
+                  : "bg-[#f0f2f8] dark:bg-[#1d2250]",
               )}
             >
               <p className="truncate font-medium text-gold">
                 {message.parent.profile?.full_name || "Membre"}
               </p>
-              <p className="line-clamp-2 text-[#667781] dark:text-[#8696a0]">
+              <p className="line-clamp-2 text-[#4d5478] dark:text-[#a5a9cc]">
                 {message.parent.content}
               </p>
             </div>
           )}
 
-          <p className="whitespace-pre-wrap pr-14 text-[15px] leading-snug text-[#111b21] dark:text-[#e9edef]">
+          <p className="whitespace-pre-wrap pr-14 text-[15px] leading-snug text-[#0b1036] dark:text-[#f3f4fb]">
             {message.content}
           </p>
 
           <div className="absolute bottom-1 right-2 flex items-center gap-0.5">
-            <span className="text-[10px] text-[#667781] dark:text-[#8696a0]">
+            <span className="text-[10px] text-[#4d5478] dark:text-[#a5a9cc]">
               {formatMessageTime(message.created_at)}
             </span>
             {isMine && (
-              <span className="ml-0.5 text-[#667781] dark:text-[#8696a0]">
+              <span className="ml-0.5 text-[#4d5478] dark:text-[#a5a9cc]">
                 {isPending ? (
                   <Clock className="h-3 w-3" />
                 ) : isFailed ? (
@@ -119,7 +119,7 @@ const ChatBubble = ({
           <Button
             size="icon"
             variant="ghost"
-            className="h-7 w-7 rounded-full bg-white shadow-md border border-border/40 dark:bg-[#2a3942] text-[#54656f] dark:text-[#aebac1]"
+            className="h-7 w-7 rounded-full bg-white shadow-md border border-border/40 dark:bg-[#1d2250] text-[#4d5478] dark:text-[#b4b7d6]"
             onClick={onReply}
             aria-label="Répondre"
           >
@@ -129,7 +129,7 @@ const ChatBubble = ({
             <Button
               size="icon"
               variant="ghost"
-              className="h-7 w-7 rounded-full bg-white shadow-md border border-border/40 dark:bg-[#2a3942] text-destructive hover:bg-destructive/10"
+              className="h-7 w-7 rounded-full bg-white shadow-md border border-border/40 dark:bg-[#1d2250] text-destructive hover:bg-destructive/10"
               onClick={onDelete}
               aria-label="Supprimer le message"
             >

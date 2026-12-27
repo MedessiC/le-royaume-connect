@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import Chargement from "@/components/millenium/Chargement";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -158,7 +159,7 @@ const Collections = () => {
         </div>
 
         {loadingCollections ? (
-          <div className="rounded-[2rem] border border-border bg-card p-10 text-center text-foreground">Chargement de vos collections…</div>
+          <Chargement />
         ) : collections.length === 0 ? (
           <div className="rounded-[2rem] border border-border bg-card p-10 text-center">
             <Bookmark className="mx-auto mb-4 h-12 w-12 text-gold" />

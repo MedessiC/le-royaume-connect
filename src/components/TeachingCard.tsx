@@ -3,10 +3,9 @@ import { Heart, MessageSquare, MapPin, Music, ArrowRight, Play, Pause } from "lu
 import UserAvatar from "@/components/UserAvatar";
 import ShareButton from "@/components/ShareButton";
 import SaveButton from "@/components/SaveButton";
-import TTSButton from "@/components/TTSButton";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
 import { getTeachingPath } from "@/lib/teachingUrl";
-import VideoPlayer from "@/components/VideoPlayer";
+import { lieuEtDate, titreLisible } from "@/lib/couverture";
 import TeachingCoverFallback from "@/components/TeachingCoverFallback";
 
 type Profile = { id: string; full_name: string | null; avatar_url?: string | null; has_gold_badge?: boolean };
@@ -79,6 +78,7 @@ export const TeachingCard = ({
   const navigate = useNavigate();
   const officialName = "@leregnemillenaire";
 
+  const lieu = lieuEtDate(excerpt);
   const isCurrentAudioPlaying = currentTrack?.id === id && isPlaying;
 
   const handlePlayAudio = (e: React.MouseEvent) => {
@@ -98,17 +98,6 @@ export const TeachingCard = ({
 
   // ── Render media element ──
   const renderMedia = () => {
-    if (video_url) {
-      return (
-        <VideoPlayer
-          src={video_url}
-          title={title}
-          poster={video_thumbnail_url ?? cover_image_url ?? undefined}
-          variant="preview"
-        />
-      );
-    }
-
     if (cover_image_url) {
       return (
         <div className="relative overflow-hidden bg-muted aspect-video w-full h-full">
@@ -155,7 +144,7 @@ export const TeachingCard = ({
       );
     }
 
-    return <TeachingCoverFallback title={title} className="aspect-video w-full h-full" />;
+    return <TeachingCoverFallback title={title} video={!!video_url} className="aspect-video w-full" />;
   };
 
   // ── Render standard grid card ──
@@ -163,42 +152,18 @@ export const TeachingCard = ({
     return (
       <Link
         to={getTeachingPath({ id, slug })}
-        className="block group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/30 hover:shadow-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="block group overflow-hidden border border-border bg-card transition-all duration-300 hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <div className="space-y-0">
-          {/* Header */}
-          <div className="flex items-center gap-3 border-b border-border px-4 py-3">
-            <UserAvatar src="/android-chrome-512x512.png" name="Le Règne Millénaire" className="h-10 w-10 border-2 border-gold/40 flex-shrink-0" />
-            <div className="flex-1 min-w-0">
-              <p className="font-semibold text-sm text-foreground truncate">
-                {officialName}
-              </p>
-              <p className="text-xs text-muted-foreground">{formatDate(created_at)}</p>
-            </div>
-          </div>
-
-          {/* Kicker + Title + Excerpt */}
-          <div className="px-4 pt-4 pb-3">
-            {(category_name || country) && (
-              <div className="flex items-center gap-2 mb-2 text-[10px] font-semibold tracking-[0.15em] uppercase text-gold">
-                {category_name && <span>{category_name}</span>}
-                {category_name && country && <span className="text-border" aria-hidden="true">·</span>}
-                {country && (
-                  <span className="inline-flex items-center gap-1 text-muted-foreground normal-case font-medium tracking-normal">
-                    <MapPin className="w-3 h-3" aria-hidden="true" />
-                    {country}
-                  </span>
-                )}
-              </div>
-            )}
-            <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-2 leading-tight line-clamp-2 group-hover:text-gold transition-colors">
-              {title}
-            </h3>
-            {excerpt && <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">{excerpt}</p>}
-          </div>
-
-          {/* Media component */}
           {renderMedia()}
+          <div className="px-4 pt-4 pb-3">
+            <h3 className="font-body text-lg font-bold text-foreground leading-snug line-clamp-3 group-hover:underline underline-offset-4">
+              {titreLisible(title)}
+            </h3>
+            <p className="mt-1 text-[15px] text-muted-foreground line-clamp-2">
+              {lieu ? `${lieu.lieu}, ${lieu.date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}` : excerpt || formatDate(created_at)}
+            </p>
+          </div>
 
           {/* Footer stats + quick buttons */}
           <div className="border-t border-border px-4 py-2.5 space-y-2.5">
@@ -251,7 +216,6 @@ export const TeachingCard = ({
                 <span>Commenter</span>
               </button>
               <div onClick={(e) => { e.preventDefault(); e.stopPropagation(); }} className="flex items-center gap-1">
-                <TTSButton text={(excerpt || title || "").concat(". Ouvrez l'enseignement pour écouter la suite.")} size="sm" />
                 <SaveButton
                   teachingId={id}
                   teachingTitle={title}
@@ -274,7 +238,7 @@ export const TeachingCard = ({
   return (
     <Link
       to={getTeachingPath({ id, slug })}
-      className="block group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-gold/30 hover:shadow-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+      className="block group overflow-hidden border border-border bg-card transition-all duration-300 hover:border-gold/30 hover:shadow-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
     >
       <div className="flex flex-col md:flex-row gap-0">
         {/* Media Side (Left) */}
@@ -313,7 +277,7 @@ export const TeachingCard = ({
                 </div>
               )}
               <h3 className="font-display text-base sm:text-lg font-bold text-foreground leading-tight line-clamp-2 group-hover:text-gold transition-colors">
-                {title}
+                {titreLisible(title)}
               </h3>
               {excerpt && <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-2">{excerpt}</p>}
             </div>
@@ -346,7 +310,6 @@ export const TeachingCard = ({
 
             {/* Utility buttons */}
             <div onClick={(e) => { e.preventDefault(); e.stopPropagation(); }} className="flex items-center gap-1.5">
-              <TTSButton text={(excerpt || title || "").concat(". Ouvrez la fiche pour l'écouter.")} size="sm" />
               <SaveButton
                 teachingId={id}
                 teachingTitle={title}

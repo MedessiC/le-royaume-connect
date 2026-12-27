@@ -1,29 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { BookOpen, Headphones, Play } from "lucide-react";
+import Chargement from "@/components/millenium/Chargement";
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import MissionSection from "@/components/MissionSection";
-import PillarsSection from "@/components/PillarsSection";
-import CommunitySection from "@/components/CommunitySection";
-import LatestTeachingsSection from "@/components/LatestTeachingsSection";
-import PopularTeachingsSection from "@/components/PopularTeachingsSection";
-import CategoriesSection from "@/components/CategoriesSection";
-import EngagementSection from "@/components/EngagementSection";
-import MovementStatsSection from "@/components/MovementStatsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import StoriesSection from "@/components/StoriesSection";
-import WorldTeachingsSection from "@/components/WorldTeachingsSection";
-import GettingStartedSection from "@/components/GettingStartedSection";
-import SupportSection from "@/components/SupportSection";
-import LiveSection from "@/components/LiveSection";
 import Footer from "@/components/Footer";
 import FeaturedVideo from "@/components/FeaturedVideo";
-import DiscographySection from "@/components/DiscographySection";
-import SocialFloating from "@/components/SocialFloating";
-import DonationPopup from "@/components/DonationPopup";
 import SEO from "@/components/SEO";
+import Miniature from "@/components/millenium/Miniature";
+import Communique from "@/components/millenium/Communique";
+import useHeure from "@/hooks/useHeure";
+import { useAuth } from "@/hooks/useAuth";
+import { aDuTexte, jourHabituel, lieuEtDate, titreLisible } from "@/lib/couverture";
+import { getTeachingPath } from "@/lib/teachingUrl";
+import { normalizeExternalUrl } from "@/lib/url";
 import { supabase } from "@/integrations/supabase/client";
 
-type HomeSettings = {
+type Reglages = {
   youtube_url: string | null;
   youtube_duration_days: number | null;
   youtube_expires_at: string | null;
@@ -35,83 +27,92 @@ type HomeSettings = {
   live_enabled: boolean;
   live_url: string | null;
   marquee_text: string | null;
-  marquee_speed: number | null;
-  carousel_images?: string[];
-  carousel_slides?: { image_url?: string; pretitle?: string; title?: string; description?: string }[];
 };
 
+type Fiche = {
+  id: string;
+  slug: string | null;
+  title: string;
+  excerpt: string | null;
+  cover_image_url: string | null;
+  video_url: string | null;
+  video_thumbnail_url: string | null;
+  audio_url: string | null;
+  created_at: string;
+};
+
+const jourEtMois = (d: Date) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+const enDate = (d: Date) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+const dateDe = (f: Fiche) => lieuEtDate(f.excerpt)?.date ?? new Date(f.created_at);
+const estCommunique = (f: Fiche) => /^\s*communiqu/i.test(f.title);
+
 const Index = () => {
-  const [homeSettings, setHomeSettings] = useState<HomeSettings | null>(null);
+  const page = useRef<HTMLDivElement>(null);
+  const { user } = useAuth();
+  const [reglages, setReglages] = useState<Reglages | null>(null);
+  const [fiches, setFiches] = useState<Fiche[] | null>(null);
+  const [aimes, setAimes] = useState<Record<string, number>>({});
+  const [uneALire, setUneALire] = useState(false);
 
   useEffect(() => {
-    const loadSettings = async () => {
-      const { data, error } = await supabase.from("home_settings").select("*").limit(1).maybeSingle();
-      if (error) {
-        console.error("Error loading home settings:", error.message, error.details);
-      }
-      if (data) {
-        const settings = data as HomeSettings & { carousel_images?: string[] };
-
-        // Normalize carousel image URLs: if stored value is a raw storage path or non-http URL,
-        // attempt to generate an accessible URL (public or signed) from the Supabase storage.
-        if (Array.isArray(settings.carousel_images) && settings.carousel_images.length > 0) {
-          const normalized = await Promise.all(
-            settings.carousel_images.map(async (img) => {
-              if (!img) return img;
-              // If already absolute URL, keep it
-              if (/^https?:\/\//i.test(img)) return img;
-
-              // If appears to be a storage path (may start with bucket/ or /teaching-media/...), try to create a signed URL
-              try {
-                const bucket = "teaching-media";
-                // Trim leading slashes
-                const path = img.replace(/^\/*/, "");
-                // Try public URL first
-                const { data: publicData } = supabase.storage.from(bucket).getPublicUrl(path);
-                if (publicData?.publicUrl) {
-                  return publicData.publicUrl;
-                }
-
-                // Fallback: create a short-lived signed URL
-                const { data: signed, error } = await supabase.storage.from(bucket).createSignedUrl(path, 60);
-                if (signed?.signedUrl) return signed.signedUrl;
-                console.warn("Could not create signed URL for", path, error);
-                return img;
-              } catch (e) {
-                console.error("Error normalizing carousel image", img, e);
-                return img;
-              }
-            }),
-          );
-
-          settings.carousel_images = normalized;
-        }
-
-        console.debug("Loaded home_settings:", settings);
-        setHomeSettings(settings as HomeSettings);
-      }
-    };
-
-    loadSettings();
-    // If Supabase sent tokens in the URL hash to the root, forward to /auth/reset preserving the hash
-    try {
-      if (typeof window !== "undefined") {
-        const hash = window.location.hash || "";
-        if (hash.includes("access_token") && !window.location.pathname.startsWith("/auth/reset")) {
-          // preserve hash when redirecting
-          window.location.replace(`/auth/reset${hash}`);
-          return;
-        }
-      }
-    } catch (e) {
-      console.warn("Error checking URL hash for auth tokens", e);
+    // Supabase renvoie parfois les jetons de connexion à la racine : on les transmet à la page prévue.
+    const hash = window.location.hash || "";
+    if (hash.includes("access_token")) {
+      window.location.replace(`/auth/reset${hash}`);
+      return;
     }
+
+    supabase.from("home_settings").select("*").limit(1).maybeSingle().then(({ data, error }) => {
+      if (error) console.error("home_settings", error.message);
+      if (data) setReglages(data as unknown as Reglages);
+    });
+
+    supabase
+      .from("teachings")
+      .select("id, slug, title, excerpt, cover_image_url, video_url, video_thumbnail_url, audio_url, created_at")
+      .eq("published", true)
+      .order("created_at", { ascending: false })
+      .limit(60)
+      .then(({ data, error }) => {
+        if (error) console.error("teachings", error.message);
+        setFiches((data as Fiche[]) ?? []);
+      });
+
+    supabase.from("teaching_likes").select("teaching_id").limit(1000).then(({ data }) => {
+      const n: Record<string, number> = {};
+      data?.forEach((l) => { n[l.teaching_id] = (n[l.teaching_id] ?? 0) + 1; });
+      setAimes(n);
+    });
   }, []);
 
-  const isLive = homeSettings?.live_enabled ?? false;
+  const enseignements = useMemo(() => (fiches ?? []).filter((f) => !estCommunique(f)), [fiches]);
+  const une = enseignements[0];
+
+  useEffect(() => {
+    if (!une) return;
+    supabase.from("teachings").select("content").eq("id", une.id).maybeSingle()
+      .then(({ data }) => setUneALire(aDuTexte(data?.content)));
+  }, [une]);
+
+  /** Les quatre plus aimés, remis dans l'ordre où ils ont été donnés. */
+  const pourCommencer = useMemo(
+    () => [...enseignements].sort((a, b) => (aimes[b.id] ?? 0) - (aimes[a.id] ?? 0)).slice(0, 4)
+      .sort((a, b) => a.created_at.localeCompare(b.created_at)),
+    [enseignements, aimes],
+  );
+  const jour = useMemo(() => jourHabituel(enseignements.map((f) => f.excerpt)), [enseignements]);
+
+  useHeure(page, fiches);
+
+  const donne = une ? lieuEtDate(une.excerpt) : null;
+  const direct = reglages?.live_enabled && reglages.live_url ? normalizeExternalUrl(reglages.live_url) : null;
+  const reseaux = [
+    ["YouTube", reglages?.youtube_channel_url], ["TikTok", reglages?.tiktok_url],
+    ["WhatsApp", reglages?.whatsapp_url], ["Facebook", reglages?.facebook_url],
+  ].filter(([, url]) => url) as [string, string][];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div>
       <SEO
         title="MILLENIUM — Mouvement Mondial | ZOVIZO | Banikoara, Bénin"
         description="MILLENIUM est le mouvement spirituel mondial fondé par ZOVIZO à Banikoara, Bénin. Rejoignez des milliers de disciples autour de la vision du Règne Millénaire, de l'enseignement biblique et de la foi."
@@ -125,63 +126,92 @@ const Index = () => {
         ]}
         withFAQ={true}
       />
-      <Navbar />
-      {homeSettings?.marquee_text ? (
-        <section className="overflow-hidden border-b border-gold/20 bg-gold/10 mt-12 sm:mt-14 relative z-20">
-          <div className="marquee py-3 text-sm md:text-base text-midnight">
-            <div
-              className="marquee-content inline-flex items-center gap-6"
-              style={{ animationDuration: `${Math.max(8, Math.min(homeSettings.marquee_speed ?? 45, 300))}s` }}
-            >
-              <span className="font-semibold flex-shrink-0">COMMUNIQUÉ :</span>
-              <span>{homeSettings.marquee_text}</span>
-              <span className="font-semibold flex-shrink-0">·</span>
-              <span>{homeSettings.marquee_text}</span>
-              <span className="font-semibold flex-shrink-0">·</span>
-              <span>{homeSettings.marquee_text}</span>
-              <span className="font-semibold flex-shrink-0">COMMUNIQUÉ :</span>
-              <span>{homeSettings.marquee_text}</span>
-              <span className="font-semibold flex-shrink-0">·</span>
-              <span>{homeSettings.marquee_text}</span>
+
+      <div className="mil" ref={page} data-ciel="nuit">
+
+        <Communique texte={reglages?.marquee_text ?? null} direct={direct} />
+
+        <main className="relative">
+          <Navbar surCiel />
+
+          <section className="mil-accueil" aria-label="Le dernier enseignement">
+            {une ? (
+              <>
+                <Link to={getTeachingPath(une)} className="mil-accueil-photo" tabIndex={-1} aria-hidden="true"><Miniature fiche={une} largeur={1280} vite /></Link>
+                <div>
+                  <p>Le dernier enseignement</p>
+                  <h1><Link to={getTeachingPath(une)}>{titreLisible(une.title)}</Link></h1>
+                  <p>{donne ? `${enDate(donne.date)}, à ${donne.lieu}` : enDate(new Date(une.created_at))}</p>
+                  {/* On ne montre que ce qui existe vraiment pour cette fiche. */}
+                  <div className="mil-boutons">
+                    {une.video_url && <Link className="mil-bouton mil-plein" to={getTeachingPath(une)}><Play className="fill-current" />Regarder</Link>}
+                    {(une.audio_url || uneALire) && <Link className={`mil-bouton ${une.video_url ? "" : "mil-plein"}`} to={`${getTeachingPath(une)}#ecouter`}><Headphones />Écouter</Link>}
+                    {uneALire && <Link className="mil-bouton" to={`${getTeachingPath(une)}#lire`}><BookOpen />Lire</Link>}
+                    {!uneALire && !une.audio_url && <Link className="mil-bouton" to="/feed">Tous les voir</Link>}
+                  </div>
+                </div>
+              </>
+            ) : (
+              fiches ? <div><h1>Le Règne Millénaire</h1></div> : <Chargement page quoi="Chargement du dernier enseignement" />
+            )}
+          </section>
+
+          {pourCommencer.length > 0 && (
+            <section className="mil-debut mil-bloc" data-heure="aube">
+              <div className="mil-large">
+                <h2>Vous découvrez{"\u202f"}? Commencez par {pourCommencer.length > 1 ? "ces enseignements" : "celui-ci"}.</h2>
+                <ol>
+                  {pourCommencer.map((f) => (
+                    <li key={f.id}><Link to={getTeachingPath(f)}>{titreLisible(f.title)}</Link></li>
+                  ))}
+                </ol>
+              </div>
+            </section>
+          )}
+
+          {enseignements.length > 1 && (
+            <section className="mil-bloc" data-heure="jour">
+              <div className="mil-large"><h2>Les derniers enseignements</h2></div>
+              <div className="mil-rang">
+                {enseignements.slice(1, 9).map((f) => (
+                  <Link key={f.id} to={getTeachingPath(f)}>
+                    <Miniature fiche={f} />
+                    <span>{titreLisible(f.title)}</span>
+                    <small>{jourEtMois(dateDe(f))}</small>
+                  </Link>
+                ))}
+              </div>
+              <div className="mil-large"><Link className="mil-lien mt-3" to="/feed">Voir tous les enseignements</Link></div>
+            </section>
+          )}
+
+          {reglages?.active && reglages.youtube_url && <div className="mil-clair" data-heure="jour"><FeaturedVideo settings={reglages} /></div>}
+
+          <section className="mil-rdv mil-bloc" data-heure="jour">
+            <div className="mil-large">
+              <h2>{jour ? `Rendez-vous ${jour}.` : "Ne manquez pas le prochain."}</h2>
+              <p>{user ? "Vous serez prévenu dès qu’un nouvel enseignement paraît." : "Créez un compte et soyez prévenu dès qu’un nouvel enseignement paraît."}</p>
+              <p><Link className="mil-bouton mil-nuit" to={user ? "/account" : "/auth"}>{user ? "Régler mes notifications" : "Me prévenir"}</Link></p>
+              {reseaux.length > 0 && (
+                <div className="mil-reseaux">
+                  {reseaux.map(([nom, url]) => (
+                    <a key={nom} className="mil-lien" href={normalizeExternalUrl(url) ?? url} target="_blank" rel="noopener noreferrer">{nom}</a>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
-        </section>
-      ) : null}
-      <HeroSection
-        slides={homeSettings?.carousel_images?.filter(Boolean).map((src, index) => ({
-          src: index === 0 ? "/hero-1-optimized.webp" : index === 1 ? "/hero-2-optimized.webp" : src,
-          alt: `Image ${index + 1}`,
-          pretitle: homeSettings?.carousel_slides?.[index]?.pretitle,
-          title: homeSettings?.carousel_slides?.[index]?.title,
-          description: homeSettings?.carousel_slides?.[index]?.description,
-        }))}
-      />
-      <LiveSection liveEnabled={homeSettings?.live_enabled ?? false} liveUrl={homeSettings?.live_url ?? null} />
-      <FeaturedVideo settings={homeSettings} />
-      <MissionSection />
-      <LatestTeachingsSection />
-      <DiscographySection />
-      <PopularTeachingsSection />
-      <TestimonialsSection />
-      <StoriesSection />
-      <WorldTeachingsSection />
-      <PillarsSection />
-      <CategoriesSection />
-      <MovementStatsSection />
-      <GettingStartedSection />
-      <CommunitySection />
-      <EngagementSection />
-      <SupportSection />
+          </section>
+
+          <section className="mil-soutien mil-bloc" data-heure="jour">
+            <div className="mil-large">
+              <h2>Soutenir l’œuvre</h2>
+              <p>Pour aider ou poser une question, tout est sur une seule page.</p>
+              <Link className="mil-bouton mil-nuit" to="/donate">Voir comment soutenir</Link>
+            </div>
+          </section>
+        </main>
+      </div>
       <Footer />
-      <SocialFloating
-        tiktok_url={homeSettings?.tiktok_url ?? null}
-        youtube_channel_url={homeSettings?.youtube_channel_url ?? null}
-        whatsapp_url={homeSettings?.whatsapp_url ?? null}
-        facebook_url={homeSettings?.facebook_url ?? null}
-        live={isLive}
-        live_url={homeSettings?.live_url ?? null}
-      />
-      <DonationPopup />
     </div>
   );
 };

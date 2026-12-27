@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Chargement from "@/components/millenium/Chargement";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -137,7 +138,7 @@ const TestimonialsAdmin = () => {
   };
 
   if (loading) {
-    return <div className="text-center py-8">Chargement...</div>;
+    return <Chargement />;
   }
 
   return (

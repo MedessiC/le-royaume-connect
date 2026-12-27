@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Upload, X, Loader2, Mic, CircleStop, Check } from "lucide-react";
+import { Upload, X, Mic, CircleStop } from "lucide-react";
 import {
   uploadToBunnyStream,
   isBunnyStreamConfigured,
@@ -10,7 +9,7 @@ import {
 import { uploadToCloudinary } from "@/lib/cloudinary";
 import { uploadToOracleStorage, isOracleStorageConfigured } from "@/lib/oracleStorage";
 import VideoPlayer from "@/components/VideoPlayer";
-import { isEmbedVideoUrl, isPlayableVideoUrl } from "@/lib/video";
+import { isPlayableVideoUrl } from "@/lib/video";
 
 type Props = {
   value?: string | null;
@@ -20,9 +19,11 @@ type Props = {
   bucket?: string;
   accept?: "image" | "video" | "audio";
   label?: string;
+  /** Prévient la page qu'un envoi est en cours, pour ne pas publier trop tôt. */
+  onBusy?: (enCours: boolean) => void;
 };
 
-const MediaUpload = ({ value, onChange, onUpload, currentUrl, accept = "image", label }: Props) => {
+const MediaUpload = ({ value, onChange, onUpload, currentUrl, accept = "image", label, onBusy }: Props) => {
   const resolvedValue = value ?? currentUrl ?? null;
   const inputRef = useRef<HTMLInputElement>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -63,6 +64,7 @@ const MediaUpload = ({ value, onChange, onUpload, currentUrl, accept = "image", 
     }
 
     setUploading(true);
+    onBusy?.(true);
     setUploadProgress(0);
 
     if (accept === "video") {
@@ -95,6 +97,7 @@ const MediaUpload = ({ value, onChange, onUpload, currentUrl, accept = "image", 
       toast({ title: "Erreur d'upload", description: error.message, variant: "destructive" });
     } finally {
       setUploading(false);
+      onBusy?.(false);
       setUploadProgress(0);
     }
   };
@@ -179,169 +182,51 @@ const MediaUpload = ({ value, onChange, onUpload, currentUrl, accept = "image", 
     };
   }, [localPreviewUrl]);
 
+  const MOTS = {
+    image: { choisir: "Choisir une image", lien: "Coller le lien d’une image" },
+    video: { choisir: "Choisir une vidéo", lien: "Coller un lien YouTube ou Bunny" },
+    audio: { choisir: "Choisir un audio", lien: "Coller le lien d’un audio" },
+  }[accept];
+
+  const changer = (url: string | null) => {
+    clearLocalPreview();
+    onChange?.(url);
+    onUpload?.(url);
+  };
+
   return (
-    <div className="w-full min-w-0 space-y-2">
-      {/* Cadre de téléversement entièrement cliquable */}
-      <div
-        onClick={triggerFileSelect}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-        className={`group relative flex flex-col justify-between w-full min-h-[140px] cursor-pointer rounded-2xl border-2 border-dashed p-4 transition-all duration-200 ${
-          dragActive
-            ? "border-gold bg-gold/10 shadow-lg scale-[1.01]"
-            : resolvedValue
-            ? "border-emerald-500/40 bg-card/80 hover:border-gold/50 hover:bg-card/90"
-            : "border-border/80 bg-card/50 hover:border-gold/50 hover:bg-card/80"
-        }`}
-      >
-        {/* En-tête statut */}
-        <div className="flex items-center justify-between gap-2 mb-2 w-full">
-          <span className="text-xs font-bold text-foreground truncate">
-            {label ?? "Téléverser un fichier"}
-          </span>
-          <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
-            {uploading ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-2.5 py-0.5 text-[10px] font-extrabold text-gold border border-gold/30">
-                <Loader2 className="h-3 w-3 animate-spin" />
-                {uploadProgress > 0 ? `${uploadProgress}%` : "En cours..."}
-              </span>
-            ) : recording ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-red-500/15 px-2.5 py-0.5 text-[10px] font-bold text-red-500 border border-red-500/30">
-                <CircleStop className="h-3 w-3" /> Enregistrement...
-              </span>
-            ) : resolvedValue ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-400 border border-emerald-500/30">
-                <Check className="h-3 w-3" /> Prêt
-              </span>
-            ) : (
-              <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
-                {accept}
-              </span>
-            )}
-          </div>
+    <div className="mil-envoi" role="group" aria-label={label} data-survol={dragActive || undefined} onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop}>
+      {resolvedValue && accept === "image" && <img src={resolvedValue} alt="" />}
+      {hasVideoPreview && (
+        <div className="mil-envoi-video">
+          {localPreviewUrl ? <video src={localPreviewUrl} controls playsInline /> : <VideoPlayer src={resolvedValue!} title="Aperçu de la vidéo" variant="compact" lazy={false} framed={false} />}
         </div>
+      )}
+      {resolvedValue && accept === "audio" && <audio controls src={resolvedValue} />}
 
-        {/* Zone centrale & Aperçu */}
-        {resolvedValue && accept === "image" ? (
-          <div className="relative my-1 overflow-hidden rounded-xl border border-border/80 group/img">
-            <img src={resolvedValue} alt="Aperçu" className="h-28 w-full object-cover rounded-xl" />
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                clearLocalPreview();
-                onChange?.(null);
-                onUpload?.(null);
-              }}
-              className="absolute top-1.5 right-1.5 rounded-full bg-black/70 p-1.5 text-white hover:bg-red-600 transition-colors shadow-md"
-              aria-label="Supprimer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        ) : hasVideoPreview ? (
-          <div className="relative my-1 overflow-hidden rounded-xl border border-border/80 bg-black" onClick={(e) => e.stopPropagation()}>
-            {localPreviewUrl ? (
-              <div className="relative w-full aspect-video min-h-[7rem]">
-                <video src={localPreviewUrl} controls playsInline className="h-full w-full object-contain" />
-              </div>
-            ) : resolvedValue ? (
-              <VideoPlayer src={resolvedValue} title="Aperçu vidéo" variant="compact" lazy={false} framed={false} />
-            ) : null}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                clearLocalPreview();
-                onChange?.(null);
-                onUpload?.(null);
-              }}
-              className="absolute top-1.5 right-1.5 z-10 rounded-full bg-black/70 p-1.5 text-white hover:bg-red-600 transition-colors shadow-md"
-              aria-label="Supprimer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        ) : resolvedValue && accept === "audio" ? (
-          <div className="relative my-1 p-2 rounded-xl border border-border/80 bg-background/80 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-            <audio controls src={resolvedValue} className="w-full h-8" />
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                clearLocalPreview();
-                onChange?.(null);
-                onUpload?.(null);
-              }}
-              className="rounded-full p-1.5 text-muted-foreground hover:text-red-400 transition-colors shrink-0"
-              aria-label="Supprimer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        ) : (
-          /* Emplacement vierge d'upload */
-          <div className="flex flex-col items-center justify-center my-2 text-center py-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/10 text-gold group-hover:scale-110 group-hover:bg-gold/20 transition-all mb-2 border border-gold/20">
-              {uploading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Upload className="h-5 w-5" />}
-            </div>
-            <p className="text-xs font-bold text-foreground">
-              {uploading ? "Téléversement en cours..." : "Cliquez ou glissez un fichier ici"}
-            </p>
-          </div>
-        )}
-
-        {/* Boutons d'actions bien positionnés dans le cadre */}
-        <div className="flex flex-wrap items-center gap-2 mt-2 pt-2 border-t border-border/50" onClick={(e) => e.stopPropagation()}>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={triggerFileSelect}
-            disabled={uploading || recording}
-            className="h-8 text-xs font-bold gap-1.5 flex-1 rounded-full border-gold/30 hover:bg-gold/15 hover:border-gold/50"
-          >
-            {uploading ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-gold" />
-            ) : (
-              <Upload className="h-3.5 w-3.5 text-gold" />
-            )}
-            <span>{uploading ? "Téléversement..." : resolvedValue ? "Changer le fichier" : "Choisir un fichier"}</span>
-          </Button>
-
+      {uploading ? (
+        <div className="mil-envoi-cours" role="status">
+          <p>{uploadProgress > 0 ? `Envoi en cours, ${Math.round(uploadProgress)} %` : "Envoi en cours…"}</p>
+          <i><u style={{ width: `${uploadProgress || 8}%` }} /></i>
+          <small>Gardez cette page ouverte.</small>
+        </div>
+      ) : (
+        <div className="mil-envoi-gestes">
+          <button type="button" onClick={triggerFileSelect} disabled={recording}><Upload aria-hidden="true" />{resolvedValue ? "Remplacer" : MOTS.choisir}</button>
           {accept === "audio" && canRecordAudio && (
-            <Button
-              type="button"
-              variant={recording ? "destructive" : "outline"}
-              size="sm"
-              onClick={recording ? stopRecording : startRecording}
-              disabled={uploading}
-              className="h-8 text-xs font-bold gap-1.5 shrink-0 rounded-full"
-            >
-              {recording ? <CircleStop className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5 text-gold" />}
-              <span>{recording ? "Arrêter" : "Enregistrer"}</span>
-            </Button>
+            <button type="button" onClick={recording ? stopRecording : startRecording} data-rouge={recording || undefined}>
+              {recording ? <CircleStop aria-hidden="true" /> : <Mic aria-hidden="true" />}{recording ? "Arrêter" : "Enregistrer ma voix"}
+            </button>
           )}
+          {resolvedValue && <button type="button" onClick={() => changer(null)}><X aria-hidden="true" />Retirer</button>}
         </div>
-
-        {/* Input d'URL directe */}
-        <div className="mt-2" onClick={(e) => e.stopPropagation()}>
-          <Input
-            value={resolvedValue ?? ""}
-            onChange={(e) => {
-              const nextValue = e.target.value || null;
-              if (nextValue !== resolvedValue) {
-                clearLocalPreview();
-              }
-              onChange?.(nextValue);
-              onUpload?.(nextValue);
-            }}
-            placeholder="Ou coller une URL directe (https://...)"
-            className="h-7 text-[11px] rounded-lg border-border/60 bg-background/70"
-          />
-        </div>
-      </div>
+      )}
+      {!uploading && (
+        <details>
+          <summary>{MOTS.lien}</summary>
+          <Input type="url" inputMode="url" value={resolvedValue ?? ""} onChange={(e) => changer(e.target.value || null)} placeholder="https://" aria-label={MOTS.lien} />
+        </details>
+      )}
 
       <input
         ref={inputRef}

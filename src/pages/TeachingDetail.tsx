@@ -1,25 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
+import Chargement from "@/components/millenium/Chargement";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import CommentsSection from "@/components/CommentsSection";
-import RelatedTeachingCard from "@/components/RelatedTeachingCard";
-import GoldBadge from "@/components/GoldBadge";
 import TeachingSEO from "@/components/TeachingSEO";
 import ShareButton from "@/components/ShareButton";
 import SaveButton from "@/components/SaveButton";
-import TTSButton from "@/components/TTSButton";
-import SocialFollowCTA from "@/components/SocialFollowCTA";
 import { getTeachingPath } from "@/lib/teachingUrl";
-import UserAvatar from "@/components/UserAvatar";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
-import { Calendar, MapPin, ArrowLeft, BookOpen, Heart, Bookmark, Plus, Check, Music, Play, Pause, FileDown, Printer } from "lucide-react";
+import { FileDown, Heart, Pause, Play } from "lucide-react";
+import VideoPlayer from "@/components/VideoPlayer";
+import Miniature from "@/components/millenium/Miniature";
+import TexteAjuste from "@/components/millenium/TexteAjuste";
+import useHeure from "@/hooks/useHeure";
+import useLectureVocale from "@/hooks/useLectureVocale";
+import { aDuTexte, enTete, enTexte, lieuEtDate, titreLisible } from "@/lib/couverture";
 
 type Profile = { id: string; full_name: string | null; avatar_url?: string | null; has_gold_badge?: boolean };
 
@@ -44,6 +42,7 @@ type Teaching = {
   content: string;
   cover_image_url: string | null;
   video_url: string | null;
+  video_thumbnail_url?: string | null;
   audio_url: string | null;
   country: string | null;
   author_id: string | null;
@@ -58,33 +57,22 @@ const sanitizeHtml = (html: string) =>
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
     .replace(/on\w+="[^"]*"/gi, "");
 
-const renderTeachingContent = (content: string) => {
-  if (/<[a-z][\s\S]*>/i.test(content)) {
-    return <div className="break-words overflow-hidden [word-break:break-word] [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }} />;
+/** Découpe le texte en blocs, pour que l'heure du ciel suive la lecture. */
+const enBlocs = (contenu: string): string[] => {
+  if (!/<[a-z][\s\S]*>/i.test(contenu)) {
+    return contenu.split(/\n+/).filter((l) => l.trim()).map((l) => `<p>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`);
   }
-  return <div className="whitespace-pre-wrap break-words overflow-hidden [word-break:break-word] [overflow-wrap:anywhere]">{content}</div>;
-};
-
-const getYoutubeEmbedUrl = (url: string) => {
-  const patterns = [
-    /(?:youtu\.be\/)([A-Za-z0-9_-]{11})/,
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/,
-    /([A-Za-z0-9_-]{11})$/,
-  ];
-
-  for (const pattern of patterns) {
-    const match = url.match(pattern);
-    if (match?.[1]) return `https://www.youtube.com/embed/${match[1]}?rel=0&modestbranding=1`;
-  }
-
-  return null;
+  const corps = new DOMParser().parseFromString(sanitizeHtml(contenu), "text/html").body;
+  return Array.from(corps.childNodes)
+    .map((n) => (n instanceof Element ? n.outerHTML : n.textContent?.trim() ? `<p>${n.textContent}</p>` : ""))
+    .filter((html) => html && !/^<p[^>]*>\s*(<br[^>]*>)?\s*<\/p>$/i.test(html));
 };
 
 const TeachingDetail = () => {
   const { id: slugOrId } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user, profile } = useAuth();
-  const { playTrack, currentTrack, isPlaying } = useAudioPlayer();
+  const { playTrack, currentTrack, isPlaying, togglePlay } = useAudioPlayer();
   const [teaching, setTeaching] = useState<Teaching | null>(null);
   const [loading, setLoading] = useState(true);
   const [related, setRelated] = useState<Array<{
@@ -93,6 +81,8 @@ const TeachingDetail = () => {
     title: string;
     excerpt: string | null;
     cover_image_url: string | null;
+    video_url?: string | null;
+    video_thumbnail_url?: string | null;
     country: string | null;
     author_id: string | null;
     created_at: string;
@@ -106,11 +96,10 @@ const TeachingDetail = () => {
   const [commentText, setCommentText] = useState("");
   const [replyTo, setReplyTo] = useState<ReplyTo>(null);
   const [replyText, setReplyText] = useState("");
-  const [showFullContent, setShowFullContent] = useState(false);
+  const [gros, setGros] = useState(false);
+  const page = useRef<HTMLDivElement>(null);
   const [collections, setCollections] = useState<Array<{ id: string; name: string }>>([]);
   const [savedCollectionIds, setSavedCollectionIds] = useState<string[]>([]);
-  const [collectionName, setCollectionName] = useState("");
-  const [collectionSaving, setCollectionSaving] = useState(false);
 
   useEffect(() => {
     if (!slugOrId) return;
@@ -119,7 +108,7 @@ const TeachingDetail = () => {
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slugOrId);
     let query = supabase
       .from("teachings")
-      .select("id, slug, title, excerpt, content, cover_image_url, video_url, audio_url, country, author_id, created_at, category_id");
+      .select("id, slug, title, excerpt, content, cover_image_url, video_url, video_thumbnail_url, audio_url, country, author_id, created_at, category_id");
 
     if (isUuid) {
       query = query.or(`id.eq.${slugOrId},slug.eq.${slugOrId}`);
@@ -222,7 +211,7 @@ const TeachingDetail = () => {
         document.title = `${data.title} – MILLENIUM`;
         supabase
           .from("teachings")
-          .select("id, slug, title, excerpt, cover_image_url, country, author_id, created_at, category_id")
+          .select("id, slug, title, excerpt, cover_image_url, video_url, video_thumbnail_url, country, author_id, created_at, category_id")
           .eq("published", true)
           .neq("id", data.id)
           .order("created_at", { ascending: false })
@@ -333,29 +322,6 @@ const TeachingDetail = () => {
       .insert({ collection_id: collectionId, teaching_id: teaching.id });
     if (!error) {
       setSavedCollectionIds((current) => [...current, collectionId]);
-    }
-  };
-
-  const handleCreateCollection = async () => {
-    if (!user || !teaching || !collectionName.trim()) return;
-
-    setCollectionSaving(true);
-    const { data, error } = await supabase
-      .from("teaching_collections")
-      .insert({ user_id: user.id, name: collectionName.trim() })
-      .select("id, name")
-      .single();
-    setCollectionSaving(false);
-
-    if (error) {
-      console.error("Failed to create collection", error);
-      return;
-    }
-
-    if (data) {
-      setCollections((current) => [data, ...current]);
-      setCollectionName("");
-      await handleToggleCollection(data.id);
     }
   };
 
@@ -505,48 +471,50 @@ const TeachingDetail = () => {
     }
   };
 
-  // ── Loading state ─────────────────────────────────────────────────
-  if (loading) {
+  const avecTexte = aDuTexte(teaching?.content);
+  const texte = useMemo(() => (avecTexte ? enTexte(teaching!.content) : ""), [avecTexte, teaching]);
+  const morceaux = useMemo(() => (avecTexte ? enBlocs(teaching!.content) : []), [avecTexte, teaching]);
+  const voix = useLectureVocale(texte);
+  const peutEcouter = !!teaching?.audio_url || (avecTexte && voix.possible);
+  useHeure(page, teaching?.id);
+
+  // ── Chargement, puis introuvable ──────────────────────────────────
+  if (loading || !teaching) {
     return (
-      <div className="min-h-screen flex flex-col bg-slate-950">
-        <Navbar />
-        <main className="relative flex flex-1 items-center justify-center">
-          <div className="relative flex flex-col items-center">
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-gold/30 bg-white/5">
-              <span className="absolute inset-0 rounded-full border-2 border-transparent border-t-gold border-r-gold/30 animate-spin" />
-              <img
-                src="/android-chrome-512x512.png"
-                alt="Logo du Règne Millénaire"
-                className="h-16 w-16 object-contain"
-              />
-            </div>
-            <p className="mt-6 font-display text-xs font-bold uppercase tracking-[0.28em] text-white">MILLENIUM</p>
-            <p className="mt-2 text-xs text-white/60">Préparation de l'enseignement</p>
-          </div>
+      <div className="mil" data-ciel="nuit">
+        <Navbar surCiel />
+        <main className="mil-lecture mil-tete" aria-busy={loading}>
+          {loading ? (
+            <Chargement page quoi="Chargement de l’enseignement" />
+          ) : (
+            <>
+              <h1 className="font-display text-4xl font-extrabold ">Cet enseignement n’existe pas, ou plus.</h1>
+              <Link className="mil-bouton mil-plein mt-8" to="/feed">Voir les enseignements</Link>
+            </>
+          )}
         </main>
-        <Footer />
       </div>
     );
   }
 
-  // ── Not found ─────────────────────────────────────────────────────
-  if (!teaching) {
-    return (
-      <div className="min-h-screen flex flex-col">
-        <Navbar />
-        <main className="flex-1 container mx-auto px-4 pt-24 pb-16 text-center">
-          <BookOpen className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <h1 className="font-display text-2xl font-bold text-foreground mb-3">Enseignement introuvable</h1>
-          <Link to="/feed">
-            <Button>
-              <ArrowLeft className="w-4 h-4" /> Retour au fil
-            </Button>
-          </Link>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  const grand = enTete(teaching.title);
+  const sousTitre = titreLisible(teaching.title).replace(`${grand}, versets`, "Versets");
+  const donne = lieuEtDate(teaching.excerpt);
+  const enLecture = teaching.audio_url ? currentTrack?.id === teaching.id && isPlaying : voix.etat === "lecture";
+  const date = (d: Date) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const ecouter = () => {
+    if (!teaching.audio_url) return voix.basculer();
+    if (currentTrack?.id === teaching.id) return togglePlay();
+    playTrack({
+      id: teaching.id,
+      slug: teaching.slug,
+      title: titreLisible(teaching.title),
+      authorName: "@leregnemillenaire",
+      audioUrl: teaching.audio_url,
+      coverUrl: teaching.cover_image_url,
+      country: teaching.country,
+    });
+  };
 
   // ── Reading time estimate ─────────────────────────────────────────
   const readingTime = Math.max(1, Math.ceil(teaching.content.replace(/<[^>]+>/g, "").split(/\s+/).length / 200));
@@ -606,7 +574,7 @@ const TeachingDetail = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div>
       <TeachingSEO
         title={teaching.title}
         description={teaching.excerpt || teaching.content.substring(0, 160)}
@@ -621,390 +589,77 @@ const TeachingDetail = () => {
         country={teaching.country || undefined}
         videoUrl={teaching.video_url || undefined}
       />
-      <Navbar />
 
-      {/* ── Reading Progress Bar ── */}
-      <ReadingProgress />
+      <div className="mil" ref={page} data-ciel="nuit">
+        <Navbar surCiel sansOnglets={peutEcouter} />
 
-      <main className="flex-1 pt-16">
-        {/* ── HERO cover image ── */}
-        {teaching.cover_image_url && (
-          <div className="relative w-full aspect-[21/9] max-h-[520px] overflow-hidden bg-muted">
-            <img
-              src={teaching.cover_image_url}
-              alt={teaching.title}
-              className="w-full h-full object-cover"
-              loading="eager"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-          </div>
-        )}
+        <main>
+          <header className="mil-lecture mil-tete" data-heure="nuit">
+            <TexteAjuste as="h1" haut={104}>{grand}</TexteAjuste>
+            <p>{sousTitre}</p>
+            <p className="mil-ou">
+              {donne ? `${donne.lieu}, ${date(donne.date)}` : date(new Date(teaching.created_at))}
+              {avecTexte ? `. ${readingTime} min de lecture.` : ""}
+            </p>
+            {teaching.video_url && (
+              <div className="mil-video">
+                <VideoPlayer src={teaching.video_url} title={teaching.title} poster={teaching.video_thumbnail_url ?? teaching.cover_image_url} framed={false} />
+              </div>
+            )}
+            {!donne && teaching.excerpt && <p className="mil-chapeau">{teaching.excerpt}</p>}
+          </header>
 
-        <div className={`container mx-auto px-4 max-w-3xl ${!teaching.cover_image_url ? "pt-24" : ""}`}>
-          {/* ── Back link ── */}
-          <div className="flex items-center pt-6">
-            <button
-              onClick={() => navigate(-1)}
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-gold transition-colors group"
-            >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-              Retour
+          {avecTexte && (
+            <article id="lire" className={`mil-lecture mil-texte ${gros ? "gros" : ""}`}>
+              {morceaux.map((html, i) => (
+                <div
+                  key={i}
+                  data-heure={i / morceaux.length < 0.34 ? "nuit" : i / morceaux.length < 0.6 ? "aube" : "jour"}
+                  dangerouslySetInnerHTML={{ __html: html }}
+                />
+              ))}
+            </article>
+          )}
+
+          <div className="mil-lecture mil-actions" data-heure={avecTexte ? "jour" : "aube"}>
+            {avecTexte && <button type="button" className="mil-aa" onClick={() => setGros((g) => !g)} aria-pressed={gros} aria-label="Agrandir le texte">Aa</button>}
+            <button type="button" onClick={() => (user ? handleToggleLike() : navigate("/auth"))} aria-pressed={isLiked}>
+              <Heart className={isLiked ? "fill-current" : ""} />{likesCount > 0 ? `${likesCount} j’aime` : "J’aime"}
             </button>
+            {avecTexte && <button type="button" onClick={handleExportPdf}><FileDown />Fiche PDF</button>}
+            <SaveButton
+              teachingId={teaching.id}
+              teachingTitle={teaching.title}
+              size="md"
+              isSaved={savedCollectionIds.length > 0}
+              savedCollectionIds={savedCollectionIds}
+              collections={collections}
+              onToggleCollection={handleToggleCollection}
+            />
+            <ShareButton
+              title={titreLisible(teaching.title)}
+              description={teaching.excerpt || enTexte(teaching.content).substring(0, 160)}
+              url={getTeachingPath(teaching)}
+              size="md"
+            />
           </div>
 
-          {/* ── Meta row ── */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-6 text-xs text-muted-foreground">
-            {teaching.categories?.name && (
-              <span className="font-bold tracking-wider uppercase text-gold-dark dark:text-gold">
-                {teaching.categories.name}
-              </span>
-            )}
-            {teaching.country && (
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="w-3 h-3" />
-                {teaching.country}
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1">
-              <BookOpen className="w-3 h-3" />
-              {readingTime} min de lecture
-            </span>
-          </div>
-
-          {/* ── Title Block ── */}
-          <div className="mt-4 mb-6 pb-5 border-b border-border">
-            <h1 className="font-display text-[1.85rem] sm:text-4xl md:text-5xl font-extrabold leading-[1.12] tracking-tight text-foreground mb-0">
-              {teaching.title}
-            </h1>
-          </div>
-
-          {/* ── Excerpt / Lead ── */}
-          {teaching.excerpt && (
-            <div className="relative mb-8 pl-5 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:rounded-full before:bg-gradient-to-b before:from-gold before:to-amber-300">
-              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed italic font-serif">
-                {teaching.excerpt}
-              </p>
-            </div>
+          {related.length > 0 && (
+            <section className="mil-lecture mil-apres" data-heure="jour">
+              <h2>Continuer</h2>
+              <div className="mil-rang">
+                {related.map((r) => (
+                  <Link key={r.id} to={getTeachingPath(r)}>
+                    <Miniature fiche={r} />
+                    <span>{titreLisible(r.title)}</span>
+                    <small>{(lieuEtDate(r.excerpt)?.date ?? new Date(r.created_at)).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</small>
+                  </Link>
+                ))}
+              </div>
+            </section>
           )}
 
-          {/* ── Publisher + Action bar ── */}
-          <div className="flex items-center justify-between gap-4 py-4 border-y border-border mb-8">
-            <div className="flex items-center gap-3">
-              <UserAvatar src="/android-chrome-512x512.png" name="Le Règne Millénaire" className="h-10 w-10 border-2 border-gold/40" />
-              <div>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="font-bold text-sm text-foreground">@leregnemillenaire</span>
-                  <GoldBadge hasGoldBadge={true} />
-                </div>
-                <span className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                  <Calendar className="w-3 h-3" />
-                  {new Date(teaching.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
-                </span>
-              </div>
-            </div>
-
-            {/* Actions — desktop */}
-            <div className="hidden sm:flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleToggleLike}
-                aria-pressed={isLiked}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-                  isLiked
-                    ? "bg-destructive/10 border-destructive/30 text-destructive"
-                    : "bg-secondary border-border text-muted-foreground hover:border-destructive/40 hover:text-destructive"
-                }`}
-              >
-                <Heart className={`w-3.5 h-3.5 ${isLiked ? "fill-current" : ""}`} />
-                {likesCount > 0 && <span>{likesCount}</span>}
-              </button>
-
-              <Popover>
-                <PopoverTrigger asChild>
-                  <button
-                    type="button"
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-                      savedCollectionIds.length > 0
-                        ? "bg-gold/10 border-gold/40 text-gold"
-                        : "bg-secondary border-border text-muted-foreground hover:border-gold/40 hover:text-gold"
-                    }`}
-                  >
-                    <Bookmark className="w-3.5 h-3.5" />
-                    {savedCollectionIds.length > 0 ? "Enregistré" : "Sauvegarder"}
-                  </button>
-                </PopoverTrigger>
-                <PopoverContent className="w-80">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-semibold">Collections</p>
-                      <span className="text-xs text-muted-foreground">{savedCollectionIds.length} enregistré(s)</span>
-                    </div>
-                    {collections.length > 0 ? (
-                      <div className="space-y-2">
-                        {collections.map((collection) => {
-                          const isSaved = savedCollectionIds.includes(collection.id);
-                          return (
-                            <button
-                              key={collection.id}
-                              type="button"
-                              onClick={() => handleToggleCollection(collection.id)}
-                              className={`w-full rounded-2xl border px-3 py-2 text-left text-sm transition ${
-                                isSaved ? "border-gold bg-gold/10 text-gold" : "border-border bg-card text-foreground hover:border-gold/30"
-                              }`}
-                            >
-                              <div className="flex items-center justify-between gap-3">
-                                <span>{collection.name}</span>
-                                {isSaved ? <Check className="w-4 h-4 text-gold" /> : null}
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <p className="text-sm text-muted-foreground">Aucune collection encore. Créez-en une !</p>
-                    )}
-                    <div className="pt-3 border-t border-border">
-                      <Label htmlFor="collection-name-detail" className="text-xs uppercase tracking-[0.24em] text-muted-foreground">
-                        Nouvelle collection
-                      </Label>
-                      <div className="mt-2 flex gap-2">
-                        <Input
-                          id="collection-name-detail"
-                          value={collectionName}
-                          onChange={(event) => setCollectionName(event.target.value)}
-                          placeholder="Mon enseignement préféré"
-                        />
-                        <Button size="sm" type="button" onClick={handleCreateCollection} disabled={!collectionName.trim() || collectionSaving}>
-                          <Plus className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </PopoverContent>
-              </Popover>
-
-              <TTSButton text={teaching.content} lang="fr-FR" size="md" />
-              <ShareButton
-                title={teaching.title}
-                description={teaching.excerpt || teaching.content.substring(0, 160)}
-                url={getTeachingPath(teaching)}
-                size="md"
-                variant="outline"
-              />
-              {/* PDF Export */}
-              <button
-                type="button"
-                onClick={handleExportPdf}
-                title="Exporter en PDF"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border bg-secondary border-border text-muted-foreground hover:border-gold/40 hover:text-gold transition-all"
-              >
-                <FileDown className="w-3.5 h-3.5" />
-                <span>Fiche PDF</span>
-              </button>
-            </div>
-          </div>
-
-          {/* ── Audio Player (inline, premium) ── */}
-          {teaching.audio_url && (
-            <div className="mb-8 rounded-2xl overflow-hidden border border-gold/30 bg-gradient-to-r from-slate-900 via-royal/80 to-slate-900 shadow-royal">
-              <div className="flex items-center gap-4 p-4">
-                <div className="relative flex-shrink-0">
-                  {teaching.cover_image_url ? (
-                    <img src={teaching.cover_image_url} alt={teaching.title} className="w-14 h-14 rounded-xl object-cover" />
-                  ) : (
-                    <div className="w-14 h-14 rounded-xl bg-gold/20 flex items-center justify-center">
-                      <Music className="w-7 h-7 text-gold" />
-                    </div>
-                  )}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-sm text-white truncate">{teaching.title}</p>
-                  <p className="text-xs text-white/60 mt-0.5">@leregnemillenaire · Audio</p>
-                </div>
-                <Button
-                  onClick={() =>
-                    playTrack({
-                      id: teaching.id,
-                      title: teaching.title,
-                      authorName: "@leregnemillenaire",
-                      audioUrl: teaching.audio_url!,
-                      coverUrl: teaching.cover_image_url,
-                      country: teaching.country,
-                    })
-                  }
-                  className="flex-shrink-0 bg-gold hover:bg-gold-light text-slate-950 font-bold rounded-full w-11 h-11 p-0 flex items-center justify-center transition-colors"
-                >
-                  {currentTrack?.id === teaching.id && isPlaying ? (
-                    <Pause className="w-5 h-5 fill-current" />
-                  ) : (
-                    <Play className="w-5 h-5 fill-current ml-0.5" />
-                  )}
-                </Button>
-              </div>
-              <div className="px-4 pb-3">
-                <p className="text-[11px] text-white/40 text-center">
-                  Écoute continue · Le lecteur continue même si vous naviguez vers d'autres pages
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* ── Video ── */}
-          {teaching.video_url && (
-            <div className="mb-8 overflow-hidden rounded-2xl border border-border bg-secondary">
-              {getYoutubeEmbedUrl(teaching.video_url) ? (
-                <div className="aspect-video w-full">
-                  <iframe
-                    className="h-full w-full"
-                    src={getYoutubeEmbedUrl(teaching.video_url)}
-                    title={teaching.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              ) : (
-                <video controls src={teaching.video_url} className="w-full" />
-              )}
-            </div>
-          )}
-
-          {/* ── Article Content ── */}
-          <div className={`prose prose-lg max-w-none mb-8
-            text-foreground font-body leading-[1.9] tracking-[0.01em]
-            prose-headings:font-display prose-headings:leading-tight prose-headings:font-bold prose-headings:relative
-            prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-gold/25 prose-h2:text-foreground
-            prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-foreground prose-h3:pl-3 prose-h3:border-l-2 prose-h3:border-gold
-            prose-p:text-foreground prose-p:leading-[1.95] prose-p:mb-5 prose-p:text-[0.975rem] sm:prose-p:text-[1rem]
-            prose-a:text-gold prose-a:no-underline prose-a:font-semibold hover:prose-a:underline
-            prose-strong:text-foreground prose-strong:font-bold
-            prose-ul:list-disc prose-ul:pl-5 prose-li:text-foreground prose-li:mb-1.5 prose-li:marker:text-gold
-            prose-ol:pl-5 prose-ol:list-decimal prose-ol:marker:text-gold prose-ol:marker:font-bold
-            prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:bg-gold/5 prose-blockquote:rounded-r-xl prose-blockquote:pl-5 prose-blockquote:py-3 prose-blockquote:pr-4 prose-blockquote:italic prose-blockquote:text-muted-foreground prose-blockquote:not-italic
-            prose-code:text-gold prose-code:bg-gold/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:before:content-none prose-code:after:content-none
-            dark:prose-invert dark:prose-p:text-foreground dark:prose-headings:text-foreground dark:prose-strong:text-foreground dark:prose-li:text-foreground
-          `}>
-            {/* Drop cap style injection for text-only teachings */}
-            {!teaching.video_url && !teaching.audio_url && (
-              <style>{`
-                .teaching-prose > div > p:first-child::first-letter {
-                  float: left;
-                  font-size: 3.8em;
-                  line-height: 0.75;
-                  margin: 0.06em 0.08em 0 0;
-                  font-family: var(--font-display, serif);
-                  font-weight: 800;
-                  color: #d4af37;
-                }
-              `}</style>
-            )}
-            <div className="teaching-prose">
-              {!teaching.video_url && !teaching.audio_url && !showFullContent ? (
-                <>
-                  <div className="line-clamp-[12]">
-                    {renderTeachingContent(teaching.content)}
-                  </div>
-                  <div className="not-prose mt-8 rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/5 to-amber-500/5 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                      <p className="text-sm font-bold text-foreground mb-0.5">Lire l'intégralité de cet enseignement</p>
-                      <p className="text-xs text-muted-foreground">Environ {readingTime} min de lecture · Cours d'étude biblique</p>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => setShowFullContent(true)}
-                        className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold text-slate-950 px-5 py-2.5 text-sm font-bold transition-colors hover:bg-gold-light"
-                      >
-                        <BookOpen className="w-4 h-4" />
-                        Lire l'intégralité
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleExportPdf}
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary text-muted-foreground px-4 py-2.5 text-sm font-semibold transition hover:border-gold/40 hover:text-gold"
-                      >
-                        <FileDown className="w-4 h-4" />
-                        PDF
-                      </button>
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <>
-                  {renderTeachingContent(teaching.content)}
-                  {!teaching.video_url && !teaching.audio_url && showFullContent && (
-                    <div className="not-prose mt-10 flex items-center justify-between gap-4 pt-6 border-t border-border">
-                      <button
-                        type="button"
-                        onClick={() => setShowFullContent(false)}
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-5 py-2 text-sm font-medium text-muted-foreground transition hover:border-gold/30 hover:text-gold"
-                      >
-                        Réduire
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleExportPdf}
-                        className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 text-gold px-5 py-2 text-sm font-bold transition hover:bg-gold/20"
-                      >
-                        <FileDown className="w-4 h-4" />
-                        Exporter en PDF
-                      </button>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* ── Mobile Action Bar (sticky) ── */}
-          <div className="sm:hidden sticky bottom-4 z-40 flex items-center justify-center pb-2">
-            <div className="flex items-center gap-1.5 bg-card/95 backdrop-blur-md border border-border rounded-full px-3 py-2 shadow-lg">
-              <button
-                type="button"
-                onClick={handleToggleLike}
-                aria-pressed={isLiked}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  isLiked ? "text-destructive" : "text-muted-foreground"
-                }`}
-              >
-                <Heart className={`w-4 h-4 ${isLiked ? "fill-current" : ""}`} />
-                {likesCount > 0 && <span>{likesCount}</span>}
-              </button>
-              <div className="w-px h-4 bg-border" />
-              <TTSButton text={teaching.content} lang="fr-FR" size="sm" />
-              <div className="w-px h-4 bg-border" />
-              <SaveButton
-                teachingId={teaching.id}
-                teachingTitle={teaching.title}
-                size="sm"
-                isSaved={savedCollectionIds.length > 0}
-                savedCollectionIds={savedCollectionIds}
-                collections={collections}
-                onToggleCollection={handleToggleCollection}
-              />
-              <div className="w-px h-4 bg-border" />
-              <ShareButton
-                title={teaching.title}
-                description={teaching.excerpt || teaching.content.substring(0, 160)}
-                url={getTeachingPath(teaching)}
-                size="sm"
-              />
-              <div className="w-px h-4 bg-border" />
-              <button
-                type="button"
-                onClick={handleExportPdf}
-                title="Exporter fiche PDF"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold text-muted-foreground hover:text-gold transition-all"
-              >
-                <FileDown className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* ── Social Follow CTA ── */}
-          <SocialFollowCTA />
-
-          {/* ── Comments ── */}
-          <div id="comments" className="mt-4 mb-16 scroll-mt-24">
+          <div id="comments" className="mil-lecture mil-questions mil-clair" data-heure="jour">
             <CommentsSection
               comments={comments}
               commentText={commentText}
@@ -1031,79 +686,25 @@ const TeachingDetail = () => {
               }}
             />
           </div>
-        </div>
+        </main>
 
-        {/* ── Related Teachings ── */}
-        {related.length > 0 && (
-          <section className="border-t border-border/60 bg-gradient-to-b from-secondary/40 to-background py-16">
-            <div className="container mx-auto px-4 max-w-6xl">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/30" />
-                <div className="flex items-center gap-2 text-xs font-bold text-gold uppercase tracking-[0.2em]">
-                  <BookOpen className="w-4 h-4" />
-                  À lire également
-                </div>
-                <div className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/30" />
-              </div>
-
-              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 mb-10">
-                {related.map((rel) => (
-                  <RelatedTeachingCard
-                    key={rel.id}
-                    id={rel.id}
-                    title={rel.title}
-                    excerpt={rel.excerpt}
-                    cover_image_url={rel.cover_image_url}
-                    author={rel.author}
-                    author_id={rel.author_id}
-                    created_at={rel.created_at}
-                    country={rel.country}
-                    category_name={rel.category_name}
-                    is_admin={rel.is_admin}
-                  />
-                ))}
-              </div>
-
-              <div className="text-center">
-                <Link
-                  to="/feed"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-slate-950 font-bold text-sm hover:bg-gold-light transition-colors"
-                >
-                  <BookOpen className="w-4 h-4" />
-                  Voir tous les enseignements
-                </Link>
+        {peutEcouter && (
+          <div className="mil-lecteur" id="ecouter">
+            <div>
+              <button type="button" onClick={ecouter} aria-label={enLecture ? "Mettre en pause" : "Écouter"}>
+                {enLecture ? <Pause className="h-6 w-6 fill-current" /> : <Play className="h-6 w-6 fill-current" />}
+              </button>
+              <div className="flex-1">
+                <p>Écouter en lisant<span>{teaching.audio_url ? "Audio seul, moins de forfait" : "Lu par la voix de votre téléphone"}</span></p>
+                {!teaching.audio_url && <i><u style={{ width: `${voix.avance * 100}%` }} /></i>}
               </div>
             </div>
-          </section>
+          </div>
         )}
-      </main>
+      </div>
       <Footer />
     </div>
   );
 };
-
-// ── Reading Progress Bar ──────────────────────────────────────────────
-function ReadingProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const update = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0);
-    };
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  return (
-    <div className="fixed top-16 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none">
-      <div
-        className="h-full bg-gradient-to-r from-gold via-gold/80 to-gold transition-[width] duration-75 ease-linear"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
-  );
-}
 
 export default TeachingDetail;

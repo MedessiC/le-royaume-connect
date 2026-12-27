@@ -19,6 +19,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from "@/i18n";
 import LanguageSelector from "@/components/LanguageSelector";
 import useTheme from "@/hooks/useTheme";
+import Logo from "@/components/millenium/Logo";
 import BottomNav from "@/components/BottomNav";
 import NotificationBell from "@/components/NotificationBell";
 import UserAvatar from "@/components/UserAvatar";
@@ -30,7 +31,10 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-const Navbar = () => {
+type NavbarProps = { surCiel?: boolean; sansOnglets?: boolean };
+
+/** surCiel : posée sur la page, sans fond. sansOnglets : la page a déjà sa barre en bas. */
+const Navbar = ({ surCiel = false, sansOnglets = false }: NavbarProps) => {
   const { user, profile, isAdmin, signOut } = useAuth();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -70,8 +74,8 @@ const Navbar = () => {
   const navLinkClass = (path: string) =>
     `whitespace-nowrap text-[13px] xl:text-sm font-semibold py-1.5 border-b-2 transition-colors ${
       isActive(path)
-        ? "border-gold text-gold-dark dark:text-gold"
-        : "border-transparent text-foreground/75 hover:text-foreground"
+        ? surCiel ? "border-[#ffb13d] text-[color:var(--encre)]" : "border-gold text-gold-dark dark:text-gold"
+        : surCiel ? "border-transparent text-[color:var(--encre)] opacity-80 hover:opacity-100" : "border-transparent text-foreground/75 hover:text-foreground"
     }`;
 
   const primaryNavLinks = [
@@ -96,13 +100,14 @@ const Navbar = () => {
     { to: "/donate", label: t("nav.donate"), icon: Heart },
   ];
 
-  const iconBtn =
-    "inline-flex items-center justify-center h-9 w-9 rounded-full border border-border bg-background/80 text-foreground/80 transition-colors hover:border-gold/60 hover:text-gold shrink-0";
+  const iconBtn = surCiel
+    ? "inline-flex items-center justify-center h-12 w-10 text-[color:var(--encre)] transition-colors hover:text-[color:var(--or)] shrink-0"
+    : "inline-flex items-center justify-center h-10 w-10 text-foreground/80 transition-colors hover:text-gold shrink-0";
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        className={surCiel ? "absolute top-0 left-0 right-0 z-20" : `fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
           scrolled
             ? "bg-background/95 backdrop-blur-md border-b border-border"
             : "bg-background/90 border-b border-border/50"
@@ -115,13 +120,8 @@ const Navbar = () => {
 
         <div className="w-full flex items-center justify-between gap-3 h-14 sm:h-16 px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
           {/* Logo */}
-          <Link to="/" onClick={handleNavClick} className="flex items-center gap-2 shrink-0 group">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gold text-slate-950 font-display text-xs font-extrabold">
-              M
-            </span>
-            <span className="font-display text-base sm:text-lg font-extrabold tracking-tight text-foreground group-hover:text-gold transition-colors">
-              MILLENIUM
-            </span>
+          <Link to="/" onClick={handleNavClick} className={`shrink-0 font-display text-xl sm:text-2xl font-extrabold notranslate ${surCiel ? "text-[color:var(--encre)]" : "text-foreground"}`} translate="no">
+            <Logo />
           </Link>
 
           {/* Tablet center links (768px - 1023px) */}
@@ -173,10 +173,7 @@ const Navbar = () => {
               <SheetContent side="right" className="w-[85vw] max-w-xs flex flex-col p-0">
                 <SheetHeader className="px-5 py-4 border-b border-border text-left">
                   <SheetTitle className="font-display text-base font-extrabold tracking-tight flex items-center gap-2">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gold text-slate-950 text-[11px] font-extrabold">
-                      M
-                    </span>
-                    <span>MILLENIUM</span>
+                    <Logo />
                   </SheetTitle>
                 </SheetHeader>
 
@@ -190,7 +187,7 @@ const Navbar = () => {
                     className="flex items-center gap-2.5 rounded-full border border-border px-3.5 py-2 text-xs text-muted-foreground hover:border-gold/60 hover:text-foreground transition-colors"
                   >
                     <SearchIcon className="w-3.5 h-3.5 shrink-0" />
-                    <span>Rechercher sur MILLENIUM...</span>
+                    <span>Rechercher...</span>
                   </Link>
 
                   <nav className="divide-y divide-border/60">
@@ -370,7 +367,7 @@ const Navbar = () => {
         </div>
       </nav>
 
-      <BottomNav />
+      {!sansOnglets && <BottomNav />}
     </>
   );
 };

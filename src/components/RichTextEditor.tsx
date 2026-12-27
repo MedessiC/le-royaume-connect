@@ -313,7 +313,7 @@ const RichTextEditor = ({ value, onChange, placeholder }: RichTextEditorProps) =
         fullscreen && "fixed inset-0 z-50 rounded-none border-0 shadow-2xl",
       )}>
         {/* ── Toolbar ──────────────────────────────────────────────── */}
-        <div className="flex flex-wrap items-center gap-0.5 border-b border-border/60 bg-muted/30 px-2 py-2">
+        <div className="mil-outils flex flex-wrap items-center gap-0.5 border-b border-border/60 bg-muted/30 px-2 py-2">
 
           {/* History */}
           <ToolBtn title="Annuler (Ctrl+Z)" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()}>

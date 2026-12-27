@@ -65,7 +65,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#d4af37" />
+    <meta name="theme-color" content="#090c22" />
     <meta name="apple-mobile-web-app-title" content="MILLENIUM" />
     <meta name="application-name" content="MILLENIUM" />
     <meta name="msapplication-TileColor" content="#050816" />
@@ -155,7 +155,21 @@
   </head>
 
   <body>
-    <div id="root"></div>
+    <!-- Avant que le site soit prêt : le bon fond tout de suite, puis un anneau si l'attente dure -->
+    <script>
+      try {
+        var t = localStorage.getItem("millenium-theme"), h = new Date().getHours();
+        if (t === "dark" || (t !== "light" && (h < 6 || h >= 18))) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
+    <style>
+      body { background: #fff; } .dark body { background: #090c22; }
+      #attente { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; }
+      #attente i { width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; border: 3px solid rgb(120 128 170 / .28); border-top-color: #ffb13d; opacity: 0; animation: attente .8s linear infinite, attente-la .2s .25s forwards; }
+      @keyframes attente { to { transform: rotate(1turn); } } @keyframes attente-la { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #attente i { animation: attente-la .2s .25s forwards; } }
+    </style>
+    <div id="root"><div id="attente" role="status" aria-label="Chargement"><i></i></div></div>
     <div id="google_translate_element" style="display:none; visibility:hidden; position:absolute; left:-9999px;"></div>
     <style>
       .goog-te-banner-frame, .skiptranslate, .goog-te-balloon-frame, .goog-te-spinner-pos { display: none !important; }

@@ -5,8 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Mail, Lock, User, ArrowLeft, Eye, EyeOff,
-  Phone, ChevronRight, ChevronLeft, Loader2, Check,
-  ShieldCheck, HeartHandshake, Globe, BookOpen, Quote
+  ChevronRight, ChevronLeft, Loader2, Check,
+  ShieldCheck
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
@@ -15,6 +15,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { signInWithGoogle } from "@/integrations/google";
 import { useAuth } from "@/hooks/useAuth";
+import Logo from "@/components/millenium/Logo";
 
 // ── Validation schemas ────────────────────────────────────────────────
 const emailSchema = z.string().trim().email({ message: "Adresse e-mail invalide" }).max(255);
@@ -127,29 +128,6 @@ function PasswordChecklist({ password }: { password: string }) {
   );
 }
 
-// ── Genuine Testimonials ────────────────────────────────────────────────
-const TESTIMONIALS = [
-  {
-    quote: "Les enseignements de MILLENIUM ont éclairé ma compréhension spirituelle et fortifié ma foi au quotidien.",
-    author: "Marie K.",
-    role: "Membre engagé",
-    location: "Cotonou, Bénin"
-  },
-  {
-    quote: "Une communauté authentique, chaleureuse et connectée pour vivre l'Évangile sans frontières.",
-    author: "Samuel D.",
-    role: "Fidèle auditeur",
-    location: "Paris, France"
-  },
-  {
-    quote: "Chaque prédication et étude est une source d'inspiration profonde pour toute notre famille.",
-    author: "Emmanuel A.",
-    role: "Membre depuis 2022",
-    location: "Lomé, Togo"
-  }
-];
-
-// ── Main Auth Component ────────────────────────────────────────────────
 const Auth = () => {
   const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
   const [signupStep, setSignupStep] = useState<1 | 2>(1);
@@ -163,7 +141,6 @@ const Auth = () => {
   const [showConfirm, setShowConfirm] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [resetCooldown, setResetCooldown] = useState(0);
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   const { toast } = useToast();
   const { t } = useTranslation();
@@ -173,12 +150,6 @@ const Auth = () => {
 
   const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname ?? "/feed";
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     if (user) navigate(from, { replace: true });
@@ -316,89 +287,13 @@ const Auth = () => {
     setConfirmPassword("");
   };
 
-  const currentTestimonial = TESTIMONIALS[activeTestimonial];
 
   return (
-    <div className="min-h-screen flex bg-background font-body overflow-hidden">
+    <div className="mil-entrer min-h-screen flex bg-background font-body">
 
-      {/* ── Left Panel — Authentic Editorial Brand Section ────────── */}
-      <div className="hidden lg:flex lg:w-[46%] relative flex-col justify-between p-12 bg-gradient-hero overflow-hidden">
-        {/* Subtle grid overlay */}
-        <div className="absolute inset-0 hero-grid-overlay opacity-20 pointer-events-none" />
-
-        {/* Top Clean Logo */}
-        <div className="relative z-10">
-          <Link to="/" className="inline-flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-105 transition-transform">
-              <BookOpen className="w-4 h-4" />
-            </div>
-            <span className="font-display font-black text-white tracking-[0.2em] text-xl hover:text-gold transition-colors">
-              MILLENIUM
-            </span>
-          </Link>
-        </div>
-
-        {/* Center Editorial Pitch */}
-        <div className="relative z-10 flex flex-col gap-7 my-auto max-w-lg">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold self-start">
-            Espace Membre Officiel
-          </p>
-
-          <div>
-            <h1 className="font-serif text-4xl xl:text-5xl font-bold text-white leading-[1.18] mb-4">
-              Transmettre la foi et les <span className="text-gold italic font-normal">enseignements</span>
-            </h1>
-            <p className="text-white/75 text-base leading-relaxed font-normal">
-              Accédez aux prédications, partagez vos réflexions et vivez la parole dans une communauté engagée.
-            </p>
-          </div>
-
-          {/* Stats bar */}
-          <div className="grid grid-cols-3 gap-3 pt-3 border-t border-white/15">
-            {[
-              { icon: BookOpen, label: "Enseignements", count: "500+" },
-              { icon: Globe, label: "Pays", count: "40+" },
-              { icon: HeartHandshake, label: "Membres", count: "10K+" },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.label} className="p-3 rounded-xl bg-white/5 border border-white/10">
-                  <Icon className="w-4 h-4 text-gold mb-1" />
-                  <p className="font-display font-bold text-white text-lg leading-none">{item.count}</p>
-                  <p className="text-[11px] text-white/60 mt-1">{item.label}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Bottom Testimonial */}
-        <div className="relative z-10 bg-white/10 border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
-          <Quote className="w-4 h-4 text-gold/70 mb-2" />
-          <p className="text-white/90 text-sm italic leading-relaxed">
-            "{currentTestimonial.quote}"
-          </p>
-          <div className="flex items-center justify-between mt-4 pt-3 border-t border-white/10">
-            <div>
-              <p className="text-white text-xs font-bold">{currentTestimonial.author}</p>
-              <p className="text-white/50 text-[10px]">{currentTestimonial.role} • {currentTestimonial.location}</p>
-            </div>
-            <div className="flex gap-1.5">
-              {TESTIMONIALS.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setActiveTestimonial(idx)}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    activeTestimonial === idx ? "bg-gold w-4" : "bg-white/30"
-                  }`}
-                  aria-label={`Témoignage ${idx + 1}`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+      <aside className="mil-porte" aria-hidden="true">
+        <Logo grand />
+      </aside>
 
       {/* ── Right Panel — Auth Form ──────────────────────────────────── */}
       <div className="flex-1 flex flex-col items-center justify-center px-5 py-8 sm:px-10 relative overflow-y-auto">
@@ -409,7 +304,7 @@ const Auth = () => {
             <span>Retour au site</span>
           </Link>
           <div className="lg:hidden flex items-center gap-1.5">
-            <span className="font-display font-black text-foreground tracking-[0.15em] text-sm">MILLENIUM</span>
+            <Logo />
           </div>
         </div>
 
@@ -418,12 +313,12 @@ const Auth = () => {
           {/* Header */}
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-1.5">
-              {mode === "login" && "Se connecter à votre compte"}
+              {mode === "login" && "Se connecter"}
               {mode === "signup" && (signupStep === 1 ? "Créer un compte membre" : "Définir vos identifiants")}
               {mode === "forgot" && "Réinitialisation du mot de passe"}
             </h2>
             <p className="text-muted-foreground text-xs sm:text-sm">
-              {mode === "login" && "Saisissez vos identifiants pour accéder à votre espace."}
+              {mode === "login" && "Pour commenter, enregistrer et suivre les enseignements."}
               {mode === "signup" && (signupStep === 1 ? "Étape 1/2 : Informations personnelles" : "Étape 2/2 : E-mail et mot de passe")}
               {mode === "forgot" && "Saisissez votre e-mail pour recevoir le lien de réinitialisation."}
             </p>
@@ -482,7 +377,7 @@ const Auth = () => {
           {mode !== "forgot" && (mode === "login" || (mode === "signup" && signupStep === 1)) && (
             <div className="flex items-center gap-3">
               <div className="flex-1 h-px bg-border/60" />
-              <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">ou par e-mail</span>
+              <span className="text-[10px] font-semibold text-muted-foreground ">ou par e-mail</span>
               <div className="flex-1 h-px bg-border/60" />
             </div>
           )}
@@ -728,7 +623,7 @@ const Auth = () => {
             )}
 
             <p className="text-[11px] text-muted-foreground/60 leading-relaxed max-w-xs mx-auto">
-              En continuant, vous acceptez les règles de la communauté et la politique de confidentialité de MILLENIUM.
+              En continuant, vous acceptez les règles de la communauté et la politique de confidentialité du Règne Millénaire.
             </p>
           </div>
 

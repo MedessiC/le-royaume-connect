@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,13 +5,13 @@
 
 @layer base {
   :root {
-    --background: 220 20% 98%;
-    --foreground: 222 24% 10%;
+    --background: 0 0% 100%;
+    --foreground: 232 66% 13%;
     --card: 0 0% 100%;
     --card-foreground: 222 24% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 24% 10%;
-    --primary: 228 68% 46%;
+    --primary: 232 66% 13%;
     --primary-foreground: 0 0% 100%;
     --secondary: 220 16% 95%;
     --secondary-foreground: 222 24% 10%;
@@ -24,8 +23,8 @@
     --muted-foreground: 220 12% 44%;
     --border: 220 16% 88%;
     --input: 220 16% 88%;
-    --ring: 228 68% 46%;
-    --radius: 0.75rem;
+    --ring: 36 100% 50%;
+    --radius: 0.25rem;
 
     /* Sidebar */
     --sidebar-background: 228 68% 46%;
@@ -38,12 +37,12 @@
     --sidebar-ring: 228 68% 46%;
 
     /* Brand tokens */
-    --gold: 43 92% 50%;
+    --gold: 36 100% 62%;
     --gold-light: 45 100% 68%;
     --gold-dark: 40 95% 36%;
-    --royal: 228 68% 46%;
-    --royal-deep: 228 72% 22%;
-    --royal-light: 228 68% 66%;
+    --royal: 234 58% 17%;
+    --royal-deep: 234 66% 9%;
+    --royal-light: 268 42% 32%;
 
     --gradient-hero: linear-gradient(135deg, hsl(228 72% 16%) 0%, hsl(228 68% 34%) 50%, hsl(43 85% 30%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(40 95% 42%) 0%, hsl(43 92% 52%) 50%, hsl(45 100% 68%) 100%);
@@ -58,17 +57,17 @@
     --shadow-card: var(--shadow-sm);
     --shadow-card-hover: var(--shadow-md);
 
-    --font-display: 'Poppins', sans-serif;
-    --font-serif: 'Poppins', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-display: 'Anybody', Impact, sans-serif;
+    --font-serif: 'Anybody', Impact, sans-serif;
+    --font-body: 'Literata', Georgia, serif;
   }
 
   .dark {
-    --background: 224 24% 8%;
+    --background: 233 58% 8%;
     --foreground: 210 20% 95%;
-    --card: 224 20% 11%;
+    --card: 234 44% 13%;
     --card-foreground: 210 20% 95%;
-    --popover: 224 20% 11%;
+    --popover: 234 44% 13%;
     --popover-foreground: 210 20% 95%;
     --primary: 228 76% 62%;
     --primary-foreground: 0 0% 100%;
@@ -93,7 +92,7 @@
     --sidebar-border: 224 16% 19%;
     --sidebar-ring: 228 76% 62%;
 
-    --gold: 43 92% 56%;
+    --gold: 36 100% 62%;
     --gold-light: 45 100% 74%;
     --gold-dark: 40 95% 44%;
     --royal: 228 76% 62%;

@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { Link, useNavigate } from "react-router-dom";
+import Chargement from "@/components/millenium/Chargement";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useTranslation } from "@/i18n";
@@ -224,12 +225,7 @@ const Account = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-10 h-10 animate-spin text-gold" />
-          <p className="text-muted-foreground text-sm font-medium">Chargement de votre profil…</p>
-        </div>
-      </div>
+      <Chargement page />
     );
   }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import Chargement from "@/components/millenium/Chargement";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -121,7 +122,7 @@ const NotificationsPage = () => {
       <div className="min-h-screen flex flex-col bg-background font-body">
         <Navbar />
         <main className="flex-1 flex items-center justify-center">
-          <p className="text-muted-foreground text-sm font-medium">Chargement de vos notifications…</p>
+          <Chargement />
         </main>
         <Footer />
       </div>

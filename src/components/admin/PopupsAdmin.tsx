@@ -1,3 +1,4 @@
+import Chargement from "@/components/millenium/Chargement";
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -42,6 +43,8 @@ const DEFAULT_POPUP: PopupForm = {
   animation_type: 'fade',
   position: 'center',
 };
+
+const NOMS_PAGES: Record<string, string> = { all: "Toutes les pages", home: "Accueil", about: "À propos", community: "Communauté", teachings: "Enseignements", donate: "Soutenir" };
 
 const PopupsAdmin = () => {
   const [popups, setPopups] = useState<Popup[]>([]);
@@ -131,7 +134,7 @@ const PopupsAdmin = () => {
   };
 
   if (loading) {
-    return <div className="text-center py-8">Chargement...</div>;
+    return <Chargement />;
   }
 
   return (
@@ -139,7 +142,7 @@ const PopupsAdmin = () => {
       {/* Form */}
       <Card className="border-gold/20">
         <CardHeader>
-          <CardTitle>{editingId ? 'Modifier le pop-up' : 'Créer un nouveau pop-up'}</CardTitle>
+          <CardTitle>{editingId ? 'Modifier l’annonce' : 'Nouvelle annonce'}</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={savePopup} className="space-y-6">
@@ -149,7 +152,7 @@ const PopupsAdmin = () => {
               <Input
                 value={popupForm.title}
                 onChange={(e) => setPopupForm({ ...popupForm, title: e.target.value })}
-                placeholder="Titre du pop-up"
+                placeholder="Titre"
                 required
               />
             </div>
@@ -160,7 +163,7 @@ const PopupsAdmin = () => {
               <Textarea
                 value={popupForm.description || ''}
                 onChange={(e) => setPopupForm({ ...popupForm, description: e.target.value })}
-                placeholder="Description optionnelle du pop-up"
+                placeholder="Facultatif"
                 rows={3}
               />
             </div>
@@ -177,7 +180,7 @@ const PopupsAdmin = () => {
             {/* CTA */}
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <Label>Texte du bouton CTA</Label>
+                <Label>Texte du bouton</Label>
                 <Input
                   value={popupForm.cta_text || ''}
                   onChange={(e) => setPopupForm({ ...popupForm, cta_text: e.target.value })}
@@ -185,7 +188,7 @@ const PopupsAdmin = () => {
                 />
               </div>
               <div>
-                <Label>URL du CTA</Label>
+                <Label>Lien du bouton</Label>
                 <Input
                   value={popupForm.cta_url || ''}
                   onChange={(e) => setPopupForm({ ...popupForm, cta_url: e.target.value })}
@@ -196,7 +199,7 @@ const PopupsAdmin = () => {
 
             {/* Frequency */}
             <div>
-              <Label>Fréquence d'apparition (jours)</Label>
+              <Label>Le montrer à nouveau après, en jours</Label>
               <Input
                 type="number"
                 min={0}
@@ -204,7 +207,7 @@ const PopupsAdmin = () => {
                 onChange={(e) => setPopupForm({ ...popupForm, frequency_days: Number(e.target.value) })}
               />
               <p className="text-xs text-muted-foreground mt-1">
-                0 = montrer à chaque visite, n = montrer une fois tous les n jours
+                0 pour le montrer à chaque visite
               </p>
             </div>
 
@@ -220,12 +223,13 @@ const PopupsAdmin = () => {
                       onChange={() => togglePage(page)}
                       className="rounded border-gray-300"
                     />
-                    <span className="text-sm capitalize">{page === 'all' ? 'Toutes les pages' : page}</span>
+                    <span className="text-sm">{NOMS_PAGES[page]}</span>
                   </label>
                 ))}
               </div>
             </div>
 
+            <details className="adm-plus-options"><summary>Couleurs, place et animation</summary>
             {/* Colors */}
             <div className="grid gap-4 md:grid-cols-3">
               <div>
@@ -297,6 +301,8 @@ const PopupsAdmin = () => {
               </div>
             </div>
 
+            </details>
+
             {/* Active Status */}
             <div className="flex items-center gap-2">
               <input
@@ -327,11 +333,11 @@ const PopupsAdmin = () => {
       {/* Popup List */}
       <Card className="border-gold/20">
         <CardHeader>
-          <CardTitle>Pop-ups existants ({popups.length})</CardTitle>
+          <CardTitle>Annonces ({popups.length})</CardTitle>
         </CardHeader>
         <CardContent>
           {popups.length === 0 ? (
-            <p className="text-muted-foreground">Aucun pop-up créé pour le moment.</p>
+            <p className="text-muted-foreground">Aucune annonce pour le moment.</p>
           ) : (
             <div className="grid gap-4">
               {popups.map(popup => (
@@ -354,7 +360,7 @@ const PopupsAdmin = () => {
                           {popup.frequency_days === 0 ? 'Chaque visite' : `Tous les ${popup.frequency_days}j`}
                         </span>
                         <span className="text-xs px-2 py-1 rounded bg-purple-100 text-purple-800">
-                          {popup.pages.includes('all') ? 'Toutes' : popup.pages.join(', ')}
+                          {popup.pages.includes('all') ? 'Toutes les pages' : popup.pages.map((x: string) => NOMS_PAGES[x] ?? x).join(', ')}
                         </span>
                       </div>
                     </div>
@@ -365,7 +371,7 @@ const PopupsAdmin = () => {
                         size="sm"
                         className="gap-2"
                       >
-                        <Edit2 size={16} />
+                        <Edit2 size={18} /><span className="sr-only">Modifier</span>
                       </Button>
                       <Button
                         onClick={() => deletePopup(popup.id)}
@@ -373,7 +379,7 @@ const PopupsAdmin = () => {
                         size="sm"
                         className="gap-2"
                       >
-                        <Trash2 size={16} />
+                        <Trash2 size={18} /><span className="sr-only">Supprimer</span>
                       </Button>
                     </div>
                   </div>

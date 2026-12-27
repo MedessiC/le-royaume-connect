@@ -1,4 +1,4 @@
-const FALLBACK_VIDEO_POSTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='675' viewBox='0 0 1200 675'%3E%3Crect width='1200' height='675' fill='%230f172a'/%3E%3Crect x='0' y='0' width='1200' height='675' fill='url(%23a)' opacity='0.55'/%3E%3Cpath d='M520 225c0-32 26-58 58-58h44c32 0 58 26 58 58v225c0 32-26 58-58 58h-44c-32 0-58-26-58-58z' fill='%23d4af37'/%3E%3Cpath d='M620 337l96-54v162l-96-54z' fill='%230f172a'/%3E%3C/svg%3E";
+const FALLBACK_VIDEO_POSTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Cdefs%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%230b1036'/%3E%3Cstop offset='1' stop-color='%235b2f6e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='675' fill='url(%23c)'/%3E%3Ccircle cx='600' cy='520' r='280' fill='%23ffb13d'/%3E%3Cpath d='M0 560c200-50 360 0 600-14s380-40 600 10v119H0z' fill='%2305060f'/%3E%3C/svg%3E";
 
 // Hostname de la pull zone CDN Bunny Stream (PAS video.bunnycdn.com, qui est l'API de gestion
 // et nécessite une AccessKey — inaccessible en <img src> public, d'où les 404).

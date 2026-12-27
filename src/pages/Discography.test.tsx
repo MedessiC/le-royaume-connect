@@ -157,13 +157,13 @@ describe("Discography page", () => {
     expect(screen.getAllByText("Enfant du Feu").length).toBeGreaterThan(0);
 
     // Filter by search
-    const searchInput = screen.getByPlaceholderText(/Rechercher un chant/i);
+    const searchInput = screen.getByPlaceholderText(/Un chant, une parole/i);
     fireEvent.change(searchInput, { target: { value: "Feu" } });
     expect(screen.getAllByText("Enfant du Feu").length).toBeGreaterThan(0);
 
     // Clear search and start queue playback
     fireEvent.change(searchInput, { target: { value: "" } });
-    fireEvent.click(screen.getByRole("button", { name: /Lecture continue/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Tout écouter/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/Écoute En Cours/i)).toBeInTheDocument();
@@ -177,7 +177,7 @@ describe("Discography page", () => {
     });
 
     // Open lyrics dialog for featured track
-    fireEvent.click(screen.getByRole("button", { name: /Paroles & Détails/i }));
+    fireEvent.click(screen.getAllByRole("button", { name: /^Paroles$/i })[0]);
     await waitFor(() => {
       expect(screen.getByText(/Lumière sur Banikoara/i)).toBeInTheDocument();
     });

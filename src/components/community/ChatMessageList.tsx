@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ChevronDown, History } from "lucide-react";
+import Chargement from "@/components/millenium/Chargement";
 import { Button } from "@/components/ui/button";
 import ChatBubble from "./ChatBubble";
 import ChatDateSeparator from "./ChatDateSeparator";
@@ -45,7 +46,7 @@ const ChatMessageList = ({
   };
 
   const scrollToBottom = (behavior: ScrollBehavior = "smooth") => {
-    bottomRef.current?.scrollIntoView({ behavior });
+    bottomRef.current?.scrollIntoView({ behavior, block: "nearest" });
   };
 
   useEffect(() => {
@@ -81,12 +82,8 @@ const ChatMessageList = ({
 
   if (loading) {
     return (
-      <div className="flex flex-1 items-center justify-center bg-[#efeae2] dark:bg-[#0b141a]">
-        <div className="space-y-3 text-center">
-          <div className="mx-auto h-2.5 w-52 animate-pulse rounded-full bg-[#d1d7db]/60" />
-          <div className="mx-auto h-2.5 w-32 animate-pulse rounded-full bg-[#d1d7db]/60" />
-          <div className="mx-auto h-2.5 w-64 animate-pulse rounded-full bg-[#d1d7db]/60" />
-        </div>
+      <div className="flex flex-1 items-center justify-center bg-[#ffffff] dark:bg-[#090c22]">
+        <Chargement />
       </div>
     );
   }
@@ -96,7 +93,7 @@ const ChatMessageList = ({
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto bg-[#efeae2] px-3 py-3 dark:bg-[#0b141a]"
+        className="flex-1 overflow-y-auto bg-[#ffffff] px-3 py-3 dark:bg-[#090c22]"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8c4bc' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
@@ -118,7 +115,7 @@ const ChatMessageList = ({
 
         {renderItems.length === 0 ? (
           <div className="flex h-full min-h-[200px] items-center justify-center">
-            <p className="rounded-lg bg-white/80 px-4 py-2 text-sm text-[#667781] shadow-sm dark:bg-[#202c33] dark:text-[#8696a0]">
+            <p className="rounded-lg bg-white/80 px-4 py-2 text-sm text-[#4d5478] shadow-sm dark:bg-[#14183a] dark:text-[#a5a9cc]">
               Aucun message. Soyez le premier à écrire !
             </p>
           </div>
@@ -155,7 +152,7 @@ const ChatMessageList = ({
         <Button
           size="sm"
           variant="secondary"
-          className="absolute bottom-3 right-4 z-10 gap-1 rounded-full bg-white shadow-lg dark:bg-[#202c33]"
+          className="absolute bottom-3 right-4 z-10 gap-1 rounded-full bg-white shadow-lg dark:bg-[#14183a]"
           onClick={() => {
             onStickToBottomChange(true);
             scrollToBottom();

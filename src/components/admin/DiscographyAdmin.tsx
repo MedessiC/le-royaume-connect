@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Chargement from "@/components/millenium/Chargement";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
@@ -358,7 +359,7 @@ const DiscographyAdmin = () => {
   };
 
   if (loading) {
-    return <div className="py-10 text-center text-sm text-muted-foreground">Chargement de la discographie...</div>;
+    return <Chargement />;
   }
 
   if (schemaMissing) {
@@ -393,7 +394,7 @@ const DiscographyAdmin = () => {
     return (
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Sticky Action Header */}
-        <div className="sticky top-16 md:top-20 z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-gold/30 bg-background/95 backdrop-blur-xl shadow-lg">
+        <div className="adm-tete-enfant">
           <div className="flex items-center gap-3 min-w-0">
             <Button type="button" variant="ghost" size="sm" onClick={cancelEditor} className="gap-1.5 shrink-0">
               <ArrowLeft className="w-4 h-4" /> Retour
@@ -437,7 +438,7 @@ const DiscographyAdmin = () => {
         <Card className="border-border/80">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-bold uppercase tracking-wider text-gold">
-              1. Informations de l'œuvre
+              Le chant
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -583,7 +584,7 @@ const DiscographyAdmin = () => {
         <Card className="border-border/80">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-bold uppercase tracking-wider text-gold">
-              2. Médias (Pochette, Audio & Clip Vidéo)
+              Pochette, audio et clip
             </CardTitle>
             <CardDescription className="text-xs">
               Téléversez un fichier ou collez directement une URL (Audio MP3/WAV, Image, YouTube ou Bunny).
@@ -634,7 +635,7 @@ const DiscographyAdmin = () => {
         <Card className="border-border/80">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-bold uppercase tracking-wider text-gold">
-              3. Message Spirituel, Paroles & Plateformes
+              Paroles et liens
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -727,10 +728,10 @@ const DiscographyAdmin = () => {
         <div>
           <h2 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
             <Crown className="w-5 h-5 text-gold" />
-            <span>Gestion de la Discographie</span>
+            <span>Les chants</span>
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Ajoutez, ordonnez et publiez les musiques, clips et paroles du Roi ZOVIZO.
+            Ce que vous publiez ici apparaît dans la page Discographie.
           </p>
         </div>
 
@@ -738,46 +739,6 @@ const DiscographyAdmin = () => {
           <Plus className="w-4 h-4" />
           Ajouter un titre
         </Button>
-      </div>
-
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <Card className="border-gold/20 bg-card/60">
-          <CardContent className="p-4 flex items-center justify-between gap-3">
-            <div>
-              <div className="font-display text-2xl font-bold">{stats.total}</div>
-              <div className="text-xs text-muted-foreground">Titres au total</div>
-            </div>
-            <Disc3 className="w-6 h-6 text-gold opacity-80" />
-          </CardContent>
-        </Card>
-        <Card className="border-gold/20 bg-card/60">
-          <CardContent className="p-4 flex items-center justify-between gap-3">
-            <div>
-              <div className="font-display text-2xl font-bold">{stats.published}</div>
-              <div className="text-xs text-muted-foreground">Publiés</div>
-            </div>
-            <Eye className="w-6 h-6 text-emerald-400 opacity-80" />
-          </CardContent>
-        </Card>
-        <Card className="border-gold/20 bg-card/60">
-          <CardContent className="p-4 flex items-center justify-between gap-3">
-            <div>
-              <div className="font-display text-2xl font-bold">{stats.withAudio}</div>
-              <div className="text-xs text-muted-foreground">Avec audio</div>
-            </div>
-            <Headphones className="w-6 h-6 text-gold opacity-80" />
-          </CardContent>
-        </Card>
-        <Card className="border-gold/20 bg-card/60">
-          <CardContent className="p-4 flex items-center justify-between gap-3">
-            <div>
-              <div className="font-display text-2xl font-bold">{stats.withVideo}</div>
-              <div className="text-xs text-muted-foreground">Avec clip vidéo</div>
-            </div>
-            <Video className="w-6 h-6 text-red-400 opacity-80" />
-          </CardContent>
-        </Card>
       </div>
 
       {/* Filters */}

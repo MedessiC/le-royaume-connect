@@ -623,7 +623,7 @@ const Community = () => {
       />
       <Navbar />
       <main className="flex-1 px-0 py-0 sm:px-4 sm:py-4 pt-14 sm:pt-16">
-        <div className="mx-auto grid min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] max-w-6xl grid-cols-1 gap-0 sm:gap-3 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="mx-auto grid max-md:!min-h-[calc(100dvh-3.5rem-74px-env(safe-area-inset-bottom))] min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] max-w-6xl grid-cols-1 gap-0 sm:gap-3 lg:grid-cols-[260px_minmax(0,1fr)]">
           <aside className="hidden rounded-lg border border-border bg-card p-4 shadow-lg lg:block">
             <div className="mb-4 flex items-center gap-3">
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gold text-accent-foreground">
@@ -665,7 +665,7 @@ const Community = () => {
             </div>
           </aside>
 
-          <section className="flex min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex-col overflow-hidden border-y border-border shadow-xl sm:rounded-lg sm:border lg:min-h-[calc(100dvh-8rem)]">
+          <section className="flex max-md:!min-h-[calc(100dvh-3.5rem-74px-env(safe-area-inset-bottom))] min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex-col overflow-hidden border-y border-border shadow-xl sm:rounded-lg sm:border lg:min-h-[calc(100dvh-8rem)]">
             <ChatHeader
               messageCount={visibleMessages.length}
               onlineCount={displayedCount}

@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -18,7 +18,6 @@ import AuthCallback from "./pages/AuthCallback.tsx";
 import AuthCheckEmail from "./pages/AuthCheckEmail.tsx";
 import AuthReset from "./pages/AuthReset.tsx";
 import Feed from "./pages/Feed.tsx";
-import Admin from "./pages/Admin.tsx";
 import About from "./pages/About.tsx";
 import Donate from "./pages/Donate.tsx";
 import Community from "./pages/Community.tsx";
@@ -29,7 +28,14 @@ import Collections from "./pages/Collections.tsx";
 import Notifications from "./pages/Notifications.tsx";
 import Search from "./pages/Search.tsx";
 import Discography from "./pages/Discography.tsx";
+import useTheme from "@/hooks/useTheme";
+import Chargement from "@/components/millenium/Chargement";
 import NotFound from "./pages/NotFound.tsx";
+
+const Theme = () => { useTheme(); return null; };
+
+/** L'administration est lourde (éditeur, envois) : seuls les administrateurs la téléchargent. */
+const Admin = lazy(() => import("./pages/Admin.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -43,6 +49,7 @@ const App = () => {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
+          <Theme />
           <Toaster />
           <Sonner />
           <BrowserRouter>
@@ -95,7 +102,7 @@ const App = () => {
                       path="/admin"
                       element={
                         <ProtectedRoute adminOnly>
-                          <Admin />
+                          <Suspense fallback={<Chargement page />}><Admin /></Suspense>
                         </ProtectedRoute>
                       }
                     />

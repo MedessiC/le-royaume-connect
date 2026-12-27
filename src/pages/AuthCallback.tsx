@@ -1,3 +1,4 @@
+import Chargement from "@/components/millenium/Chargement";
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -39,12 +40,7 @@ const AuthCallback = () => {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
-      <div className="text-center">
-        <div className="inline-flex items-center justify-center h-10 w-10 rounded-full border-2 border-gold/30 border-t-gold animate-spin mb-4" aria-hidden="true" />
-        <p className="text-foreground font-body">Authentification en cours...</p>
-      </div>
-    </div>
+    <Chargement page quoi="Connexion en cours" />
   );
 };
 

@@ -50,8 +50,8 @@ const ChatComposer = ({
 
   if (!isLoggedIn) {
     return (
-      <div className="border-t border-[#d1d7db] bg-[#f0f2f5] px-4 py-4 text-center dark:border-[#222d34] dark:bg-[#202c33]">
-        <p className="mb-3 text-sm font-medium text-[#111b21] dark:text-[#e9edef]">
+      <div className="border-t border-[#d9ddea] bg-[#f0f2f8] px-4 py-4 text-center dark:border-[#2a2f58] dark:bg-[#14183a]">
+        <p className="mb-3 text-sm font-medium text-[#0b1036] dark:text-[#f3f4fb]">
           Connectez-vous pour discuter
         </p>
         <Link to="/auth">
@@ -64,19 +64,19 @@ const ChatComposer = ({
   }
 
   return (
-    <footer className="shrink-0 border-t border-[#d1d7db] bg-[#f0f2f5] px-2 py-2 dark:border-[#222d34] dark:bg-[#202c33]">
+    <footer className="shrink-0 border-t border-[#d9ddea] bg-[#f0f2f8] px-2 py-2 dark:border-[#2a2f58] dark:bg-[#14183a]">
       {replyTo && (
-        <div className="mx-1 mb-2 flex items-start gap-2 rounded-lg border-l-4 border-gold bg-white px-3 py-2 dark:bg-[#2a3942]">
+        <div className="mx-1 mb-2 flex items-start gap-2 rounded-lg border-l-4 border-gold bg-white px-3 py-2 dark:bg-[#1d2250]">
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold text-gold">{replyTo.name}</p>
-            <p className="line-clamp-1 text-xs text-[#667781] dark:text-[#8696a0]">
+            <p className="line-clamp-1 text-xs text-[#4d5478] dark:text-[#a5a9cc]">
               {replyTo.preview}
             </p>
           </div>
           <button
             type="button"
             onClick={onCancelReply}
-            className="rounded-full p-1 text-[#667781] hover:bg-[#f0f2f5] dark:hover:bg-[#202c33]"
+            className="rounded-full p-1 text-[#4d5478] hover:bg-[#f0f2f8] dark:hover:bg-[#14183a]"
             aria-label="Annuler la réponse"
           >
             <X className="h-4 w-4" />
@@ -91,7 +91,7 @@ const ChatComposer = ({
               type="button"
               variant="ghost"
               size="icon"
-              className="h-10 w-10 shrink-0 rounded-full text-[#54656f] hover:bg-[#e9edef] dark:hover:bg-[#2a3942]"
+              className="h-10 w-10 shrink-0 rounded-full text-[#4d5478] hover:bg-[#f3f4fb] dark:hover:bg-[#1d2250]"
               aria-label="Emojis"
             >
               <Smile className="h-5 w-5" />
@@ -113,7 +113,7 @@ const ChatComposer = ({
           </PopoverContent>
         </Popover>
 
-        <div className="flex min-h-[42px] flex-1 items-end rounded-3xl bg-white px-4 py-2 dark:bg-[#2a3942]">
+        <div className="flex min-h-[42px] flex-1 items-end rounded-3xl bg-white px-4 py-2 dark:bg-[#1d2250]">
           <textarea
             ref={textareaRef}
             rows={1}
@@ -122,7 +122,7 @@ const ChatComposer = ({
             value={content}
             onChange={(e) => onContentChange(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="max-h-32 w-full resize-none bg-transparent text-[15px] text-[#111b21] placeholder:text-[#667781] focus:outline-none dark:text-[#e9edef] dark:placeholder:text-[#8696a0]"
+            className="max-h-32 w-full resize-none bg-transparent text-[15px] text-[#0b1036] placeholder:text-[#4d5478] focus:outline-none dark:text-[#f3f4fb] dark:placeholder:text-[#a5a9cc]"
           />
         </div>
 

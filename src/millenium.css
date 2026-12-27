@@ -1,0 +1,365 @@
+@font-face { font-family: Anybody; src: url(/fonts/anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: Literata; src: url(/fonts/literata.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+
+/* ---------- Un mot qui remplit la largeur ---------- */
+.mil-ajuste { display: block; margin: 0; color: inherit !important; letter-spacing: -.01em !important; }
+.mil-ajuste-cadre { display: block; width: 100%; overflow: visible; }
+.mil-ajuste-mot { display: block; width: max-content; white-space: nowrap; font: 900 60px/.82 Anybody, Impact, sans-serif; }
+
+/* ---------- Couvertures ---------- */
+.mil-couv { position: relative; overflow: hidden; background: linear-gradient(var(--a), var(--b)); color: #fff; padding: 16px 14px 0; container-type: size; }
+.mil-couv-sombre { color: #14092b; }
+.mil-couv .mil-ajuste { position: relative; z-index: 1; }
+.mil-couv i { position: absolute; left: 50%; top: 58%; width: min(76cqw, 58cqh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--s); display: grid; place-items: center; }
+.mil-couv em { font: 900 min(44cqw, 34cqh)/1 Anybody, sans-serif; letter-spacing: -.03em; color: #14092b; margin-top: -4%; }
+.mil-couv small { position: absolute; z-index: 1; inset: auto 0 0; padding: 12px 14px; font: 700 15px/1 Anybody, sans-serif; background: #05060f; color: #fff; }
+.mil-couv b { position: absolute; z-index: 2; right: 12px; bottom: 12px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #05060f; color: #ffb13d; }
+.mil-couv small ~ b, .mil-couv b:has(+ small) { bottom: 52px; }
+.mil-couv-large { padding: 14px 18px 0; }
+.mil-couv-large i { top: 74%; width: min(52cqw, 92cqh); }
+.mil-couv-large em { font-size: min(28cqw, 48cqh); margin-top: -16%; }
+
+/* ---------- Le ciel ---------- */
+.mil { --encre: #0b1036; --doux: #4d5478; --or: #a34700; --panneau: #f0f2f8; position: relative; isolation: isolate; min-height: 100svh; color: var(--encre); font-family: Literata, Georgia, serif; font-size: 18px; line-height: 1.5; background: #fff; }
+.dark .mil { --encre: #fff; --doux: #b4b7d6; --or: #ffb13d; --panneau: #14183a; background: #090c22; }
+.mil h2 { font: 800 clamp(33px, 4.4vw, 60px)/1.04 Anybody, Impact, sans-serif; font-stretch: 88%; letter-spacing: -.01em; color: inherit; text-wrap: balance; }
+.mil-large { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 20px; }
+.mil-bouton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 22px; font: 700 16px/1 Anybody, sans-serif; font-stretch: 84%; box-shadow: inset 0 0 0 2px currentColor; }
+.mil-bouton svg { width: 19px; height: 19px; flex: none; }
+.mil-plein { background: #ffb13d; color: #14092b; box-shadow: none; }
+.mil-plein:hover { background: #ffc766; }
+.mil-nuit { background: #0b1036; color: #fff; box-shadow: none; }
+.mil-lien { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.mil :focus-visible { outline: 3px solid #ffb13d; outline-offset: 3px; }
+
+/* ---------- Barre du haut sur le ciel ---------- */
+.mil-haut { position: absolute; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: calc(env(safe-area-inset-top) + 10px) 20px 0; color: #fff; }
+
+/* ---------- L'accueil, la suite ---------- */
+.mil-bloc { padding-top: clamp(76px, 11vw, 140px); }
+.mil-debut ol { margin-top: 26px; counter-reset: n; }
+.mil-debut li { counter-increment: n; border-top: 2px solid currentColor; }
+.mil-debut a { display: grid; grid-template-columns: 58px 1fr; align-items: center; min-height: 84px; padding: 12px 0; font-size: 20px; line-height: 1.25; font-weight: 600; }
+.mil-debut a::before { content: counter(n); font: 900 50px/1 Anybody, sans-serif; }
+.mil-debut a:hover, .mil-debut a:hover::before { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.mil-rang { display: flex; gap: 12px; margin-top: 26px; padding: 0 max(20px, (100vw - 1140px) / 2) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: max(20px, (100vw - 1140px) / 2); scrollbar-width: none; }
+.mil-rang::-webkit-scrollbar { display: none; }
+.mil-rang a { flex: none; width: 236px; scroll-snap-align: start; }
+.mil-rang .mil-couv { height: 318px; }
+.mil-rang a > span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 10px; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.mil-rang a:hover > span { text-decoration: underline; text-underline-offset: 4px; }
+.mil-rdv p { margin-top: 14px; max-width: 32em; }
+.mil-reseaux { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 14px; }
+.mil-soutien { padding-bottom: clamp(80px, 10vw, 140px); }
+.mil-soutien p { margin: 14px 0 22px; max-width: 32em; }
+.mil-soutien details { margin-top: 26px; border-top: 2px solid currentColor; }
+.mil-soutien summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 700; list-style: none; }
+.mil-soutien summary::after { content: "+"; font: 700 28px/1 Anybody, sans-serif; } .mil-soutien details[open] summary::after { content: "–"; }
+@media (min-width: 900px) {
+  .mil-debut > div { display: grid; grid-template-columns: 5fr 7fr; gap: 6vw; align-items: start; } .mil-debut ol { margin-top: 0; }
+  .mil-debut a { font-size: 25px; min-height: 104px; grid-template-columns: 84px 1fr; } .mil-debut a::before { font-size: 66px; }
+  .mil-rang { gap: 20px; } .mil-rang a { width: 270px; } .mil-rang .mil-couv { height: 364px; }
+}
+
+/* ---------- Lire ---------- */
+.mil-lecture { max-width: 720px; margin-inline: auto; padding-inline: 20px; }
+.mil-tete { padding-top: 96px; }
+.mil-tete h1 + p { margin-top: 18px; font-size: 24px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.mil-tete .mil-ou { margin-top: 8px; font-size: 17px; color: var(--doux); }
+.mil-video { margin-top: 28px; margin-inline: -20px; }
+.mil-video > div { border-radius: 0 !important; border: 0 !important; }
+.mil-chapeau { margin-top: 28px; font-size: 21px; line-height: 1.4; color: var(--doux); }
+.mil-texte { --t: 21px; padding-top: 48px; font-size: var(--t); line-height: 1.6; font-weight: 450; overflow-wrap: anywhere; }
+.mil-texte.gros { --t: 27px; }
+.mil-texte :is(p, li, blockquote, span, strong, em, h1, h2, h3, h4) { color: inherit !important; }
+.mil-texte p { margin: 0 0 1.15em; } .mil-texte p:empty { display: none; }
+.mil-texte :is(h1, h2, h3) { font: 800 calc(var(--t) * 1.35)/1.12 Anybody, sans-serif; margin: 2em 0 .7em; text-align: left !important; }
+.mil-texte :is(ul, ol) { padding-left: 1.3em; margin-bottom: 1.15em; } .mil-texte ul { list-style: disc; } .mil-texte ol { list-style: decimal; }
+.mil-texte blockquote { margin: 1.4em 0; font-size: 1.3em; line-height: 1.25; font-weight: 650; }
+.mil-texte mark { color: #14092b !important; background: #ffd76a !important; padding: 0 .15em; }
+.mil-texte :is(img, iframe, video) { display: block; width: 100%; height: auto; margin: 1.4em 0; } .mil-texte iframe { aspect-ratio: 16 / 9; }
+.mil-texte a { text-decoration: underline; text-underline-offset: 4px; } .mil-texte hr { border: 0; border-top: 2px solid currentColor; margin: 2em 0; }
+.mil-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; padding-top: 36px; }
+.mil-actions > button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; font-size: 17px; }
+.mil-actions > button svg { width: 21px; height: 21px; }
+/* icônes enregistrer et partager : même encre que la page */
+.mil-actions button, .mil-actions a { color: inherit !important; background: none !important; }
+.mil-apres { padding-top: 88px; } .mil-apres .mil-rang { margin-inline: calc(50% - 50vw); padding-inline: max(20px, (100vw - 680px) / 2); scroll-padding: max(20px, (100vw - 680px) / 2); }
+.mil-questions { padding: 88px 20px 170px; }
+.mil-aa { width: 48px; height: 48px; font: 800 21px/1 Anybody, sans-serif; }
+.mil-lecteur { position: fixed; z-index: 30; inset: auto 0 0; background: #05060f; color: #fff; padding: 12px 20px calc(env(safe-area-inset-bottom) + 12px); }
+.mil-lecteur > div { max-width: 720px; margin-inline: auto; display: flex; align-items: center; gap: 14px; }
+.mil-lecteur button { width: 54px; height: 54px; border-radius: 50%; background: #ffb13d; color: #14092b; display: grid; place-items: center; flex: none; }
+.mil-lecteur p { font: 700 16px/1.2 Anybody, sans-serif; } .mil-lecteur span { display: block; font: 400 15px/1.4 Literata, serif; color: #b4b7d6; }
+.mil-lecteur i { display: block; height: 3px; background: #34375c; margin-top: 6px; } .mil-lecteur u { display: block; height: 100%; background: #ffb13d; transition: width .4s; }
+
+/* ---------- Navigation du bas ---------- */
+.mil-onglets { position: fixed; z-index: 40; inset: auto 0 0; display: flex; background: #05060f; padding-bottom: env(safe-area-inset-bottom); }
+.mil-onglets a { flex: 1; min-height: 74px; display: grid; justify-items: center; align-content: center; gap: 5px; color: #a5a9cc; font: 600 12.500px/1 Anybody, sans-serif; font-stretch: 84%; }
+.mil-onglets a.ici { color: #ffb13d; } .mil-onglets svg { width: 24px; height: 24px; }
+@media (min-width: 768px) { .mil-onglets { display: none; } }
+@media (max-width: 767px) { body:has(.mil-onglets) { padding-bottom: calc(74px + env(safe-area-inset-bottom)); } }
+
+/* Sur le ciel de jour, les composants gardent toujours leurs couleurs claires, même en thème sombre */
+html:not(.dark) .mil-clair {
+    --background: 206 60% 98%;
+    --foreground: 232 66% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 24% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 24% 10%;
+    --primary: 232 66% 13%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 95%;
+    --secondary-foreground: 222 24% 10%;
+    --accent: 43 92% 50%;
+    --accent-foreground: 222 24% 10%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --muted: 220 16% 94%;
+    --muted-foreground: 220 12% 44%;
+    --border: 220 16% 88%;
+    --input: 220 16% 88%;
+    --ring: 36 100% 50%;
+    --radius: 0.25rem;
+    color: hsl(var(--foreground));
+}
+
+/* ---------- La bibliothèque ---------- */
+.mil-biblio-tete { padding-top: 92px; }
+.mil-biblio-tete h1 { font: 900 clamp(46px, 8vw, 104px)/.92 Anybody, Impact, sans-serif; font-stretch: 86%; letter-spacing: -.015em; color: inherit; text-wrap: balance; }
+.mil-champ { display: flex; align-items: center; gap: 12px; margin-top: 24px; height: 64px; padding: 0 8px 0 18px; background: #fff; color: #0b1036; max-width: 760px; }
+.mil-champ > svg { width: 24px; height: 24px; flex: none; }
+.mil-champ input { flex: 1; min-width: 0; height: 100%; font: 500 20px/1 Literata, serif; background: none; outline: none; color: inherit; appearance: none; } .mil-champ input::-webkit-search-cancel-button { display: none; } .mil-champ input::placeholder { color: #5b628c; opacity: 1; }
+.mil-champ:focus-within { outline: 3px solid #ffb13d; outline-offset: 3px; }
+.mil-champ button { width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.mil-choix { display: flex; gap: 0 24px; margin: 10px -20px 0; padding: 0 20px; overflow-x: auto; scrollbar-width: none; } .mil-choix::-webkit-scrollbar { display: none; }
+.mil-choix button, .mil-choix select { flex: none; min-height: 52px; font: 700 17px/1 Anybody, sans-serif; font-stretch: 88%; color: var(--doux); border-bottom: 3px solid transparent; background: none; }
+.mil-choix button span { font-weight: 500; opacity: .75; } .mil-choix button[aria-pressed=true] { color: var(--encre); border-color: #ffb13d; } .mil-choix option { color: #0b1036; }
+.mil-dernier { margin-top: 26px; }
+.mil-dernier a { display: block; margin-inline: -20px; background: var(--panneau); color: inherit; }
+.mil-dernier .mil-couv { height: 250px; }
+.mil-dernier a > div:last-child { padding: 20px 20px 26px; }
+.mil-dernier h2 { font: 700 26px/1.2 Literata, serif; letter-spacing: 0; } .mil-dernier p { margin-top: 6px; font-size: 17px; color: var(--doux); }
+.mil-dernier a:hover h2 { text-decoration: underline; text-underline-offset: 5px; }
+.mil-mois-liste { padding-top: 8px; padding-bottom: 110px; min-height: 60svh; }
+.mil-mois-liste section { padding-top: 56px; }
+.mil-mois-liste section > h2 { padding: 12px 0 10px; font-size: 30px; }
+.mil-mois-liste li { display: grid; grid-template-columns: 104px 1fr; gap: 16px; padding: 16px 0; border-top: 2px solid currentColor; position: relative; }
+.mil-mois-liste h3 { font: 650 20px/1.26 Literata, serif; letter-spacing: 0; color: inherit; } .mil-mois-liste h3 a::after { content: ""; position: absolute; inset: 0; }
+.mil-mois-liste li:hover h3 a { text-decoration: underline; text-underline-offset: 4px; }
+.mil-mois-liste li p { margin-top: 5px; font-size: 16px; line-height: 1.4; color: var(--doux); }
+.mil-mois-liste .mil-quoi { display: flex; align-items: center; gap: 7px; } .mil-quoi svg { width: 15px; height: 15px; flex: none; }
+.mil-couv-petit { width: 104px; height: 128px; padding: 7px 7px 0; }
+.mil-couv-petit i { top: 62%; width: 76px; } .mil-couv-petit em { font-size: 44px; }
+.mil-serie .mil-couv { box-shadow: 5px -5px 0 -1px #fff, 5px -5px 0 0 var(--a), 10px -10px 0 -1px #fff, 10px -10px 0 0 var(--a); margin: 10px 0 0; width: 98px; }
+.mil-parties { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mil-parties a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; font: 700 15px/1 Anybody, sans-serif; font-stretch: 86%; background: #0b1036; color: #fff; }
+.mil-parties a:hover { background: #ffb13d; color: #14092b; } .mil-parties svg { width: 13px; height: 13px; }
+.mil-rien { padding: 72px 0; } .mil-rien p { margin: 12px 0 24px; }
+@media (min-width: 900px) {
+  .mil-biblio-tete { padding-top: 116px; }
+  .mil-dernier a { display: grid; grid-template-columns: 7fr 5fr; align-items: end; margin-inline: 0; } .mil-dernier .mil-couv { height: 360px; } .mil-dernier a > div:last-child { padding: 36px; } .mil-dernier h2 { font-size: 38px; }
+  .mil-mois-liste section { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 30px; padding-top: 84px; }
+  .mil-mois-liste section > h2 { position: sticky; align-self: start; top: 24px; font-size: 36px; font-stretch: 82%; padding-top: 12px; }
+  .mil-mois-liste li { grid-template-columns: 132px 1fr; gap: 24px; padding: 20px 0; } .mil-mois-liste h3 { font-size: 25px; } .mil-mois-liste li p { font-size: 17px; }
+  .mil-couv-petit { width: 132px; height: 156px; } .mil-couv-petit i { width: 96px; } .mil-couv-petit em { font-size: 56px; } .mil-serie .mil-couv { width: 122px; }
+}
+.mil .mil-champ input, .mil .mil-champ input:focus-visible { outline: none; box-shadow: none; border: 0; }
+
+/* ---------- Pages simples : tête, boutons, vide ---------- */
+.mil-tete-page { padding-top: 104px; padding-bottom: 40px; }
+.mil-tete-page h1 { font: 900 clamp(46px, 8vw, 104px)/.94 Anybody, Impact, sans-serif; font-stretch: 86%; letter-spacing: -.015em; color: inherit; text-wrap: balance; }
+.mil-tete-page > p { margin: 20px 0 26px; max-width: 34em; font-size: 21px; line-height: 1.45; color: var(--doux); }
+.mil-vide { min-height: 78svh; }
+.mil-boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.mil-compte { margin-top: 18px; color: var(--doux); }
+
+/* ---------- Discographie ---------- */
+.mil-une-chant > div { margin-inline: -20px; background: var(--panneau); color: inherit; } .mil-une-chant > div > div:last-child { padding: 20px 20px 26px; }
+.mil-pochette { width: 104px; height: 104px; object-fit: cover; } .mil-pochette-grande { width: 100%; height: 300px; object-fit: cover; }
+.mil-touche { position: relative; align-self: start; } .mil-touche > span { position: absolute; right: 6px; bottom: 6px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #05060f; color: #ffb13d; } .mil-touche > span svg { width: 17px; height: 17px; }
+.mil-joue .mil-touche > span { background: #ffb13d; color: #14092b; }
+.mil-suites { display: flex; align-items: center; gap: 0 20px; margin-top: 4px; } .mil-suites button { color: inherit !important; background: none !important; min-height: 44px; } .mil-suites > button:not([title]) { font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.mil-silence { padding-top: 40px; padding-bottom: 120px; } .mil-silence p { margin-top: 12px; max-width: 30em; color: var(--doux); }
+/* un disque posé dans la nuit : sillons sombres, étiquette soleil */
+.mil-platine { width: min(300px, 78vw); aspect-ratio: 1; border-radius: 50%; margin: 0 auto 44px; background: repeating-radial-gradient(circle, #05060f 0 3px, #171a45 3px 4px); display: grid; place-items: center; } .mil-platine i { width: 38%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #05060f 0 6%, #ffb13d 7%); }
+.mil-fiche { max-width: 640px !important; max-height: 88svh; display: flex !important; flex-direction: column; gap: 0 !important; padding: 26px 22px !important; border-radius: 0 !important; border: 0 !important; }
+.mil-fiche h2 { font: 800 32px/1.05 Anybody, sans-serif !important; font-stretch: 88%; padding-right: 32px; text-align: left; } .mil-fiche h2 + p { margin: 8px 0 18px; font-size: 16px; text-align: left; }
+.mil-paroles { overflow-y: auto; font: 450 19px/1.6 Literata, serif; white-space: pre-line; } .mil-paroles .mil-mot { font-size: 17px; margin-bottom: 1.4em; opacity: .8; } .mil-ailleurs { margin-top: 1.4em; } .mil-ailleurs a { margin-left: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.mil-fiche-video { max-width: 860px !important; }
+
+/* ---------- À propos ---------- */
+.mil-ere { min-height: 86svh; display: flex; flex-direction: column; justify-content: center; gap: 26px; padding-block: 60px; }
+.mil-ere > div { max-width: 38em; } .mil-ere p { font-size: 20px; line-height: 1.5; } .mil-ere .mil-duree { font: 700 21px/1.2 Anybody, sans-serif; font-stretch: 88%; margin-bottom: 10px; } .mil-ere .mil-bouton { margin-top: 24px; }
+.mil-ere h2 .mil-ajuste-mot { line-height: .86; }
+.mil-ere details { margin-top: 24px; border-top: 2px solid currentColor; } .mil-ere summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 700; list-style: none; } .mil-ere summary::after { content: "+"; font: 700 28px/1 Anybody, sans-serif; } .mil-ere details[open] summary::after { content: "–"; }
+.mil-ere li { padding: 10px 0; } .mil-ere li span, .mil-noms span { color: var(--doux); white-space: nowrap; }
+.mil-qui > div > p { margin-top: 14px; max-width: 28em; } .mil-qui img { width: 220px; height: auto; margin: 22px 0 22px -34px; }
+.mil-qui dl > div { padding: 14px 0; border-top: 2px solid currentColor; } .mil-qui dt { color: var(--doux); font-size: 16px; } .mil-qui dd { font-weight: 600; font-size: 20px; line-height: 1.3; }
+.mil-noms, .mil-prose { margin-top: 22px; } .mil-noms > div { padding: 18px 0; border-top: 2px solid currentColor; } .mil-noms dt { font: 800 30px/1.1 Anybody, sans-serif; font-stretch: 88%; } .mil-noms dd { margin-top: 8px; max-width: 36em; } .mil-noms span { white-space: normal; display: block; }
+.mil-prose p + p { margin-top: 1em; } .mil-prose { max-width: 36em; font-size: 19px; } .mil-prose a, .mil-ecrire p a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.mil-sion .mil-large > p { margin: 14px 0 22px; max-width: 32em; } .mil-carte { height: 420px; margin-top: 44px; position: relative; z-index: 0; }
+.mil-repere i { display: block; width: 34px; height: 34px; border-radius: 50%; background: #ff7a2e; border: 5px solid #0b1036; } .mil-repere b { position: absolute; left: 42px; top: 3px; padding: 6px 10px; background: #0b1036; color: #fff; font: 700 15px/1 Anybody, sans-serif; }
+
+/* ---------- Soutenir ---------- */
+.mil-numeros h2 { font-size: 26px; margin: 26px 0 8px; } .mil-numeros li { display: flex; align-items: center; gap: 4px; border-top: 2px solid currentColor; min-height: 68px; } .mil-numeros li a:first-child { flex: 1; font: 700 clamp(18px, 5.4vw, 24px)/1 Anybody, sans-serif; font-stretch: 84%; } .mil-numeros li a:not(:first-child) { width: 52px; height: 52px; display: grid; place-items: center; } .mil-numeros svg { width: 23px; height: 23px; } .mil-numeros li a:hover { color: var(--or); }
+.mil-ecrire { padding-bottom: 120px; } .mil-ecrire p { margin: 12px 0 26px; overflow-wrap: anywhere; }
+.mil-form { display: grid; gap: 18px; } .mil-form label { display: grid; gap: 6px; font-weight: 600; } .mil-form :is(input, textarea) { min-height: 56px; padding: 14px; font: 500 18px/1.4 Literata, serif; background: #fff; color: #0b1036; border: 0; } .mil-form .mil-bouton { justify-self: start; }
+
+/* ---------- Profil, membres ---------- */
+.mil-profil { display: grid; gap: 22px; } .mil-profil h1 { font-size: clamp(38px, 6vw, 76px); overflow-wrap: anywhere; } .mil-profil p { margin-top: 10px; color: var(--doux); } .mil-profil .mil-bio { color: inherit; max-width: 34em; font-size: 20px; }
+.mil-membres li { grid-template-columns: 56px 1fr !important; align-items: center; }
+
+/* ---------- Connexion ---------- */
+.mil-porte { display: none; }
+@media (min-width: 1024px) { .mil-porte { display: block; position: sticky; top: 0; width: 46%; height: 100svh; overflow: hidden; padding: 28px 32px; color: #fff; background: #090c22; } .mil-porte > i { position: absolute; left: 50%; bottom: 0; width: 88%; aspect-ratio: 1; border-radius: 50%; translate: -50% 42%; background: radial-gradient(circle at 50% 40%, #ffe08a, #ffb13d 46%, #ff7a2e); } .mil-porte .mil-ajuste { position: relative; z-index: 1; } }
+
+/* ---------- Pied de page ---------- */
+.mil-pied { position: relative; z-index: 1; background: #05060f; color: #fff; font: 18px/1.5 Literata, serif; padding: 60px 20px 40px; } .mil-pied > div { max-width: 1140px; margin-inline: auto; }
+.mil-pied-nom { font: 900 44px/1 Anybody, sans-serif; } .mil-pied nav { display: grid; grid-template-columns: 1fr 1fr; margin: 26px 0 30px; } .mil-pied nav a { min-height: 48px; display: flex; align-items: center; font-weight: 600; } .mil-pied nav a:hover { color: #ffb13d; }
+.mil-pied-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; color: #b4b7d6; font-size: 16px; }
+@media (min-width: 900px) {
+  .mil-tete-page { padding-top: 132px; }
+  .mil-silence { display: grid; grid-template-columns: 5fr 6fr; gap: 6vw; align-items: center; } .mil-platine { width: 100%; margin: 0; }
+  .mil-une-chant > div { display: grid; grid-template-columns: 7fr 5fr; align-items: end; margin-inline: 0; } .mil-une-chant > div > div:last-child { padding: 36px; } .mil-pochette-grande { height: 440px; } .mil-pochette { width: 132px; height: 132px; }
+  .mil-ere { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 5vw; align-items: center; align-content: center; }
+  .mil-qui, .mil-deux, .mil-ecrire { display: grid; grid-template-columns: 5fr 7fr; gap: 6vw; align-items: start; } .mil-noms, .mil-prose { margin-top: 0; }
+  .mil-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; } .mil-carte { height: 520px; }
+  .mil-profil { grid-template-columns: auto 1fr; gap: 36px; }
+  .mil-pied nav { display: flex; flex-wrap: wrap; gap: 0 34px; }
+}
+.mil-entrer :is(.text-xs, .text-sm, .text-\[11px\], .text-\[10px\]) { font-size: 16px; line-height: 1.4; }  .mil-entrer .text-gold { color: #8a4b00; } .dark .mil-entrer .text-gold { color: #ffb13d; }
+
+/* ---------- Les vraies images ---------- */
+.mil-mini { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1036; }
+.mil-mini img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; } .mil-mini-vide img { object-fit: contain; object-position: 50%; padding: 4%; }
+.mil-mini b { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #05060f; color: #ffb13d; } .mil-mini b svg { width: 13px; height: 13px; }
+.mil-mois-liste li:has(> .mil-mini) { grid-template-columns: 148px minmax(0, 1fr); gap: 14px; } .mil-mois-liste li:has(> .mil-mini) h3 { font-size: 18px; } .mil-mois-liste li > .mil-mini { align-self: start; }
+.mil-mois-liste .mil-serie { display: block; }
+.mil-parties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+.mil-parties a, .mil-parties a:hover { display: block; min-height: 0; padding: 0; background: none; color: inherit; } .mil-parties a > span:last-child { display: block; padding: 8px 0 4px; } .mil-parties a:hover > span:last-child { text-decoration: underline; text-underline-offset: 4px; } .mil-parties b { width: 28px; height: 28px; right: 4px; bottom: 4px; } .mil-parties .mil-mini b svg { width: 11px; height: 11px; }
+.mil-dernier .mil-mini b { width: 54px; height: 54px; right: 12px; bottom: 12px; } .mil-dernier .mil-mini b svg { width: 21px; height: 21px; }
+.mil-rang a:has(.mil-mini) { width: 276px; } .mil-rang a > .mil-mini { display: block; margin: 0; } .mil-rang a > small { display: block; margin-top: 3px; font-size: 15px; color: var(--doux); }
+@media (min-width: 900px) {
+  .mil-mois-liste li:has(> .mil-mini) { grid-template-columns: 250px minmax(0, 1fr); gap: 26px; } .mil-mois-liste li:has(> .mil-mini) h3 { font-size: 24px; }
+  .mil-parties { gap: 18px; margin-top: 18px; } .mil-rang a:has(.mil-mini) { width: 340px; }
+  .mil-dernier a:has(.mil-mini) { align-items: center; }
+}
+
+/* ---------- Deux modes, une seule couleur forte ---------- */
+.dark .mil-nuit { background: #fff; color: #0b1036; }
+.mil-champ, .mil-form :is(input, textarea) { box-shadow: inset 0 0 0 2px #0b1036 !important; } .dark .mil-champ, .dark .mil-form :is(input, textarea) { box-shadow: none !important; }
+html:not(.dark) .mil-onglets { background: #fff; border-top: 1px solid #d9ddea; } html:not(.dark) .mil-onglets a { color: #4d5478; } html:not(.dark) .mil-onglets a.ici { color: #a34700; }
+html:not(.dark) .mil-pied { background: #f0f2f8; color: #0b1036; } html:not(.dark) .mil-pied-bas { color: #4d5478; } html:not(.dark) .mil-pied nav a:hover { color: #a34700; } .dark .mil-pied { background: #05060f; }
+/* À propos : les trois ères sont les seules bandes de couleur */
+.mil-ere { box-shadow: 0 0 0 100vmax var(--bande); clip-path: inset(0 -100vmax); background: var(--bande); color: var(--encre); }
+.mil-ere[data-heure=nuit] { --bande: #090c22; --encre: #fff; --doux: #b4b7d6; } .mil-ere[data-heure=aube] { --bande: #ffc98f; --encre: #2a0c10; --doux: #6b2f1c; } .mil-ere[data-heure=jour] { --bande: #fff; --encre: #0b1036; --doux: #4d5478; } .dark .mil-ere[data-heure=jour] .mil-nuit { background: #0b1036; color: #fff; }
+
+/* ---------- Administration : pensée au pouce ---------- */
+.adm { --ligne: #d9ddea; } .dark .adm { --ligne: #2a2f58; }
+.adm > main { width: 100%; max-width: 860px; margin-inline: auto; padding: 0 20px 130px; } .adm-rail { display: none; }
+.adm-attente { display: grid; place-items: center; }
+.adm-tete { display: flex; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top) + 18px) 0 14px; } .adm-tete a { width: 48px; height: 48px; display: grid; place-items: center; margin-right: -12px; } .adm-tete svg { width: 23px; }
+.adm h1 { font: 900 38px/1 Anybody, sans-serif; font-stretch: 84%; color: inherit; } .adm h2 { font: 800 25px/1.1 Anybody, sans-serif; font-stretch: 88%; margin: 40px 0 12px; } .adm h3 { font: 700 19px/1.2 Anybody, sans-serif; margin: 20px 0 10px; }
+.adm-chiffres { color: var(--doux); margin-bottom: 18px; }
+.adm-interrupteur { display: flex !important; align-items: center; justify-content: space-between; gap: 18px; padding: 16px; background: var(--panneau); font-size: 16px; font-weight: 400 !important; line-height: 1.4; cursor: pointer; } .adm-interrupteur strong { display: block; font-size: 18px; }
+.adm button[role=switch] { width: 58px; height: 34px; background: #8b91ae; } .adm button[role=switch][data-state=checked] { background: #d65a00; } .adm button[role=switch] > span { width: 28px; height: 28px; background: #fff; } .adm button[role=switch][data-state=checked] > span { transform: translateX(25px); }
+.adm-note { padding: 16px; background: var(--panneau); margin: 0 0 18px; } .adm-boutons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.adm .mil-champ { margin-top: 0; height: 56px; } .adm .mil-choix { margin-top: 4px; }
+.adm-liste > li { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr) 44px; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--ligne); } .adm-membres > li { grid-template-columns: minmax(0, 1fr) 48px; min-height: 72px; }
+.adm-liste p { font-size: 15px; line-height: 1.35; color: var(--doux); margin-top: 2px; } .adm-liste .adm-brouillon { color: var(--or); font-weight: 700; } .adm-membres strong { display: inline-flex; align-items: center; gap: 6px; }
+.adm-ouvrir { text-align: left; font: 650 17px/1.25 Literata, serif; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .adm-ouvrir::after { content: ""; position: absolute; inset: 0 48px 0 0; }
+.adm-points { position: relative; z-index: 1; width: 48px; height: 48px; display: grid; place-items: center; } .adm-points svg { width: 22px; height: 22px; }
+.adm-menu { min-width: 250px; padding: 6px; border-radius: 0; } .adm-menu [role=menuitem] { min-height: 48px; padding: 0 14px; font: 500 17px/1.2 Literata, serif; border-radius: 0; cursor: pointer; } .adm-danger { color: #c8221b !important; } .dark .adm-danger { color: #ff8f86 !important; }
+.adm-vide { padding: 40px 0; color: var(--doux); }
+.adm-onglets button { flex: 1; min-height: 74px; display: grid; justify-items: center; align-content: center; gap: 5px; color: #a5a9cc; font: 600 12.5px/1 Anybody, sans-serif; font-stretch: 84%; } .adm-onglets .ici { color: #ffb13d; } html:not(.dark) .adm-onglets button { color: #4d5478; } html:not(.dark) .adm-onglets .ici { color: #a34700; }
+.adm-onglets .adm-ajouter svg { width: 44px; height: 32px; padding: 3px 0; background: #ffb13d; color: #14092b; } html .adm-onglets button.adm-ajouter { color: inherit; } .dark .adm-onglets button.adm-ajouter { color: #fff; }
+.adm-feuille { max-height: 84svh; overflow-y: auto; padding: 22px 20px calc(env(safe-area-inset-bottom) + 20px); font: 18px/1.45 Literata, serif; border: 0; } .adm-feuille h2 { font: 800 27px/1.1 Anybody, sans-serif; text-align: left; } .adm-feuille nav { display: grid; margin-top: 10px; } .adm-feuille nav > * { min-height: 58px; display: flex; align-items: center; gap: 16px; font-weight: 600; border-top: 1px solid hsl(var(--border)); } .adm-feuille nav svg { width: 22px; height: 22px; }
+.adm-commentaires li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid hsl(var(--border)); } .adm-commentaires span { margin-left: 8px; font-size: 15px; opacity: .7; } .adm-commentaires button { width: 48px; height: 48px; flex: none; display: grid; place-items: center; } .adm-commentaires svg { width: 20px; }
+/* champs : 16 px au moins, sinon l'iPhone zoome tout seul */
+.adm :is(input:not([type=checkbox], [type=color], [type=file], [type=search]), textarea, select), .adm button[role=combobox] { width: 100%; min-height: 54px; padding: 12px 14px; font: 500 18px/1.4 Literata, serif; color: inherit; background: var(--panneau); border: 0; border-radius: 0; } .adm textarea { min-height: 110px; } .adm input[type=date] { appearance: none; -webkit-appearance: none; } .adm option { color: #0b1036; }
+.adm :is(input, textarea)::placeholder { color: var(--doux); opacity: .75; }
+.adm-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; } .adm-form label, .adm-editeur label, .adm-champ { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; font-weight: 600; } .adm small { font-size: 15px; font-weight: 400; color: var(--doux); } .adm-form h2 { margin: 18px 0 -6px; } .adm-ligne-form { grid-template-columns: 1fr auto; align-items: end; margin: 0 0 20px; gap: 8px; }
+/* éditeur */
+.adm-en-edition > main { padding-bottom: 150px; }
+.adm-tete-editeur { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(env(safe-area-inset-top) + 8px) 0 8px; } .adm-tete-editeur button { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; } .adm-tete-editeur svg { width: 21px; } .adm-tete-editeur p { font-size: 14px; line-height: 1.25; text-align: right; color: var(--doux); }
+.adm-editeur > h1 { margin-bottom: 22px; } .adm-editeur section > p { font-size: 16px; color: var(--doux); margin: -6px 0 12px; } .adm-editeur section:first-of-type h2 { margin-top: 0; }
+#adm-titre { font-weight: 700; font-size: 20px; } .adm-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.adm-plus-options { margin-top: 40px; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); } .adm-plus-options summary { min-height: 60px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; cursor: pointer; list-style: none; } .adm-plus-options summary::after { content: "+"; font: 700 28px/1 Anybody, sans-serif; } .adm-plus-options[open] { padding-bottom: 24px; } .adm-plus-options[open] summary::after { content: "–"; } .adm-plus-options > :is(label, .adm-champ) { margin-top: 18px; }
+.adm-apercu > div { background: var(--panneau); max-width: 420px; } .adm-apercu p { padding: 14px 16px 18px; margin: 0 !important; color: inherit !important; } .adm-apercu strong { display: block; font-size: 20px; line-height: 1.25; } .adm-apercu span:not(.mil-mini) { color: var(--doux); }
+.adm-barre { position: fixed; z-index: 30; inset: auto 0 0; padding: 12px 20px calc(env(safe-area-inset-bottom) + 12px); background: #fff; border-top: 1px solid var(--ligne); } .dark .adm-barre { background: #090c22; } .adm-barre > div { display: grid; grid-template-columns: 2fr 3fr; gap: 10px; max-width: 820px; margin-inline: auto; } .adm-barre > p { max-width: 820px; margin: 0 auto 10px; font-size: 16px; font-weight: 600; color: var(--or); } .adm-barre-page { bottom: calc(74px + env(safe-area-inset-bottom)); padding-bottom: 12px; } .adm .mil-bouton:disabled { opacity: .55; }
+.mil-envoi { background: var(--panneau, hsl(var(--muted))); } .mil-envoi[data-survol] { outline: 3px solid #ffb13d; } .mil-envoi > img, .mil-envoi-video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #05060f; } .mil-envoi-video :is(video, iframe) { width: 100%; height: 100%; } .mil-envoi audio { width: 100%; padding: 14px 14px 0; }
+.mil-envoi-gestes { display: flex; flex-wrap: wrap; gap: 0 24px; padding: 6px 16px; } .mil-envoi-gestes button { display: inline-flex; align-items: center; gap: 9px; min-height: 54px; font-weight: 700; font-size: 17px; } .mil-envoi svg { width: 21px; height: 21px; } .mil-envoi [data-rouge] { color: #c8221b; }
+.mil-envoi details { padding: 0 16px; border-top: 1px solid var(--ligne, hsl(var(--border))); } .mil-envoi summary { min-height: 48px; display: flex; align-items: center; font-size: 16px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; } .mil-envoi details input { background: var(--background, #fff); background: hsl(var(--background)); margin-bottom: 16px; }
+.mil-envoi-cours { padding: 18px 16px; font-weight: 600; } .mil-envoi-cours i { display: block; height: 8px; margin: 10px 0; background: var(--ligne, #ccc); } .mil-envoi-cours u { display: block; height: 100%; background: #ffb13d; transition: width .3s; }
+/* éditeur de texte : une seule rangée d'outils qui défile */
+.adm .mil-outils { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 5; background: var(--panneau); padding: 2px 6px; } .adm .mil-outils button, .adm .mil-outils label { min-width: 44px; min-height: 46px; flex: none; border-radius: 0; color: inherit; font-size: 15px; } .adm .mil-outils svg { width: 19px; height: 19px; } .adm .mil-outils > * { flex: none; } .adm div:has(> .mil-outils) { border-radius: 0; box-shadow: none; border-color: var(--ligne); background: transparent; } .adm .ProseMirror { font: 18px/1.55 Literata, serif !important; padding: 16px !important; min-height: 220px !important; color: inherit; } .adm div:has(> .mil-outils):not(.fixed) { overflow: visible; } .adm .fixed:has(> .mil-outils) { background: hsl(var(--background)); }
+/* les écrans plus anciens, remis à la même échelle */
+.adm-enfant .rounded-lg.border.bg-card, .adm-enfant [class*="bg-card"] { background: transparent; border: 0; box-shadow: none; border-radius: 0; padding-inline: 0 !important; backdrop-filter: none; } .adm-enfant [class*="bg-card"] > div { padding-inline: 0; }
+.adm-enfant :is(.text-xs, .text-sm, [class*="text-[1"]) { font-size: 16px !important; line-height: 1.4; } .adm-enfant [class*=uppercase] { text-transform: none; letter-spacing: 0; } .adm-enfant :is(.truncate, .line-clamp-1) { white-space: normal; display: block; -webkit-line-clamp: unset; } .adm-enfant .text-gold { color: inherit; } .adm-enfant :is(h2, h3) { margin-top: 0; }
+.adm-enfant button:not([role=switch], .mil-outils *, .mil-envoi *) { min-height: 48px; border-radius: 999px; font-size: 16px; } .adm-enfant [class*="w-[140px]"] { width: 50%; flex: 1; } .adm-enfant input[type=checkbox] { width: 24px; height: 24px; accent-color: #d65a00; } .adm-enfant input[type=color] { min-height: 48px; } .adm-enfant .pl-9 { padding-left: 46px !important; }
+.adm-enfant .bg-gold, .adm-enfant button[type=submit] { background: #ffb13d; color: #14092b; }
+.adm-tete-enfant { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--ligne); } .adm-tete-enfant > div { flex-wrap: wrap; gap: 14px; }
+@media (min-width: 1000px) {
+  .adm { display: grid; grid-template-columns: 280px minmax(0, 1fr); } .adm-onglets { display: none; } .adm > main { padding: 24px 48px 120px; max-width: 980px; }
+  .adm-rail { display: flex; flex-direction: column; position: sticky; top: 0; height: 100svh; padding: 30px 22px; background: var(--panneau); overflow-y: auto; } .adm-rail > p { font: 900 30px/1 Anybody, sans-serif; margin-bottom: 22px; } .adm-rail nav { display: grid; margin: 18px 0 auto; } .adm-rail nav button { display: flex; align-items: center; gap: 13px; min-height: 48px; font-weight: 600; font-size: 17px; text-align: left; } .adm-rail nav svg { width: 20px; } .adm-rail [aria-current] { color: var(--or); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } .adm-rail > a { min-height: 48px; display: flex; align-items: center; font-weight: 600; }
+  .adm-liste > li { grid-template-columns: 150px minmax(0, 1fr) 48px; } .adm-membres > li { grid-template-columns: minmax(0, 1fr) 48px; } .adm h1 { font-size: 52px; }
+  .adm-barre { left: 280px; } .adm-barre-page { bottom: 0; } .adm-barre > div { grid-template-columns: auto auto; justify-content: end; } .adm-feuille { max-width: 720px; margin-inline: auto; }
+}
+#adm-titre { min-height: 0; line-height: 1.3; resize: none; field-sizing: content; }
+.adm-enfant .bg-gold:is(span, i) { background: none; } .adm-enfant button[class*="bg-gold"]:not(.mil-outils *) { background: #ffb13d; color: #14092b; }
+@media (max-width: 640px) { .adm-enfant form .grid-cols-2:not(:has(input[type=checkbox])) { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Communiqué défilant ---------- */
+.mil-bande { position: relative; z-index: 21; background: #ffb13d; color: #14092b; }
+.mil-bande > div { display: flex; align-items: stretch; min-height: 52px; }
+.mil-bande a { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #c8221b; color: #fff; font: 700 16px/1 Anybody, sans-serif; font-stretch: 86%; } .mil-bande i { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.mil-bande button { flex: 1; min-width: 0; display: flex; align-items: center; text-align: left; } .mil-bande strong { flex: none; align-self: stretch; display: flex; align-items: center; padding: 0 14px 0 20px; font: 800 17px/1 Anybody, sans-serif; font-stretch: 84%; }
+.mil-bande-fenetre { flex: 1; min-width: 0; display: flex; overflow: hidden; font-size: 18px; font-weight: 600; mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); } .mil-bande-fenetre > span { flex: none; min-width: 100%; padding-right: 90px; white-space: nowrap; animation: mil-defile var(--duree) linear infinite; }
+@keyframes mil-defile { to { transform: translateX(-100%); } }
+.mil-bande-fenetre[data-arret] > span { animation-play-state: paused; } @media (hover: hover) { .mil-bande button:hover .mil-bande-fenetre > span { animation-play-state: paused; } }
+.mil-bande svg { flex: none; width: 48px; height: 22px; padding: 0 13px; } .mil-bande [aria-expanded=true] svg { rotate: 180deg; }
+.mil-bande > p { max-width: 760px; padding: 6px 20px 22px; font-size: 19px; line-height: 1.5; white-space: pre-line; }
+.mil-bande :focus-visible { outline-color: #14092b; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .mil-bande-fenetre > span { animation: none; } .mil-bande-fenetre > span + span { display: none; } }
+
+/* ---------- L'accueil, première section : la photo d'abord ---------- */
+.mil-accueil { padding-top: 60px; } .mil-accueil-photo { display: block; }
+.mil-accueil .mil-mini b { width: 60px; height: 60px; right: 14px; bottom: 14px; } .mil-accueil .mil-mini b svg { width: 23px; height: 23px; }
+.mil-accueil > div { padding: 22px 20px 0; } .mil-accueil p { color: var(--doux); font-size: 18px; }
+.mil-accueil h1 { margin: 6px 0 10px; font: 900 clamp(42px, 5.6vw, 84px)/.96 Anybody, Impact, sans-serif; font-stretch: 86%; letter-spacing: -.01em; color: inherit; text-wrap: balance; }
+@media (min-width: 900px) {
+  .mil-accueil { display: grid; grid-template-columns: 58fr 42fr; align-items: center; padding-top: 78px; } .mil-accueil-photo .mil-mini { aspect-ratio: auto; height: min(660px, calc(100svh - 190px)); } .mil-accueil > div { padding: 0 40px 0 48px; }
+  .mil-bande strong { padding-left: 40px; } .mil-bande > p { padding-left: 40px; }
+}
+.mil-bande strong { background: #14092b; color: #fff; padding: 0 14px; } .mil-bande a + button strong { padding-inline: 12px; } .mil-bande-fenetre { padding-left: 4px; }
+@media (max-width: 899px) { .mil-bande svg { display: none; } .mil-accueil .mil-boutons > * { flex: 1 1 auto; padding-inline: 14px; } }
+@media (min-width: 900px) { .mil-bande strong { padding: 0 22px 0 40px; } .mil-bande a + button strong { padding-left: 22px; } }
+@media (max-width: 899px) { .mil-bande > div:has(a) { flex-wrap: wrap; } .mil-bande a { width: 100%; min-height: 46px; justify-content: center; } .mil-bande a + button { flex: 1 0 100%; min-height: 52px; } }
+
+/* ---------- Logo ---------- */
+.mil-logo { display: inline-flex; align-items: center; gap: 9px; font: 800 17px/1 Anybody, sans-serif; font-stretch: 86%; letter-spacing: 0; text-align: left; color: inherit; } .mil-logo img { width: 50px; height: 50px; flex: none; } .mil-logo > span > span { display: block; }
+.mil-logo-grand { gap: 16px; font-size: 32px; } .mil-logo-grand img { width: 104px; height: 104px; } .adm-rail .mil-logo { margin-bottom: 22px; }
+.mil-porte .mil-logo { position: relative; z-index: 1; } @media (min-width: 900px) { .mil-logo { font-size: 18px; } .mil-logo img { width: 54px; height: 54px; } .mil-logo-grand { font-size: 38px; } .mil-logo-grand img { width: 128px; height: 128px; } }
+@media (max-width: 420px) { .mil-logo:not(.mil-logo-grand) { gap: 7px; font-size: 16px; } .mil-logo:not(.mil-logo-grand) img { width: 44px; height: 44px; } }
+@media (min-width: 1024px) { .mil-porte { display: grid; place-items: center; } .mil-porte .mil-logo { flex-direction: column; text-align: center; gap: 26px; font-size: 56px; } .mil-porte .mil-logo img { width: min(320px, 24vw); height: auto; } }
+
+/* ---------- Boutons bien arrondis, champs adoucis ---------- */
+.mil-bouton, .mil-form .mil-bouton { border-radius: 999px; } .mil-bouton { padding-inline: 26px; }
+.mil-champ { border-radius: 999px; padding-left: 22px; } .mil-champ button { border-radius: 50%; }
+.mil-form :is(input, textarea), .adm :is(input:not([type=checkbox], [type=color], [type=file], [type=search]), textarea, select), .adm button[role=combobox] { border-radius: 16px !important; }
+.mil-numeros li a:not(:first-child), .adm-points, .mil-touche { border-radius: 50%; } .mil-touche { border-radius: 0; }
+.mil-entrer form button[type=submit], .mil-entrer .rounded-full { border-radius: 999px; } .mil-entrer .rounded-xl { border-radius: 16px; }
+.adm-menu { border-radius: 18px; } .adm-menu [role=menuitem] { border-radius: 12px; } .adm-feuille { border-radius: 26px 26px 0 0; }
+.adm-interrupteur, .adm-note, .mil-envoi, .adm-apercu > div { border-radius: 18px; overflow: hidden; } .adm-onglets .adm-ajouter svg { border-radius: 999px; }
+.mil-envoi { padding-bottom: 2px; } .adm-rail nav button { border-radius: 12px; }
+.mil-fiche { border-radius: 24px !important; }
+@media (max-width: 420px) { .mil-boutons .mil-bouton { padding-inline: 18px; } }
+
+/* ---------- Chargement ---------- */
+.mil-chargement { display: grid; place-items: center; min-height: 220px; } .mil-chargement-page { min-height: 70svh; }
+.mil-chargement i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgb(120 128 170 / .28); border-top-color: #ffb13d; opacity: 0; animation: mil-tourne .8s linear infinite, mil-parait .2s .25s forwards; }
+@keyframes mil-tourne { to { rotate: 1turn; } } @keyframes mil-parait { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mil-chargement i { animation: mil-parait .2s .25s forwards; } }
+.mil-accueil > .mil-chargement { grid-column: 1 / -1; }

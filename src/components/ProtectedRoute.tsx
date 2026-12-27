@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
+import Chargement from "@/components/millenium/Chargement";
 import { useAuth } from "@/hooks/useAuth";
 
 type Props = {
@@ -13,7 +14,7 @@ const ProtectedRoute = ({ children, adminOnly = false }: Props) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-muted-foreground">Chargement de l’authentification…</div>
+      <Chargement page />
     );
   }
 

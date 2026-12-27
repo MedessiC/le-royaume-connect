@@ -62,22 +62,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       }
     });
 
-    supabase.auth.getSession().then(({ data: { session: s } }) => {
+    supabase.auth.getSession().then(async ({ data: { session: s } }) => {
       setSession(s);
       setUser(s?.user ?? null);
       setProfile(null);
       if (s?.user) {
         loadProfile(s.user.id);
-        supabase
+        // On attend de savoir si c'est un administrateur : sinon, recharger /admin renvoyait vers les enseignements.
+        const { data } = await supabase
           .from("user_roles")
           .select("role")
           .eq("user_id", s.user.id)
           .eq("role", "admin")
-          .maybeSingle()
-          .then(({ data }) => setIsAdmin(!!data));
+          .maybeSingle();
+        setIsAdmin(!!data);
       }
-      setLoading(false);
-    });
+    }).catch((e) => console.error("session", e)).finally(() => setLoading(false));
 
     return () => sub.subscription.unsubscribe();
   }, []);
