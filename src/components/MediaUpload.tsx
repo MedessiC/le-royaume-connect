@@ -121,9 +121,15 @@ const MediaUpload = ({ value, onChange, onUpload, currentUrl, accept = "image", 
       };
 
       recorder.onstop = async () => {
-        const blob = new Blob(recordedChunksRef.current, { type: "audio/webm" });
+        const mimeType =
+          recorder.mimeType ||
+          (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported("audio/webm")
+            ? "audio/webm"
+            : "audio/mp4");
+        const extension = mimeType.includes("mp4") || mimeType.includes("m4a") ? "m4a" : "webm";
+        const blob = new Blob(recordedChunksRef.current, { type: mimeType });
         setRecording(false);
-        await uploadBlob(blob, "webm");
+        await uploadBlob(blob, extension);
         streamRef.current?.getTracks().forEach((track) => track.stop());
         streamRef.current = null;
         recorderRef.current = null;
@@ -340,7 +346,7 @@ const MediaUpload = ({ value, onChange, onUpload, currentUrl, accept = "image", 
       <input
         ref={inputRef}
         type="file"
-        accept={accept === "image" ? "image/*" : accept === "video" ? "video/mp4,video/webm,video/ogg" : "audio/*"}
+        accept={accept === "image" ? "image/*" : accept === "video" ? "video/*,.mp4,.mov,.webm,.m4v,.ogg" : "audio/*,.mp3,.wav,.m4a,.aac,.ogg,.webm"}
         className="hidden"
         onChange={(e) => {
           const f = e.target.files?.[0];

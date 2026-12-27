@@ -1,8 +1,19 @@
-export const isOracleStorageConfigured = Boolean(import.meta.env.VITE_API_URL);
-const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const isLocalApiUrl = /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?(\/|$)/i.test(rawApiUrl);
+const isMixedHttpOnHttps =
+  typeof window !== 'undefined' &&
+  window.location.protocol === 'https:' &&
+  rawApiUrl.startsWith('http://');
+
+export const isOracleStorageConfigured = Boolean(rawApiUrl && !isLocalApiUrl && !isMixedHttpOnHttps);
+const API_URL = isOracleStorageConfigured ? rawApiUrl : '';
 
 export async function uploadToOracleStorage(file: File, folder: string) {
-  const endpoint = `${API_URL || ''}/api/uploads?folder=${encodeURIComponent(folder)}&fileName=${encodeURIComponent(file.name)}`;
+  if (!isOracleStorageConfigured) {
+    throw new Error("Stockage de secours non configuré pour cet environnement.");
+  }
+
+  const endpoint = `${API_URL}/api/uploads?folder=${encodeURIComponent(folder)}&fileName=${encodeURIComponent(file.name)}`;
 
   const response = await fetch(endpoint, {
     method: 'POST',
