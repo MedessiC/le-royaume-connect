@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, ChevronUp, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX, X } from "lucide-react";
 import Pochette from "@/components/millenium/Pochette";
@@ -16,12 +16,11 @@ const duree = (secondes: number) => {
 const FloatingAudioPlayer = () => {
   const {
     currentTrack: chant, queue, currentIndex, hasNext, hasPrevious, isPlaying, currentTime, duration, isMuted,
-    togglePlay, nextTrack, previousTrack, seek, toggleMute, closePlayer,
+    togglePlay, nextTrack, previousTrack, seek, toggleMute, closePlayer, isOpen: grand, setOpen: setGrand,
   } = useAudioPlayer();
-  const [grand, setGrand] = useState(false);
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
 
-  useEffect(() => setGrand(false), [pathname, search]);
+  useEffect(() => setGrand(false), [pathname, setGrand]);
 
   if (!chant) return null;
 

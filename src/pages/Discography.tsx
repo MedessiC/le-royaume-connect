@@ -37,7 +37,7 @@ const aFiche = (t: DiscographyTrack) => !!(t.lyrics || t.description || AILLEURS
 const Discography = () => {
   const { isAdmin } = useAuth();
   const [params, setParams] = useSearchParams();
-  const { currentTrack, isPlaying, playTrack, playQueue } = useAudioPlayer();
+  const { currentTrack, isPlaying, playTrack, setOpen } = useAudioPlayer();
   const [chants, setChants] = useState<DiscographyTrack[] | null>(null);
   const [panne, setPanne] = useState(false);
   const [youtube, setYoutube] = useState<string | null>(null);
@@ -89,8 +89,19 @@ const Discography = () => {
   }, [tous, filtre, recherche]);
 
   const joue = (t: DiscographyTrack) => currentTrack?.id === t.id && isPlaying;
+  // Au téléphone, un chant qu'on lance s'ouvre en grand ; sur ordinateur, la barre du bas montre déjà tout.
+  const voirLecteur = () => {
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    if (fiche) fermerFiche();
+    setOpen(true);
+  };
+  const ouvrir = (t: DiscographyTrack) => (joue(t) ? voirLecteur() : lancer(t));
   const lancer = (t: DiscographyTrack) => {
-    if (t.audio_url) playTrack(toAudioTrack(t), file(trouves.includes(t) ? trouves : tous));
+    if (t.audio_url) {
+      const demarre = !joue(t);
+      playTrack(toAudioTrack(t), file(trouves.includes(t) ? trouves : tous));
+      if (demarre) voirLecteur();
+    }
     else if (t.video_url) setClip(t);
     else setFiche(t);
   };
@@ -101,7 +112,6 @@ const Discography = () => {
   };
 
   const une = tous.find((t) => t.is_featured) ?? tous[0];
-  const audios = file(tous);
 
   return (
     <PageCiel className="mil-biblio mil-disco" cle={`${chants?.length}-${filtre}-${recherche}`}>
@@ -155,12 +165,11 @@ const Discography = () => {
             <div>
               <h2>{une.title}</h2>
               <p>{infos(une)}</p>
-              <div className="mil-boutons">
+              <div className="mil-boutons mil-duo">
                 <button type="button" className="mil-bouton mil-plein" onClick={() => lancer(une)}>
-                  {joue(une) ? <Pause className="fill-current" /> : <Play className="fill-current" />}{joue(une) ? "Mettre en pause" : une.audio_url || une.video_url ? "Écouter" : "Lire les paroles"}
+                  {joue(une) ? <Pause className="fill-current" /> : <Play className="fill-current" />}{joue(une) ? "Pause" : une.audio_url || une.video_url ? "Écouter" : "Lire les paroles"}
                 </button>
                 <Telecharger lien={getTrackDownloadUrl(une)} titre={une.title} />
-                {audios.length > 1 && <button type="button" className="mil-bouton" onClick={() => playQueue(audios, 0)}>Tout écouter</button>}
               </div>
             </div>
           </div>
@@ -180,7 +189,7 @@ const Discography = () => {
                       <span>{joue(t) ? <Pause className="fill-current" /> : t.audio_url ? <Play className="fill-current" /> : <Video />}</span>
                     </button>
                     <div>
-                      <h3>{t.title}</h3>
+                      <h3><button type="button" onClick={() => ouvrir(t)}>{t.title}</button></h3>
                       <p>{infos(t)}</p>
                       <div className="mil-suites">
                         {aFiche(t) && <button type="button" onClick={() => setFiche(t)}>Paroles</button>}
@@ -219,14 +228,14 @@ const Discography = () => {
                 )}
               </div>
               {(fiche.audio_url || fiche.video_url) && (
-                <div className="mil-boutons">
+                <div className="mil-boutons mil-duo">
                   {fiche.audio_url && (
                     <button type="button" className="mil-bouton mil-plein" onClick={() => lancer(fiche)}>
-                      {joue(fiche) ? <Pause className="fill-current" /> : <Play className="fill-current" />}{joue(fiche) ? "Mettre en pause" : "Écouter"}
+                      {joue(fiche) ? <Pause className="fill-current" /> : <Play className="fill-current" />}{joue(fiche) ? "Pause" : "Écouter"}
                     </button>
                   )}
                   <Telecharger lien={getTrackDownloadUrl(fiche)} titre={fiche.title} />
-                  {fiche.video_url && <button type="button" className="mil-bouton" onClick={() => { const t = fiche; fermerFiche(); setClip(t); }}>Voir le clip</button>}
+                  {!fiche.audio_url && <button type="button" className="mil-bouton" onClick={() => { const t = fiche; fermerFiche(); setClip(t); }}>Voir le clip</button>}
                 </div>
               )}
             </>

@@ -26,6 +26,9 @@ type AudioPlayerContextType = {
   duration: number;
   volume: number;
   isMuted: boolean;
+  /** Le grand lecteur, plein écran. */
+  isOpen: boolean;
+  setOpen: (open: boolean) => void;
   playTrack: (track: AudioTrack, nextQueue?: AudioTrack[]) => void;
   playQueue: (tracks: AudioTrack[], startIndex?: number) => void;
   nextTrack: () => void;
@@ -49,6 +52,7 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [duration, setDuration] = useState(0);
   const [volume, setVolumeState] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
+  const [isOpen, setOpen] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const queueRef = useRef<AudioTrack[]>([]);
@@ -259,6 +263,7 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       audioRef.current.pause();
       audioRef.current.src = "";
     }
+    setOpen(false);
     setCurrentTrack(null);
     currentTrackRef.current = null;
     setQueue([]);
@@ -281,6 +286,8 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         duration,
         volume,
         isMuted,
+        isOpen,
+        setOpen,
         playTrack,
         playQueue,
         nextTrack,

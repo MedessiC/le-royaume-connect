@@ -137,7 +137,7 @@ html:not(.dark) .mil-clair {
 .mil-choix button, .mil-choix select { flex: none; min-height: 52px; font: 700 17px/1 Anybody, sans-serif; font-stretch: 88%; color: var(--doux); border-bottom: 3px solid transparent; background: none; }
 .mil-choix button span { font-weight: 500; opacity: .75; } .mil-choix button[aria-pressed=true] { color: var(--encre); border-color: #ffb13d; } .mil-choix option { color: #0b1036; }
 .mil-dernier { margin-top: 26px; }
-.mil-dernier a { display: block; margin-inline: -20px; background: var(--panneau); color: inherit; }
+.mil-dernier a:not(.mil-bouton) { display: block; margin-inline: -20px; background: var(--panneau); color: inherit; }
 .mil-dernier .mil-couv { height: 250px; }
 .mil-dernier a > div:last-child { padding: 20px 20px 26px; }
 .mil-dernier h2 { font: 700 26px/1.2 Literata, serif; letter-spacing: 0; } .mil-dernier p { margin-top: 6px; font-size: 17px; color: var(--doux); }
@@ -159,7 +159,7 @@ html:not(.dark) .mil-clair {
 .mil-rien { padding: 72px 0; } .mil-rien p { margin: 12px 0 24px; }
 @media (min-width: 900px) {
   .mil-biblio-tete { padding-top: 116px; }
-  .mil-dernier a { display: grid; grid-template-columns: 7fr 5fr; align-items: end; margin-inline: 0; } .mil-dernier .mil-couv { height: 360px; } .mil-dernier a > div:last-child { padding: 36px; } .mil-dernier h2 { font-size: 38px; }
+  .mil-dernier a:not(.mil-bouton) { display: grid; grid-template-columns: 7fr 5fr; align-items: end; margin-inline: 0; } .mil-dernier .mil-couv { height: 360px; } .mil-dernier a > div:last-child { padding: 36px; } .mil-dernier h2 { font-size: 38px; }
   .mil-mois-liste section { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 30px; padding-top: 84px; }
   .mil-mois-liste section > h2 { position: sticky; align-self: start; top: 24px; font-size: 36px; font-stretch: 82%; padding-top: 12px; }
   .mil-mois-liste li { grid-template-columns: 132px 1fr; gap: 24px; padding: 20px 0; } .mil-mois-liste h3 { font-size: 25px; } .mil-mois-liste li p { font-size: 17px; }
@@ -430,6 +430,7 @@ body:not(:has(.mil-onglets, .mil-lecteur)) .mil-piste { padding-bottom: calc(6px
 .mil-grand-image { position: relative; flex: 1 1 0; min-height: 150px; margin: 14px 0 22px; } .mil-grand-image > * { position: absolute; inset: 0; margin: auto; } .mil-grand-image img { width: 100%; height: 100%; object-fit: contain; } .mil-grand-image .mil-couv { height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; }
 .mil-grand h2 { font: 800 clamp(26px, 7.4vw, 36px)/1.08 Anybody, sans-serif; font-stretch: 88%; letter-spacing: 0; overflow-wrap: anywhere; } .mil-grand h2 + p { margin: 6px 0 12px; font: 500 17px/1.4 Literata, serif; color: #c3c6e4; }
 .mil-grand .mil-commandes { justify-content: center; gap: 26px; margin: 14px 0 20px; } .mil-grand .mil-commandes .mil-rond { width: 56px; height: 56px; } .mil-grand .mil-commandes svg { width: 27px; height: 27px; } .mil-grand .mil-jouer { width: 76px !important; height: 76px !important; } .mil-grand .mil-jouer svg { width: 32px; height: 32px; }
+.mil-duo { flex-wrap: nowrap; } .mil-duo > .mil-bouton { flex: 1 1 0; min-width: 0; padding-inline: 12px !important; white-space: nowrap; } .mil-disco h3 button { font: inherit; color: inherit; text-align: left; }
 .mil-grand .mil-boutons { display: flex; flex-wrap: nowrap; margin: 0; } .mil-grand .mil-boutons > * { flex: 1; padding-inline: 12px; }
 @media (max-width: 899px) { body:has(.mil-piste) { padding-bottom: 68px; } body:has(.mil-piste):has(.mil-onglets) { padding-bottom: calc(142px + env(safe-area-inset-bottom)); } }
 @media (min-width: 768px) { body:has(.mil-onglets) .mil-piste { --bas: 0px; } body:has(.mil-piste):has(.mil-onglets) { padding-bottom: 76px; } }

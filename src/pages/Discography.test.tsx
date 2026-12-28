@@ -163,7 +163,7 @@ describe("Discography page", () => {
 
     // Clear search and start queue playback
     fireEvent.change(searchInput, { target: { value: "" } });
-    fireEvent.click(screen.getByRole("button", { name: /Tout écouter/i }));
+    fireEvent.click(screen.getAllByRole("button", { name: /^Écouter$/i })[0]);
 
     await waitFor(() => {
       expect(screen.getByRole("button", { name: /Ouvrir le lecteur/i })).toBeInTheDocument();
