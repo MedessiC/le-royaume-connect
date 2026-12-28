@@ -4,6 +4,7 @@ import { Pause, Play, Search, Video, X, Youtube } from "lucide-react";
 import Chargement from "@/components/millenium/Chargement";
 import SEO from "@/components/SEO";
 import ShareButton from "@/components/ShareButton";
+import Telecharger from "@/components/Telecharger";
 import VideoPlayer from "@/components/VideoPlayer";
 import PageCiel from "@/components/millenium/PageCiel";
 import Pochette from "@/components/millenium/Pochette";
@@ -12,7 +13,7 @@ import { useAudioPlayer } from "@/context/AudioPlayerContext";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { correspond } from "@/lib/bibliotheque";
-import { type DiscographyTrack, formatTrackDuration, getReleaseTypeLabel, getTrackPath, toAudioTrack } from "@/lib/discography";
+import { type DiscographyTrack, formatTrackDuration, getReleaseTypeLabel, getTrackDownloadUrl, getTrackPath, toAudioTrack } from "@/lib/discography";
 import { normalizeExternalUrl } from "@/lib/url";
 
 const FILTRES: { id: string; nom: string; garder: (t: DiscographyTrack) => boolean }[] = [
@@ -158,6 +159,7 @@ const Discography = () => {
                 <button type="button" className="mil-bouton mil-plein" onClick={() => lancer(une)}>
                   {joue(une) ? <Pause className="fill-current" /> : <Play className="fill-current" />}{joue(une) ? "Mettre en pause" : une.audio_url || une.video_url ? "Écouter" : "Lire les paroles"}
                 </button>
+                <Telecharger lien={getTrackDownloadUrl(une)} titre={une.title} />
                 {audios.length > 1 && <button type="button" className="mil-bouton" onClick={() => playQueue(audios, 0)}>Tout écouter</button>}
               </div>
             </div>
@@ -186,6 +188,7 @@ const Discography = () => {
                         <ShareButton title={`${t.title} — ${t.artist_name}`} description={t.description || "Écoutez ce chant du Règne Millénaire."} url={getTrackPath(t)} size="sm" />
                       </div>
                     </div>
+                    <Telecharger lien={getTrackDownloadUrl(t)} titre={t.title} court />
                   </li>
                 ))}
               </ul>
@@ -222,6 +225,7 @@ const Discography = () => {
                       {joue(fiche) ? <Pause className="fill-current" /> : <Play className="fill-current" />}{joue(fiche) ? "Mettre en pause" : "Écouter"}
                     </button>
                   )}
+                  <Telecharger lien={getTrackDownloadUrl(fiche)} titre={fiche.title} />
                   {fiche.video_url && <button type="button" className="mil-bouton" onClick={() => { const t = fiche; fermerFiche(); setClip(t); }}>Voir le clip</button>}
                 </div>
               )}

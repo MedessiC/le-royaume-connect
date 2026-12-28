@@ -65,7 +65,7 @@ describe("discography helpers", () => {
     const audio = toAudioTrack(sampleTrack);
     expect(audio.title).toBe("Hymne du Règne Millénaire");
     expect(audio.audioUrl).toBe("https://example.com/song.mp3");
-    expect(audio.subtitle).toBe("ZOVIZO · Hymne · 2025");
+    expect(audio.subtitle).toBe("ZOVIZO, Hymne, 2025");
     expect(audio.href).toBe("/discographie?track=hymne-du-regne-millenaire");
   });
 });

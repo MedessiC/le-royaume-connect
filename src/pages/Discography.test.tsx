@@ -166,15 +166,20 @@ describe("Discography page", () => {
     fireEvent.click(screen.getByRole("button", { name: /Tout écouter/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Écoute En Cours/i)).toBeInTheDocument();
-      expect(screen.getByText("1/2")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Ouvrir le lecteur/i })).toBeInTheDocument();
     });
 
     // Advance to next track via FloatingAudioPlayer
     fireEvent.click(screen.getByRole("button", { name: /Titre suivant/i }));
     await waitFor(() => {
-      expect(screen.getByText("2/2")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Ouvrir le lecteur, Enfant du Feu/i })).toBeInTheDocument();
     });
+
+    // Le grand lecteur : la place dans la liste et le téléchargement
+    fireEvent.click(screen.getByRole("button", { name: /Ouvrir le lecteur/i }));
+    expect(await screen.findByText("2 sur 2")).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /Télécharger Enfant du Feu/i })[0]).toHaveAttribute("href", "https://example.com/feu.mp3");
+    fireEvent.click(screen.getByRole("button", { name: /Réduire le lecteur/i }));
 
     // Open lyrics dialog for featured track
     fireEvent.click(screen.getAllByRole("button", { name: /^Paroles$/i })[0]);

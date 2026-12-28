@@ -7,6 +7,8 @@ export type AudioTrack = {
   authorName?: string;
   subtitle?: string;
   audioUrl: string;
+  /** Présent seulement si on a le droit de garder le fichier (les chants). */
+  downloadUrl?: string | null;
   coverUrl?: string | null;
   country?: string | null;
   href?: string;
@@ -24,7 +26,6 @@ type AudioPlayerContextType = {
   duration: number;
   volume: number;
   isMuted: boolean;
-  isMinimized: boolean;
   playTrack: (track: AudioTrack, nextQueue?: AudioTrack[]) => void;
   playQueue: (tracks: AudioTrack[], startIndex?: number) => void;
   nextTrack: () => void;
@@ -35,7 +36,6 @@ type AudioPlayerContextType = {
   seek: (time: number) => void;
   setVolume: (volume: number) => void;
   toggleMute: () => void;
-  toggleMinimize: () => void;
   closePlayer: () => void;
 };
 
@@ -49,7 +49,6 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [duration, setDuration] = useState(0);
   const [volume, setVolumeState] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
-  const [isMinimized, setIsMinimized] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const queueRef = useRef<AudioTrack[]>([]);
@@ -72,7 +71,6 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     if (!audioRef.current) return;
     setCurrentTrack(track);
     currentTrackRef.current = track;
-    setIsMinimized(false);
     setCurrentTime(0);
     setDuration(0);
     audioRef.current.src = track.audioUrl;
@@ -234,9 +232,27 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setIsMuted(nextMuted);
   }, []);
 
-  const toggleMinimize = useCallback(() => {
-    setIsMinimized((prev) => !prev);
-  }, []);
+  // L'écran verrouillé et les écouteurs : titre, pochette, pause, suivant, précédent.
+  useEffect(() => {
+    if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
+    const session = navigator.mediaSession;
+    session.metadata = currentTrack
+      ? new MediaMetadata({
+          title: currentTrack.title,
+          artist: currentTrack.authorName || "Le Règne Millénaire",
+          artwork: currentTrack.coverUrl ? [{ src: currentTrack.coverUrl }] : [],
+        })
+      : null;
+    const gestes: [MediaSessionAction, MediaSessionActionHandler | null][] = [
+      ["play", currentTrack ? resume : null],
+      ["pause", currentTrack ? pause : null],
+      ["nexttrack", hasNext ? nextTrack : null],
+      ["previoustrack", hasPrevious ? previousTrack : null],
+    ];
+    gestes.forEach(([geste, action]) => {
+      try { session.setActionHandler(geste, action); } catch { /* geste inconnu de ce navigateur */ }
+    });
+  }, [currentTrack, hasNext, hasPrevious, resume, pause, nextTrack, previousTrack]);
 
   const closePlayer = useCallback(() => {
     if (audioRef.current) {
@@ -265,7 +281,6 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         duration,
         volume,
         isMuted,
-        isMinimized,
         playTrack,
         playQueue,
         nextTrack,
@@ -276,7 +291,6 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         seek,
         setVolume,
         toggleMute,
-        toggleMinimize,
         closePlayer,
       }}
     >

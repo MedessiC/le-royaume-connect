@@ -1,6 +1,7 @@
 import type { Database } from "@/integrations/supabase/types";
 import type { AudioTrack } from "@/context/AudioPlayerContext";
 import { supabase } from "@/integrations/supabase/client";
+import { lienTelechargement, nomDeFichier } from "@/lib/telechargement";
 
 export type DiscographyTrack = Database["public"]["Tables"]["discography_tracks"]["Row"];
 export type DiscographyTrackInsert = Database["public"]["Tables"]["discography_tracks"]["Insert"];
@@ -68,6 +69,10 @@ export function getTrackPath(track: Pick<DiscographyTrack, "id" | "slug">): stri
   return `/discographie?track=${encodeURIComponent(track.slug || track.id)}`;
 }
 
+export function getTrackDownloadUrl(track: Pick<DiscographyTrack, "title" | "artist_name" | "audio_url">): string | null {
+  return lienTelechargement(track.audio_url, nomDeFichier(track.artist_name || "ZOVIZO", track.title));
+}
+
 export function recordTrackPlay(trackId: string): void {
   supabase
     .rpc("increment_track_play_count", { track_id: trackId })
@@ -88,8 +93,9 @@ export function toAudioTrack(track: DiscographyTrack): AudioTrack {
     slug: track.slug,
     title: track.title,
     authorName: track.artist_name || "ZOVIZO",
-    subtitle: metaParts.join(" · "),
+    subtitle: metaParts.join(", "),
     audioUrl: track.audio_url || "",
+    downloadUrl: getTrackDownloadUrl(track),
     coverUrl: track.cover_image_url,
     href: getTrackPath(track),
     onStartPlay: () => recordTrackPlay(track.id),
