@@ -142,14 +142,27 @@ const Navbar = ({ surCiel = false, sansOnglets = false }: NavbarProps) => {
             ))}
           </div>
 
-          {/* Mobile & Tablet right actions (max 3 clean controls + drawer) */}
-          <div className="flex items-center gap-2 lg:hidden shrink-0">
+          {/* Mobile & Tablet right actions (max 3 clean controls + drawer, plus Admin shortcut when admin) */}
+          <div className="flex items-center gap-1 sm:gap-2 lg:hidden shrink-0">
             <Link to="/search" onClick={handleNavClick} className={iconBtn} aria-label="Recherche">
               <SearchIcon className="w-4 h-4" />
             </Link>
 
             {user ? (
-              <NotificationBell />
+              <>
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    onClick={handleNavClick}
+                    className={`${iconBtn} ${surCiel ? "text-[color:var(--or)]" : "text-gold-dark dark:text-gold"}`}
+                    aria-label={t("nav.admin")}
+                    title={t("nav.admin")}
+                  >
+                    <Shield className="w-4 h-4" />
+                  </Link>
+                )}
+                <NotificationBell />
+              </>
             ) : (
               <Link
                 to="/auth"

@@ -188,11 +188,11 @@ const Admin = () => {
 
       {!enEdition && (
         <nav className="mil-onglets adm-onglets" aria-label="Administration">
-          <button type="button" className={section === "overview" ? "ici" : undefined} onClick={() => aller("overview")}><LayoutList aria-hidden="true" />Résumé</button>
-          <button type="button" className={section === "teachings" ? "ici" : undefined} onClick={() => aller("teachings")}><BookOpen aria-hidden="true" />Enseignements</button>
-          <button type="button" className="adm-ajouter" onClick={() => editer("nouveau")}><Plus aria-hidden="true" />Ajouter</button>
-          <button type="button" className={section === "users" ? "ici" : undefined} onClick={() => aller("users")}><Users aria-hidden="true" />Membres</button>
-          <button type="button" className={!["overview", "teachings", "users"].includes(section) ? "ici" : undefined} onClick={() => setMenu(true)} aria-haspopup="dialog"><Menu aria-hidden="true" />Plus</button>
+          <button type="button" className={section === "overview" ? "ici" : undefined} onClick={() => aller("overview")}><LayoutList aria-hidden="true" /><span>Résumé</span></button>
+          <button type="button" className={section === "teachings" ? "ici" : undefined} onClick={() => aller("teachings")}><BookOpen aria-hidden="true" /><span>Enseignements</span></button>
+          <button type="button" className="adm-ajouter" onClick={() => editer("nouveau")}><Plus aria-hidden="true" /><span>Ajouter</span></button>
+          <button type="button" className={section === "discography" ? "ici" : undefined} onClick={() => aller("discography")}><Music aria-hidden="true" /><span>Discographie</span></button>
+          <button type="button" className={!["overview", "teachings", "discography"].includes(section) ? "ici" : undefined} onClick={() => setMenu(true)} aria-haspopup="dialog"><Menu aria-hidden="true" /><span>Plus</span></button>
         </nav>
       )}
 
@@ -200,7 +200,7 @@ const Admin = () => {
         <SheetContent side="bottom" className="adm-feuille">
           <SheetTitle>Plus</SheetTitle>
           <SheetDescription className="sr-only">Les autres parties de l’administration</SheetDescription>
-          <nav>{TOUTES.filter((s) => !["overview", "teachings", "users"].includes(s)).map(lien)}<Link to="/"><ExternalLink aria-hidden="true" />Voir le site</Link></nav>
+          <nav>{TOUTES.filter((s) => !["overview", "teachings", "discography"].includes(s)).map(lien)}<Link to="/"><ExternalLink aria-hidden="true" />Voir le site</Link></nav>
         </SheetContent>
       </Sheet>
 
@@ -287,6 +287,10 @@ const Resume = ({ fiches, reglages, membres, chants, outils, agir, aller }: {
         {pluriel(fiches.length - brouillons.length, "enseignement")} en ligne, {pluriel(chants, "chant")}, {pluriel(membres, "membre")} et {pluriel(commentaires, "commentaire")}.
       </p>
       {reglages && <Direct reglages={reglages} agir={agir} />}
+      <div className="adm-boutons">
+        <button type="button" className="mil-bouton" onClick={() => aller("discography")}><Music aria-hidden="true" />Discographie ({chants})</button>
+        <button type="button" className="mil-bouton" onClick={() => aller("users")}><Users aria-hidden="true" />Membres ({membres})</button>
+      </div>
       {(brouillons.length > 0 || sansImage.length > 0) && (
         <section>
           <h2>À terminer</h2>
