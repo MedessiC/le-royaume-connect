@@ -72,7 +72,7 @@ const FloatingAudioPlayer = () => {
           </div>
           <div className="mil-grand-image"><Pochette titre={chant.title} image={chant.coverUrl ?? null} grande /></div>
           <div className="mil-grand-bas">
-            <DialogTitle>{chant.title}</DialogTitle>
+            <DialogTitle className="text-white">{chant.title}</DialogTitle>
             <DialogDescription>{sousTitre}</DialogDescription>
             {position}
             {commandes}
