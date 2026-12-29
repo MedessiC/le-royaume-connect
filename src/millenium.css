@@ -95,7 +95,8 @@
 
 /* ---------- Navigation du bas ---------- */
 .mil-onglets { position: fixed; z-index: 40; inset: auto 0 0; display: flex; background: #05060f; padding-bottom: env(safe-area-inset-bottom); }
-.mil-onglets a { flex: 1; min-height: 74px; display: grid; justify-items: center; align-content: center; gap: 5px; color: #a5a9cc; font: 600 12.500px/1 Anybody, sans-serif; font-stretch: 84%; }
+.mil-onglets a { flex: 1; min-width: 0; min-height: 74px; padding-inline: 2px; display: grid; justify-items: center; align-content: center; gap: 5px; color: #a5a9cc; font: 600 clamp(10.5px, 2.9vw, 12px)/1 Anybody, sans-serif; font-stretch: 84%; text-align: center; }
+.mil-onglets a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mil-onglets a.ici { color: #ffb13d; } .mil-onglets svg { width: 24px; height: 24px; }
 @media (min-width: 768px) { .mil-onglets { display: none; } }
 @media (max-width: 767px) { body:has(.mil-onglets) { padding-bottom: calc(74px + env(safe-area-inset-bottom)); } }
